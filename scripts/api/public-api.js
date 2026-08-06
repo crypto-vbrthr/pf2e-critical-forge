@@ -11,6 +11,7 @@ import { createEffectApi } from "./effect-api.js";
 import { createCardApi } from "./card-api.js";
 import { createExtensionPublicApi } from "../critical-forge/extensions/extension-service.js";
 import { openEffectForge, openEffectForgeDefinition } from "../effect-forge/effect-forge.js";
+import { createEffectEditorUiApi } from "../effect-forge/effect-editor.js";
 import { openCriticalDiagnostics } from "../critical-forge/diagnostics/critical-diagnostic-ui.js";
 import { openCardPackEditor } from "../critical-forge/editor/card-pack-editor-ui.js";
 import {
@@ -153,7 +154,13 @@ export function initializePublicApi() {
       list: () => componentRegistry.list()
     }),
 
-    ui: Object.freeze({ openEffectForge, openEffectForgeDefinition, openCriticalDiagnostics, openCardPackEditor }),
+    ui: Object.freeze({
+      openEffectForge,
+      openEffectForgeDefinition,
+      openCriticalDiagnostics,
+      openCardPackEditor,
+      effectEditor: createEffectEditorUiApi()
+    }),
 
     cards: createCardApi()
   });

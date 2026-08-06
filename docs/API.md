@@ -534,7 +534,50 @@ api.components.unregister(type);
 api.ui.openEffectForge();
 ```
 
-This opens the GM-only Effect Forge window independently of sidebar integration.
+This opens the GM-only Effect Forge window independently of sidebar integration. The public Effect Engine API under `api.effects` is unchanged by the embedded-editor refactor; its API version remains `0.9.4`.
+
+### Embedded Effect Editor
+
+The Effect Forge exposes the same editor surface it uses internally through `api.ui.effectEditor`. The editor owns effect composition only. A host application remains responsible for persistence, applying the effect, target selection, and its own save/cancel workflow.
+
+```js
+const session = api.ui.effectEditor.createSession(definition, {
+  unmanagedRules: []
+});
+
+const editor = api.ui.effectEditor.create({
+  session,
+  layout: "full",
+  onChange: (changedSession) => {
+    console.log(changedSession.dirty);
+  }
+});
+
+await editor.mount(containerElement);
+
+// Read the normalized Effect Definition without creating or updating a Foundry document.
+const updatedDefinition = editor.value;
+
+// The host decides what happens next.
+await api.effects.updateItem(item, updatedDefinition, {
+  unmanagedRules: session.unmanagedRules
+});
+
+editor.unmount();
+```
+
+The editor session preserves `application`, `metadata`, component duration overrides, presentation-only component state, and optional unmanaged Rule Elements. Its form synchronization is scoped to the mounted editor root, so multiple embedded editors can safely exist in one host form.
+
+Low-level consumers can render the shared template directly:
+
+```js
+const context = await api.ui.effectEditor.prepareContext(session, {
+  layout: "full"
+});
+const html = await api.ui.effectEditor.render(context);
+```
+
+For an interactive embedded editor, prefer `api.ui.effectEditor.create(...)` and `mount(...)`. `render(...)` is intentionally a rendering primitive.
 
 ## Weakness catalog and Builder method
 

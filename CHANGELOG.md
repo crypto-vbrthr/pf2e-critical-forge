@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.0-rc.1
+
+- Refactored the Effect Forge around one reusable embedded Effect Editor surface. The standalone Effect Forge now renders the same editor template exposed to host applications.
+- Kept document workflow, import/export, validation/compile commands, save/update, application to selected Tokens, and external handoff controls in the Effect Forge container rather than the embedded editor.
+- Added `api.ui.effectEditor` as an additive UI integration surface with reusable rendering, context preparation, editor sessions, and a mountable `EmbeddedEffectEditor` controller.
+- Added root-scoped editor form synchronization so multiple embedded editors can coexist inside one host form without field-name collisions.
+- Preserved editing of existing PF2e Effect Items, unmanaged Rule Elements, metadata, application data, duration overrides, and component ordering.
+- Kept the public Effect Engine API version at `0.9.4` and added explicit API-contract regression tests proving its method surface did not change.
+- Added embedded-editor architecture, session round-trip, renderer reuse, and API compatibility tests. The complete suite contains **331** passing tests.
+
+
 ## 1.0.0-rc
 
 - Promoted the complete `0.9.4-dev.7.1` battlefield-threat and diagnostics build to release-candidate status.

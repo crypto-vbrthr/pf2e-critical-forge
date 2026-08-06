@@ -23,9 +23,9 @@
 ## Data flow
 
 ```text
-Effect Forge UI ─┐
-Critical Forge ──┼── Public API
-External module ─┘       │
+Effect Forge Container ─ Embedded Effect Editor ─┐
+Critical Forge ────────────────────────────────┼── Public API
+External module / host app ───────────────────┘       │
                          ▼
                   Effect Builder
                          │
@@ -134,17 +134,28 @@ The application layer is the only engine layer that creates, updates, or deletes
 
 ### GUI
 
-The GUI is a thin consumer:
+The Effect Forge GUI is split into a reusable editor and a host container.
 
-- gathers user input;
-- builds definitions through the public Builder;
-- displays validation reports;
-- requests compilation or application through the public API;
-- tracks unsaved changes and protects destructive navigation;
-- keeps component ordering and collapsed state as presentation-only data;
-- links validation issues back to the affected component cards.
+The **Embedded Effect Editor** owns only Effect Definition editing:
 
-It does not duplicate PF2e compilation rules.
+- basic effect data and global duration;
+- component creation, editing, duplication, ordering, collapse state, and component duration overrides;
+- one shared template and context-preparation path for the standalone Effect Forge and external host applications;
+- root-scoped form synchronization, allowing several editor instances inside one host form;
+- an `EffectEditorSession` that preserves application data, metadata, unmanaged rules, dirty state, and normalized definition output.
+
+The **Effect Forge container** owns workflow around that editor:
+
+- loading and editing existing world Effect Items;
+- Item drag-and-drop, import/export, and migration notices;
+- validation and compiled previews;
+- create/update/copy/application actions and selected-token handling;
+- external handoff/commit behavior;
+- unsaved-change protection and window-state persistence.
+
+The embedded editor deliberately has no save or apply button. A host decides whether the edited definition becomes an Item update, an Aura outcome, an Affliction stage, a Critical Card effect, or some other embedded definition.
+
+Both layers remain thin consumers of the public Effect Engine API and do not duplicate PF2e compilation rules. The existing `api.effects` compatibility boundary is unchanged; the editor integration is additive under `api.ui.effectEditor`.
 
 ## Extension boundary
 

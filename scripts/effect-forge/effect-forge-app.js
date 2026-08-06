@@ -19,6 +19,7 @@ import {
   toggleComponentCollapsed
 } from "./gui-state.js";
 import { getEffectItemDragData, resolveDroppedEffectItem } from "./effect-item-drop.js";
+import { prepareEffectEditorContext, renderEffectEditor } from "./effect-editor.js";
 import {
   EffectTransferError,
   buildEffectExportFilename,
@@ -296,8 +297,17 @@ export class EffectForgeApp extends HandlebarsApplicationMixin(ApplicationV2) {
 
     const worldEffects = listWorldEffects();
     const selectedItemId = this.selectedItemId || this.sourceItem?.id || "";
+    const editorContext = await prepareEffectEditorContext(
+      { state: this.state },
+      {
+        api,
+        componentMenuOpen: this.componentMenuOpen,
+        validationReport: this.validationReport,
+        layout: "full"
+      }
+    );
 
-    return {
+    const context = {
       apiReady: Boolean(api),
       apiVersion: api?.version ?? "—",
       schemaVersion: api?.schemaVersion ?? "—",
@@ -319,12 +329,7 @@ export class EffectForgeApp extends HandlebarsApplicationMixin(ApplicationV2) {
         label: item.name,
         selected: item.id === selectedItemId
       })),
-      descriptionLength: this.state.description.length,
-      unlimitedDuration: this.state.durationUnit === "unlimited",
-      componentMenuOpen: this.componentMenuOpen,
-      components: this.state.components.map((component, index) =>
-        this.#prepareComponent(component, index)
-      ),
+      ...editorContext,
       isDirty: this.isDirty,
       dirtyStatusText: game.i18n.localize(
         this.isDirty
@@ -337,6 +342,9 @@ export class EffectForgeApp extends HandlebarsApplicationMixin(ApplicationV2) {
       definitionPreview: this.definitionPreview,
       compiledPreview: this.compiledPreview
     };
+
+    context.effectEditorHtml = await renderEffectEditor(context);
+    return context;
   }
 
   _onRender(context, options) {
