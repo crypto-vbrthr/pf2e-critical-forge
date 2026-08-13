@@ -90,6 +90,18 @@ export function buildDamage({ formula, damageType } = {}) {
     damageType: normalizedDamageType
   });
 }
+export function buildDeath({ category = "direct" } = {}) {
+  const normalizedCategory = String(category ?? "direct").trim() || "direct";
+  if (!["direct", "death-effect"].includes(normalizedCategory)) {
+    throw new TypeError(`Death category must be "direct" or "death-effect". Received: ${normalizedCategory}`);
+  }
+
+  return Object.freeze({
+    type: "death",
+    category: normalizedCategory
+  });
+}
+
 export function buildPersistentDamage({ formula, damageType, dc, duration = null } = {}) {
   const normalizedFormula = String(formula ?? "").trim();
   if (!normalizedFormula) {

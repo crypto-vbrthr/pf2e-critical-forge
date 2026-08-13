@@ -548,7 +548,16 @@
       "ItemsCreated": "Created {count} Effect Items for “{name}”.",
       "MultiDurationHint": "Components with different durations are created as a linked set of PF2e Effect Items.",
       "Damage": "Damage",
-      "InstantDamageHint": "Rolled once when executed and applied as PF2e damage. This component does not create a persistent effect."
+      "InstantDamageHint": "Rolled once when executed and applied as PF2e damage. This component does not create a persistent effect.",
+      "Death": "Death",
+      "DeathWarningTitle": "Immediate death effect",
+      "DeathWarning": "This component kills the target immediately when executed. Use it only when the underlying effect actually calls for the target to die.",
+      "DeathCategory": {
+        "Label": "Category",
+        "Hint": "Direct death ignores immunity to death effects. “Death effect” respects an applicable PF2e immunity.",
+        "Direct": "Direct death",
+        "DeathEffect": "Death effect"
+      }
     },
     "Notifications": {
       "Initialized": "PF2E Critical Forge initialized.",
@@ -658,6 +667,10 @@
           "FormulaMissing": "The damage formula must not be empty.",
           "TypeInvalid": "Unknown damage type: {damageType}.",
           "DurationIgnored": "Instant damage has no duration. A component duration is ignored."
+        },
+        "Death": {
+          "CategoryInvalid": "“{category}” is not a supported death category.",
+          "DurationIgnored": "Death is an instant effect and has no duration. A component duration is ignored."
         }
       }
     },

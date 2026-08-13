@@ -114,6 +114,75 @@ async function executeDamage(component, target, actor, options = {}) {
   });
 }
 
+
+function deathEffectImmunityApplies(actor) {
+  if (globalThis.game?.pf2e?.settings?.iwr === false) return false;
+
+  const statements = new Set(["item:type:effect", "item:trait:death"]);
+  const immunities = Array.isArray(actor?.attributes?.immunities)
+    ? actor.attributes.immunities
+    : [];
+
+  return immunities.some((immunity) => {
+    if (typeof immunity?.test === "function") {
+      try {
+        return immunity.test(statements) === true;
+      } catch (_error) {
+        return false;
+      }
+    }
+    return ["death-effects", "death"].includes(String(immunity?.type ?? ""));
+  });
+}
+
+async function executeDeath(component, _target, actor) {
+  const category = component.category === "death-effect" ? "death-effect" : "direct";
+
+  if (actor?.isDead === true || actor?.statuses?.has?.("dead")) {
+    return Object.freeze({
+      kind: "death",
+      actorUuid: actor?.uuid ?? null,
+      componentIndex: component.componentIndex ?? null,
+      category,
+      applied: false,
+      immune: false,
+      alreadyDead: true
+    });
+  }
+
+  if (category === "death-effect" && deathEffectImmunityApplies(actor)) {
+    return Object.freeze({
+      kind: "death",
+      actorUuid: actor?.uuid ?? null,
+      componentIndex: component.componentIndex ?? null,
+      category,
+      applied: false,
+      immune: true,
+      alreadyDead: false
+    });
+  }
+
+  if (typeof actor?.toggleStatusEffect !== "function") {
+    throw new Error(`Actor ${actor?.name ?? actor?.uuid ?? "<unknown>"} does not support Foundry status effects.`);
+  }
+
+  const statusResult = await actor.toggleStatusEffect("dead", {
+    active: true,
+    overlay: true
+  });
+
+  return Object.freeze({
+    kind: "death",
+    actorUuid: actor?.uuid ?? null,
+    componentIndex: component.componentIndex ?? null,
+    category,
+    applied: true,
+    immune: false,
+    alreadyDead: false,
+    statusResult
+  });
+}
+
 export async function executeInstantComponents(definition, targets, options = {}) {
   const compiled = options.compiled ?? await compileEffectDefinition(definition, options.context ?? {});
   const instant = Array.isArray(compiled.instantComponents)
@@ -143,6 +212,8 @@ export async function executeInstantComponents(definition, targets, options = {}
     for (const component of instant) {
       if (component.kind === "damage") {
         results.push(await executeDamage(component, target, actor, options));
+      } else if (component.kind === "death") {
+        results.push(await executeDeath(component, target, actor, options));
       }
     }
   }

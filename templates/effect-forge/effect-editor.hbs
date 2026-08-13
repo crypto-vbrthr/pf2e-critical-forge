@@ -95,6 +95,10 @@
                   <i class="fa-solid fa-burst"></i>
                   {{localize "PF2E_CRITICAL_FORGE.EffectForge.Damage"}}
                 </button>
+                <button type="button" data-action="addDeath">
+                  <i class="fa-solid fa-skull"></i>
+                  {{localize "PF2E_CRITICAL_FORGE.EffectForge.Death"}}
+                </button>
                 <button type="button" data-action="addPersistentDamage">
                   <i class="fa-solid fa-droplet"></i>
                   {{localize "PF2E_CRITICAL_FORGE.EffectForge.PersistentDamage"}}
@@ -163,6 +167,9 @@
                     {{/if}}
                     {{#if component.isDamage}}
                       {{localize "PF2E_CRITICAL_FORGE.EffectForge.Damage"}}
+                    {{/if}}
+                    {{#if component.isDeath}}
+                      {{localize "PF2E_CRITICAL_FORGE.EffectForge.Death"}}
                     {{/if}}
                     {{#if component.isPersistentDamage}}
                       {{localize "PF2E_CRITICAL_FORGE.EffectForge.PersistentDamage"}}
@@ -326,6 +333,28 @@
                 <p class="effect-forge-field-hint effect-forge-instant-hint">
                   {{localize "PF2E_CRITICAL_FORGE.EffectForge.InstantDamageHint"}}
                 </p>
+              {{/if}}
+
+              {{#if component.isDeath}}
+                <div class="effect-forge-death-warning" role="note">
+                  <i class="fa-solid fa-triangle-exclamation"></i>
+                  <div>
+                    <strong>{{localize "PF2E_CRITICAL_FORGE.EffectForge.DeathWarningTitle"}}</strong>
+                    <p>{{localize "PF2E_CRITICAL_FORGE.EffectForge.DeathWarning"}}</p>
+                  </div>
+                </div>
+
+                <div class="effect-forge-grid death-grid">
+                  <label class="effect-forge-field">
+                    <span>{{localize "PF2E_CRITICAL_FORGE.EffectForge.DeathCategory.Label"}}</span>
+                    <select name="components.{{component.index}}.category">
+                      {{#each component.deathCategoryOptions as |option|}}
+                        <option value="{{option.value}}" {{#if option.selected}}selected{{/if}}>{{option.label}}</option>
+                      {{/each}}
+                    </select>
+                    <small class="effect-forge-field-hint">{{localize "PF2E_CRITICAL_FORGE.EffectForge.DeathCategory.Hint"}}</small>
+                  </label>
+                </div>
               {{/if}}
 
               {{#if component.isPersistentDamage}}

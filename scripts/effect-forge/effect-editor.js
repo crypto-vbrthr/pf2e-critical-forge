@@ -211,6 +211,13 @@ export class EffectEditorSession {
           damageType: String(data.get(`${prefix}.damageType`) ?? "").trim()
         };
       }
+      if (component.type === "death") {
+        return {
+          ...uiState,
+          type: "death",
+          category: String(data.get(`${prefix}.category`) ?? "direct").trim() || "direct"
+        };
+      }
       if (component.type === "persistentDamage") {
         const rawDc = String(data.get(`${prefix}.dc`) ?? "").trim();
         return {
@@ -322,6 +329,7 @@ export class EffectEditorSession {
       if (component.type === "condition") builder.addCondition(component.slug, component.value, { duration: component.duration });
       else if (component.type === "modifier") builder.addModifier(component);
       else if (component.type === "damage") builder.addDamage(component);
+      else if (component.type === "death") builder.addDeath(component);
       else if (component.type === "persistentDamage") builder.addPersistentDamage(component);
       else if (component.type === "resistance") builder.addResistance(component);
       else if (component.type === "weakness") builder.addWeakness(component);
@@ -435,6 +443,11 @@ function componentSummary(component) {
     case "damage":
       summary = `${component.formula} ${component.damageType}`;
       break;
+    case "death":
+      summary = localize(component.category === "death-effect"
+        ? "PF2E_CRITICAL_FORGE.EffectForge.DeathCategory.DeathEffect"
+        : "PF2E_CRITICAL_FORGE.EffectForge.DeathCategory.Direct");
+      break;
     case "persistentDamage":
       summary = `${component.formula} ${component.damageType}${component.dc ? ` · DC ${component.dc}` : ""}`;
       break;
@@ -490,6 +503,7 @@ function prepareComponent(component, index, state, { api, validationReport = nul
     isCondition: component.type === "condition",
     isModifier: component.type === "modifier",
     isDamage: component.type === "damage",
+    isDeath: component.type === "death",
     isPersistentDamage: component.type === "persistentDamage",
     isResistance: component.type === "resistance",
     isWeakness: component.type === "weakness",
@@ -504,7 +518,7 @@ function prepareComponent(component, index, state, { api, validationReport = nul
     componentDurationUnit: component.duration?.unit ?? "rounds",
     componentDurationExpiry: component.duration?.expiry ?? "turn-end",
     componentUnlimitedDuration: component.duration?.unit === "unlimited",
-    isInstant: component.type === "damage"
+    isInstant: ["damage", "death"].includes(component.type)
   };
 
   if (base.isCondition) {
@@ -524,6 +538,20 @@ function prepareComponent(component, index, state, { api, validationReport = nul
   }
   if (base.isDamage) {
     base.damageTypeGroups = getDamageTypeGroups(component.damageType);
+  }
+  if (base.isDeath) {
+    base.deathCategoryOptions = [
+      {
+        value: "direct",
+        label: game.i18n.localize("PF2E_CRITICAL_FORGE.EffectForge.DeathCategory.Direct"),
+        selected: component.category !== "death-effect"
+      },
+      {
+        value: "death-effect",
+        label: game.i18n.localize("PF2E_CRITICAL_FORGE.EffectForge.DeathCategory.DeathEffect"),
+        selected: component.category === "death-effect"
+      }
+    ];
   }
   if (base.isPersistentDamage) {
     base.damageTypeGroups = getDamageTypeGroups(component.damageType);
@@ -664,7 +692,7 @@ export class EmbeddedEffectEditor {
 
   #isEditorAction(action) {
     return new Set([
-      "toggleComponentMenu", "addCondition", "addModifier", "addDamage", "addPersistentDamage",
+      "toggleComponentMenu", "addCondition", "addModifier", "addDamage", "addDeath", "addPersistentDamage",
       "addResistance", "addWeakness", "addImmunity", "addFastHealing", "addRegeneration",
       "addTemporaryHitPoints", "addMovement", "addBaseSpeed", "removeComponent",
       "duplicateComponent", "moveComponentUp", "moveComponentDown", "toggleComponentCollapsed",
@@ -697,6 +725,7 @@ export class EmbeddedEffectEditor {
     if (action === "addCondition") components.push(attachComponentUiState({ type: "condition", slug: "frightened", value: 1 }));
     else if (action === "addModifier") components.push(attachComponentUiState({ type: "modifier", selector: "all", value: 1, modifierType: "status" }));
     else if (action === "addDamage") components.push(attachComponentUiState({ type: "damage", formula: "1d6", damageType: "poison" }));
+    else if (action === "addDeath") components.push(attachComponentUiState({ type: "death", category: "direct" }));
     else if (action === "addPersistentDamage") components.push(attachComponentUiState({ type: "persistentDamage", formula: "1d6", damageType: "bleed", dc: 15 }));
     else if (action === "addResistance") components.push(attachComponentUiState({ type: "resistance", resistanceType: "fire", value: 5 }));
     else if (action === "addWeakness") components.push(attachComponentUiState({ type: "weakness", weaknessType: "fire", value: 5 }));

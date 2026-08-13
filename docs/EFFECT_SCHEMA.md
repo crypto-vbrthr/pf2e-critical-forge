@@ -101,7 +101,7 @@ Unlimited duration:
 }
 ```
 
-Every persistent component may optionally define the same `duration` object. Instant components such as `damage` do not have a duration:
+Every persistent component may optionally define the same `duration` object. Instant components such as `damage` and `death` do not have a duration:
 
 ```js
 {
@@ -212,6 +212,37 @@ Typical Affliction phase example:
 ```
 
 The host decides **when** to execute the instant damage. Re-entering or reprocessing an Affliction stage may execute it again without requiring the persistent condition to be removed and recreated.
+
+## Instant death component
+
+```js
+{
+  type: "death",
+  category: "direct"
+}
+```
+
+Fields:
+
+- `category`: optional execution category, either `direct` or `death-effect`; the default is `direct`.
+
+`death` is an **instant component**. It creates no Rule Element and no persistent Effect Item, and it has no component duration. Execution marks the target as dead through the Foundry/PF2e status workflow. Running the component again against an already-dead target is idempotent.
+
+`direct` represents an unconditional immediate-death outcome and does not consult death-effect immunity. `death-effect` represents an outcome that should count as a PF2e death effect and is skipped when the target has applicable death-effect immunity.
+
+The Effect Editor displays a prominent warning because this component has an immediate and destructive result. If imported data supplies `duration`, validation keeps the definition valid but emits `DEATH_DURATION_IGNORED`. Invalid category values produce `DEATH_CATEGORY_INVALID`.
+
+Typical terminal Affliction stage:
+
+```js
+{
+  components: [
+    { type: "death", category: "direct" }
+  ]
+}
+```
+
+As with instant damage, the host decides **when** the death component executes. Reaching a terminal Affliction stage is one such host-controlled trigger.
 
 ## Persistent damage component
 

@@ -153,7 +153,7 @@ Important fields:
       durationSource: "instant"
     }
   ],
-  instantComponents: [ /* damage and future one-shot components */ ],
+  instantComponents: [ /* damage, death, and future one-shot components */ ],
   persistentComponents: [ /* components represented by native Effect Items */ ],
   durationGroups: [
     {
@@ -312,7 +312,7 @@ For a multi-duration definition, the selected Item becomes the primary segment. 
 
 ### `api.effects.execute(definition, targets, options?)`
 
-Executes only the definition's instant components. It does not create PF2e Effect Items. The first instant component is `damage`:
+Executes only the definition's instant components. It does not create PF2e Effect Items. Built-in instant components are `damage` and `death`. Damage example:
 
 ```js
 const results = await api.effects.execute({
@@ -330,6 +330,23 @@ const results = await api.effects.execute({
 For each target, Critical Forge creates a typed PF2e damage roll and delegates application to the PF2e Actor damage workflow. `options.skipIWR: true` may explicitly bypass immunity, weakness, and resistance handling; the default is `false`. Optional `item`, `rollOptions`, `shieldBlockRequest`, `outcome`, `notes`, `final`, and `label` context is forwarded where applicable.
 
 The returned array contains execution result records including the target Actor UUID, Token UUID, component index, original formula, damage type, evaluated roll, total, and PF2e application result.
+
+Death components use the same explicit execution path:
+
+```js
+await api.effects.execute({
+  schemaVersion: 2,
+  name: "Terminal Affliction",
+  duration: { value: -1, unit: "unlimited", expiry: null },
+  components: [
+    { type: "death", category: "death-effect" }
+  ],
+  application: {},
+  metadata: {}
+}, actor);
+```
+
+`category: "direct"` applies immediate death without consulting death-effect immunity. `category: "death-effect"` first checks applicable PF2e immunity. Already-dead Actors are treated idempotently and are not toggled again. Death components never create persistent Item sources and do not have durations.
 
 ### `api.effects.apply(definition, targets, options?)`
 
@@ -417,6 +434,7 @@ The original object is not mutated.
 | `addCondition(slug, value?, options?)` | Adds a PF2e condition component; `options.duration` is an optional override. |
 | `addModifier(options)` | Adds a modifier component with optional `duration`. |
 | `addDamage(options)` | Adds one-shot typed damage with `formula` and `damageType`; instant damage has no duration. |
+| `addDeath(options)` | Adds immediate death with `category: "direct" | "death-effect"`; instant death has no duration. |
 | `addPersistentDamage(options)` | Adds persistent damage with `formula`, `damageType`, and optional `dc`. |
 | `addResistance(options)` | Adds resistance with `resistanceType` and positive integer `value`. |
 | `addWeakness(options)` | Adds weakness with `weaknessType` and positive integer `value`. |
@@ -432,7 +450,7 @@ The original object is not mutated.
 | `removeComponent(index)` | Removes one component or throws `RangeError`. |
 | `build()` | Returns the immutable Effect Definition. |
 
-Every persistent built-in component accepts optional `duration: { value, unit, expiry }`. Omit it to inherit the global duration. Instant `damage` is the exception and deliberately has no duration. See [`COMPONENT_DURATIONS.md`](COMPONENT_DURATIONS.md).
+Every persistent built-in component accepts optional `duration: { value, unit, expiry }`. Omit it to inherit the global duration. Instant `damage` and `death` deliberately have no duration. See [`COMPONENT_DURATIONS.md`](COMPONENT_DURATIONS.md).
 
 Persistent-damage example:
 

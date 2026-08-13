@@ -35,6 +35,8 @@
 - [ ] Verify an incompatible capability requirement fails before any pack or provider is registered.
 - [ ] Verify world Item update, copy, Actor application, and unmanaged-rule preservation.
 - [ ] Build an effect with inherited and overridden component durations; verify world creation, Actor application, opening either segment, updating the bundle, expiration, and definition-based removal.
+- [ ] Build an effect with instant damage and verify execution applies damage once while no persistent damage Item is created.
+- [ ] Build a Death component and verify the editor warning, `direct` execution, already-dead idempotency, and `death-effect` immunity handling.
 - [ ] Create the ZIP with a single top-level `pf2e-critical-forge/` directory.
 - [ ] Test the ZIP with `unzip -t` or an equivalent archive test.
 - [ ] Install the exact ZIP in a clean user-data directory and repeat the startup smoke test.

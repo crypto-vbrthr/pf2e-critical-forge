@@ -548,7 +548,16 @@
       "ItemsCreated": "{count} Effekt-Items für „{name}“ erstellt.",
       "MultiDurationHint": "Komponenten mit abweichender Dauer werden als zusammengehörige PF2e-Effekt-Items erzeugt.",
       "Damage": "Schaden",
-      "InstantDamageHint": "Wird bei der Ausführung einmalig gewürfelt und als PF2e-Schaden angewendet. Diese Komponente erzeugt keinen dauerhaften Effekt."
+      "InstantDamageHint": "Wird bei der Ausführung einmalig gewürfelt und als PF2e-Schaden angewendet. Diese Komponente erzeugt keinen dauerhaften Effekt.",
+      "Death": "Tod",
+      "DeathWarningTitle": "Unmittelbare Todeswirkung",
+      "DeathWarning": "Diese Komponente tötet das Ziel unmittelbar, sobald sie ausgeführt wird. Verwende sie nur, wenn der zugrunde liegende Effekt tatsächlich den Tod des Ziels vorsieht.",
+      "DeathCategory": {
+        "Label": "Kategorie",
+        "Hint": "Direkter Tod ignoriert Immunität gegen Todeseffekte. „Todeseffekt“ respektiert eine passende PF2e-Immunität.",
+        "Direct": "Direkter Tod",
+        "DeathEffect": "Todeseffekt"
+      }
     },
     "Notifications": {
       "Initialized": "PF2E Critical Forge initialisiert.",
@@ -658,6 +667,10 @@
           "FormulaMissing": "Die Schadensformel darf nicht leer sein.",
           "TypeInvalid": "Unbekannte Schadensart: {damageType}.",
           "DurationIgnored": "Einmaliger Schaden besitzt keine Dauer. Eine angegebene Komponentendauer wird ignoriert."
+        },
+        "Death": {
+          "CategoryInvalid": "„{category}“ ist keine unterstützte Todeskategorie.",
+          "DurationIgnored": "Tod ist eine einmalige Wirkung und besitzt keine Dauer. Eine Komponentendauer wird ignoriert."
         }
       }
     },

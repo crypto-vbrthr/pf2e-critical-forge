@@ -150,6 +150,7 @@ export class EffectForgeApp extends HandlebarsApplicationMixin(ApplicationV2) {
       addCondition: EffectForgeApp.#addCondition,
       addModifier: EffectForgeApp.#addModifier,
       addDamage: EffectForgeApp.#addDamage,
+      addDeath: EffectForgeApp.#addDeath,
       addPersistentDamage: EffectForgeApp.#addPersistentDamage,
       addResistance: EffectForgeApp.#addResistance,
       addWeakness: EffectForgeApp.#addWeakness,
@@ -716,6 +717,7 @@ export class EffectForgeApp extends HandlebarsApplicationMixin(ApplicationV2) {
       isCondition: component.type === "condition",
       isModifier: component.type === "modifier",
       isDamage: component.type === "damage",
+      isDeath: component.type === "death",
       isPersistentDamage: component.type === "persistentDamage",
       isResistance: component.type === "resistance",
       isWeakness: component.type === "weakness",
@@ -732,7 +734,7 @@ export class EffectForgeApp extends HandlebarsApplicationMixin(ApplicationV2) {
       componentDurationUnit: component.duration?.unit ?? "rounds",
       componentDurationExpiry: component.duration?.expiry ?? "turn-end",
       componentUnlimitedDuration: component.duration?.unit === "unlimited",
-      isInstant: component.type === "damage"
+      isInstant: ["damage", "death"].includes(component.type)
     };
 
     if (base.isCondition) {
@@ -755,6 +757,21 @@ export class EffectForgeApp extends HandlebarsApplicationMixin(ApplicationV2) {
 
     if (base.isDamage) {
       base.damageTypeGroups = getDamageTypeGroups(component.damageType);
+    }
+
+    if (base.isDeath) {
+      base.deathCategoryOptions = [
+        {
+          value: "direct",
+          label: game.i18n.localize("PF2E_CRITICAL_FORGE.EffectForge.DeathCategory.Direct"),
+          selected: component.category !== "death-effect"
+        },
+        {
+          value: "death-effect",
+          label: game.i18n.localize("PF2E_CRITICAL_FORGE.EffectForge.DeathCategory.DeathEffect"),
+          selected: component.category === "death-effect"
+        }
+      ];
     }
 
     if (base.isPersistentDamage) {
@@ -832,6 +849,11 @@ export class EffectForgeApp extends HandlebarsApplicationMixin(ApplicationV2) {
         break;
       case "damage":
         summary = `${component.formula} ${component.damageType}`;
+        break;
+      case "death":
+        summary = localize(component.category === "death-effect"
+          ? "PF2E_CRITICAL_FORGE.EffectForge.DeathCategory.DeathEffect"
+          : "PF2E_CRITICAL_FORGE.EffectForge.DeathCategory.Direct");
         break;
       case "persistentDamage":
         summary = `${component.formula} ${component.damageType}${component.dc ? ` · DC ${component.dc}` : ""}`;
@@ -961,6 +983,14 @@ export class EffectForgeApp extends HandlebarsApplicationMixin(ApplicationV2) {
           type: "damage",
           formula: String(data.get(`${prefix}.formula`) ?? "").trim(),
           damageType: String(data.get(`${prefix}.damageType`) ?? "").trim()
+        };
+      }
+
+      if (component.type === "death") {
+        return {
+          ...uiState,
+          type: "death",
+          category: String(data.get(`${prefix}.category`) ?? "direct").trim() || "direct"
         };
       }
 
@@ -1101,6 +1131,8 @@ export class EffectForgeApp extends HandlebarsApplicationMixin(ApplicationV2) {
         builder.addModifier(component);
       } else if (component.type === "damage") {
         builder.addDamage(component);
+      } else if (component.type === "death") {
+        builder.addDeath(component);
       } else if (component.type === "persistentDamage") {
         builder.addPersistentDamage(component);
       } else if (component.type === "resistance") {
@@ -1405,6 +1437,18 @@ export class EffectForgeApp extends HandlebarsApplicationMixin(ApplicationV2) {
       type: "damage",
       formula: "1d6",
       damageType: "poison"
+    }));
+    this.componentMenuOpen = false;
+    this.#invalidatePreviews();
+    this.#markDirty();
+    this.#renderPreservingScroll();
+  }
+
+  static #addDeath() {
+    this.#syncStateFromForm();
+    this.state.components.push(attachComponentUiState({
+      type: "death",
+      category: "direct"
     }));
     this.componentMenuOpen = false;
     this.#invalidatePreviews();

@@ -3,6 +3,7 @@ import {
   buildCondition,
   buildModifier,
   buildDamage,
+  buildDeath,
   buildPersistentDamage,
   buildResistance,
   buildImmunity,
@@ -117,6 +118,11 @@ export class EffectBuilder {
 
   addDamage(options) {
     this.#definition.components.push(buildDamage(options));
+    return this;
+  }
+
+  addDeath(options = {}) {
+    this.#definition.components.push(buildDeath(options));
     return this;
   }
 

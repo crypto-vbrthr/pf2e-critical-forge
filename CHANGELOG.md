@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.1-rc.3
+
+- Added the instant Effect Definition component `death` for explicit immediate-death outcomes without simulating them through `dying`.
+- Added `direct` and `death-effect` categories: direct death bypasses death-effect immunity, while `death-effect` respects applicable PF2e death-effect immunity before execution.
+- Death execution is idempotent for already-dead Actors and uses Foundry/PF2e's configured `dead` status with overlay presentation rather than directly manipulating Hit Points.
+- Added full standalone and Embedded Effect Editor support for Death, including a prominent destructive-action warning, category selector, and deliberately no duration controls.
+- Added `EffectBuilder.addDeath()` and compiler/validator support while preserving Effect Definition schema version `2`.
+- Raised the public Effect Engine API version to `0.9.6`; the existing `effects.execute()` path now handles both `damage` and `death` instant components.
+- Synchronized module/package/runtime version metadata at `1.0.1-rc.3` and added instant-death regression coverage.
+
 ## 1.0.1-rc.2
 
 - Added the Effect Definition component `damage` for one-shot typed PF2e damage with fixed or rolled formulas such as `8` or `2d6+3`.

@@ -316,6 +316,13 @@
   border-color: rgba(228, 88, 72, 0.94);
 }
 
+.effect-forge-component-card.component-death {
+  border-color: rgba(175, 42, 49, 0.98);
+  background:
+    linear-gradient(120deg, rgba(168, 35, 44, 0.075), transparent 58%),
+    var(--ef-panel-alt);
+}
+
 .effect-forge-component-card.component-persistentDamage {
   border-color: rgba(220, 103, 103, 0.88);
 }
@@ -352,6 +359,32 @@
   border-color: rgba(91, 207, 224, 0.92);
 }
 
+.effect-forge-death-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.72rem 0.8rem;
+  border: 1px solid rgba(220, 73, 83, 0.72);
+  border-radius: 6px;
+  background: rgba(129, 25, 34, 0.18);
+  color: #f0c4c8;
+}
+
+.effect-forge-death-warning > i {
+  margin-top: 0.12rem;
+  color: #e56770;
+  font-size: 1.05rem;
+}
+
+.effect-forge-death-warning strong {
+  color: #f2d6d9;
+}
+
+.effect-forge-death-warning p {
+  margin: 0.2rem 0 0;
+  line-height: 1.35;
+}
+
 .effect-forge-component-card > header {
   display: flex;
   align-items: center;
@@ -383,6 +416,10 @@
 
 .component-damage .component-number {
   background: #d84f3c;
+}
+
+.component-death .component-number {
+  background: #8e2630;
 }
 
 .component-persistentDamage .component-number {

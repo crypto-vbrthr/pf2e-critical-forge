@@ -9,7 +9,7 @@ PF2E Critical Forge consists of two optional user-facing tools built on one alwa
 
 ## Status
 
-Version `1.0.1-rc.2` adds an **instant damage component** and an explicit Effect Engine execution path while retaining the reusable embedded Effect Editor introduced by the previous release candidate. Normal `damage` is rolled once when executed and delegated to PF2e damage application; `persistentDamage` remains a persistent condition-based component. The public Effect Engine API is `0.9.5`.
+Version `1.0.1-rc.3` extends the instant Effect Engine with an explicit **death component** alongside one-shot typed damage. Death can be authored as direct death or as a death effect that respects applicable PF2e death-effect immunity, and the Effect Editor displays a prominent warning before such a component is configured. The public Effect Engine API is `0.9.6`.
 
 The module targets **Foundry VTT 14** with **PF2e 8.1.2 or newer**.
 
@@ -17,7 +17,7 @@ The current module includes:
 
 - the complete Effect Engine and polished Effect Forge from the `0.4.0` release-candidate line;
 - optional duration overrides on persistent Effect components, compiled into linked native PF2e Effect Item bundles when durations differ;
-- instant typed damage components with a public `effects.execute()` API and automatic execution through `effects.apply()`;
+- instant typed damage and immediate-death components with a public `effects.execute()` API and automatic execution through `effects.apply()`;
 - versioned Critical Card and Card Pack schemas;
 - transactional Pack Registry, globally indexed Card Registry, and rollback-safe world-pack persistence;
 - localized title, description, and effect-name resolution with fallbacks;
