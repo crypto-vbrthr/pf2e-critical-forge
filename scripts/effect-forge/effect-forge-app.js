@@ -149,6 +149,7 @@ export class EffectForgeApp extends HandlebarsApplicationMixin(ApplicationV2) {
       toggleComponentMenu: EffectForgeApp.#toggleComponentMenu,
       addCondition: EffectForgeApp.#addCondition,
       addModifier: EffectForgeApp.#addModifier,
+      addDamage: EffectForgeApp.#addDamage,
       addPersistentDamage: EffectForgeApp.#addPersistentDamage,
       addResistance: EffectForgeApp.#addResistance,
       addWeakness: EffectForgeApp.#addWeakness,
@@ -714,6 +715,7 @@ export class EffectForgeApp extends HandlebarsApplicationMixin(ApplicationV2) {
       hasValidationStatus: Boolean(componentValidation),
       isCondition: component.type === "condition",
       isModifier: component.type === "modifier",
+      isDamage: component.type === "damage",
       isPersistentDamage: component.type === "persistentDamage",
       isResistance: component.type === "resistance",
       isWeakness: component.type === "weakness",
@@ -729,7 +731,8 @@ export class EffectForgeApp extends HandlebarsApplicationMixin(ApplicationV2) {
         : (component.duration?.value ?? 1),
       componentDurationUnit: component.duration?.unit ?? "rounds",
       componentDurationExpiry: component.duration?.expiry ?? "turn-end",
-      componentUnlimitedDuration: component.duration?.unit === "unlimited"
+      componentUnlimitedDuration: component.duration?.unit === "unlimited",
+      isInstant: component.type === "damage"
     };
 
     if (base.isCondition) {
@@ -748,6 +751,10 @@ export class EffectForgeApp extends HandlebarsApplicationMixin(ApplicationV2) {
         label: game.i18n.localize(key),
         selected: component.modifierType === value
       }));
+    }
+
+    if (base.isDamage) {
+      base.damageTypeGroups = getDamageTypeGroups(component.damageType);
     }
 
     if (base.isPersistentDamage) {
@@ -822,6 +829,9 @@ export class EffectForgeApp extends HandlebarsApplicationMixin(ApplicationV2) {
         break;
       case "modifier":
         summary = `${component.value > 0 ? "+" : ""}${component.value} ${component.modifierType} · ${component.selector}`;
+        break;
+      case "damage":
+        summary = `${component.formula} ${component.damageType}`;
         break;
       case "persistentDamage":
         summary = `${component.formula} ${component.damageType}${component.dc ? ` · DC ${component.dc}` : ""}`;
@@ -942,6 +952,15 @@ export class EffectForgeApp extends HandlebarsApplicationMixin(ApplicationV2) {
           type: "condition",
           slug: String(data.get(`${prefix}.slug`) ?? "").trim(),
           value: raw === "" ? undefined : Number.parseInt(raw, 10)
+        };
+      }
+
+      if (component.type === "damage") {
+        return {
+          ...uiState,
+          type: "damage",
+          formula: String(data.get(`${prefix}.formula`) ?? "").trim(),
+          damageType: String(data.get(`${prefix}.damageType`) ?? "").trim()
         };
       }
 
@@ -1080,6 +1099,8 @@ export class EffectForgeApp extends HandlebarsApplicationMixin(ApplicationV2) {
         builder.addCondition(component.slug, component.value, { duration: component.duration });
       } else if (component.type === "modifier") {
         builder.addModifier(component);
+      } else if (component.type === "damage") {
+        builder.addDamage(component);
       } else if (component.type === "persistentDamage") {
         builder.addPersistentDamage(component);
       } else if (component.type === "resistance") {
@@ -1371,6 +1392,19 @@ export class EffectForgeApp extends HandlebarsApplicationMixin(ApplicationV2) {
       selector: "will",
       value: -1,
       modifierType: "circumstance"
+    }));
+    this.componentMenuOpen = false;
+    this.#invalidatePreviews();
+    this.#markDirty();
+    this.#renderPreservingScroll();
+  }
+
+  static #addDamage() {
+    this.#syncStateFromForm();
+    this.state.components.push(attachComponentUiState({
+      type: "damage",
+      formula: "1d6",
+      damageType: "poison"
     }));
     this.componentMenuOpen = false;
     this.#invalidatePreviews();

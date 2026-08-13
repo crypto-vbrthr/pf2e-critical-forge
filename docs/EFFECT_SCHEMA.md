@@ -101,7 +101,7 @@ Unlimited duration:
 }
 ```
 
-Every component may optionally define the same `duration` object:
+Every persistent component may optionally define the same `duration` object. Instant components such as `damage` do not have a duration:
 
 ```js
 {
@@ -116,7 +116,7 @@ Every component may optionally define the same `duration` object:
 }
 ```
 
-Omitting `component.duration` means **inherit the global duration**. An explicit component duration may also be `unlimited`. An override equal to the global duration is legal and compiles into the same native Item segment.
+For persistent components, omitting `component.duration` means **inherit the global duration**. An explicit component duration may also be `unlimited`. An override equal to the global duration is legal and compiles into the same native Item segment.
 
 PF2e Effect Items have one Item-level duration. When effective component durations differ, Critical Forge therefore compiles the logical definition into a linked bundle of native Effect Items. Each segment contains only the Rule Elements for its duration, while every segment stores the complete schema-2 definition in module flags. See [`COMPONENT_DURATIONS.md`](COMPONENT_DURATIONS.md).
 
@@ -180,6 +180,38 @@ Multiple selectors:
 ```
 
 Unknown but syntactically valid selectors are allowed and reported as custom selectors. See [`SELECTORS.md`](SELECTORS.md).
+
+## Instant damage component
+
+```js
+{
+  type: "damage",
+  formula: "2d6+3",
+  damageType: "poison"
+}
+```
+
+Fields:
+
+- `formula`: required non-empty PF2e damage formula string; fixed values such as `8` are also valid;
+- `damageType`: required value registered in the damage-type catalog.
+
+`damage` is an **instant component**. It is rolled once when explicitly executed and is not converted into a PF2e Rule Element or persistent Effect Item. It therefore has no component duration. If imported data supplies `duration` on a damage component, validation keeps the definition valid but emits `DAMAGE_DURATION_IGNORED`.
+
+Compilation exposes instant and persistent components separately. Use `api.effects.execute()` when only the one-shot result is wanted, or `api.effects.apply()` to apply persistent components and execute instant components together. A definition containing only instant components produces no native PF2e Effect Item source.
+
+Typical Affliction phase example:
+
+```js
+{
+  components: [
+    { type: "damage", formula: "2d6", damageType: "poison" },
+    { type: "condition", slug: "sickened", value: 1 }
+  ]
+}
+```
+
+The host decides **when** to execute the instant damage. Re-entering or reprocessing an Affliction stage may execute it again without requiring the persistent condition to be removed and recreated.
 
 ## Persistent damage component
 

@@ -27,15 +27,18 @@ export async function compileEffectDefinition(definition, context = {}) {
       durationSource: resolved.source
     });
 
+    const isInstant = compiled.execution === "instant";
     components.push(Object.freeze({
       ...compiled,
       componentIndex: index,
-      duration: foundry.utils.deepFreeze(foundry.utils.deepClone(resolved.duration)),
-      durationSource: resolved.source
+      duration: isInstant ? null : foundry.utils.deepFreeze(foundry.utils.deepClone(resolved.duration)),
+      durationSource: isInstant ? "instant" : resolved.source
     }));
   }
 
-  const durationGroups = groupCompiledComponents(components, globalDuration);
+  const instantComponents = components.filter((component) => component.execution === "instant");
+  const persistentComponents = components.filter((component) => component.execution !== "instant");
+  const durationGroups = groupCompiledComponents(persistentComponents, globalDuration);
 
   return Object.freeze({
     definition: foundry.utils.deepFreeze(foundry.utils.deepClone(cloned)),
@@ -46,6 +49,8 @@ export async function compileEffectDefinition(definition, context = {}) {
     img: cloned.img ?? "icons/svg/aura.svg",
     duration: foundry.utils.deepFreeze(foundry.utils.deepClone(globalDuration)),
     components: Object.freeze(components),
+    instantComponents: Object.freeze(instantComponents),
+    persistentComponents: Object.freeze(persistentComponents),
     durationGroups: Object.freeze(durationGroups),
     requiresDurationSplit: durationGroups.length > 1,
     application: cloned.application ?? {},

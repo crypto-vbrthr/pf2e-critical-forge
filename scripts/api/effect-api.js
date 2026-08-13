@@ -14,6 +14,7 @@ import {
   buildPf2eEffectSources
 } from "../effect-engine/compiler/pf2e-item-builder.js";
 import { NotImplementedError } from "../core/errors.js";
+import { executeInstantComponents } from "../effect-engine/instant-execution.js";
 import { extractEffectDefinitionFromItem } from "../effect-engine/item-definition-adapter.js";
 import { migrateEffectDefinition } from "../effect-engine/migration/migration-engine.js";
 import {
@@ -47,6 +48,7 @@ export function createEffectApi() {
     parseImport: (value, options = {}) => parseEffectImport(value, options),
     updateItem: (item, definition, options = {}) => updateEffectItem(item, definition, options),
     apply: (definition, targets, options = {}) => applyEffectToTargets(definition, targets, options),
+    execute: (definition, targets, options = {}) => executeInstantComponents(definition, targets, options),
     remove: (definitionId, targets) => removeEffectsByDefinitionId(definitionId, targets),
     checkCompatibility: (definition, target, options = {}) =>
       checkEffectCompatibility(definition, target, options),

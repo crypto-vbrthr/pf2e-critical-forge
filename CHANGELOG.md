@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.1-rc.2
+
+- Added the Effect Definition component `damage` for one-shot typed PF2e damage with fixed or rolled formulas such as `8` or `2d6+3`.
+- Added `api.effects.execute(definition, targets, options)` for explicit execution of instant components without creating persistent Effect Items.
+- Extended `api.effects.apply()` so persistent components are applied normally and instant components execute once by default; `executeInstant: false` suppresses the instant phase.
+- Split compiled definitions into `instantComponents` and `persistentComponents`; instant components do not participate in duration grouping and never create native Effect Item segments.
+- Damage execution builds a typed PF2e `DamageRoll` and delegates resolution to the target Actor's PF2e damage application workflow instead of editing Hit Points directly.
+- Added full Effect Forge and Embedded Effect Editor authoring support for the new Damage component, including formula and damage-type fields and no duration controls.
+- Added `EffectBuilder.addDamage()` and preserved Effect Definition schema version `2` because the new component type is additive.
+- Raised the public Effect Engine API version to `0.9.5`; all existing methods remain available and `execute` is additive.
+- Synchronized module/package/runtime version metadata at `1.0.1-rc.2` and added instant-damage regression coverage.
+
 ## 1.0.0-rc.1
 
 - Refactored the Effect Forge around one reusable embedded Effect Editor surface. The standalone Effect Forge now renders the same editor template exposed to host applications.

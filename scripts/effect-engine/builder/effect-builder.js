@@ -2,6 +2,7 @@ import { EFFECT_SCHEMA_VERSION } from "../../constants.js";
 import {
   buildCondition,
   buildModifier,
+  buildDamage,
   buildPersistentDamage,
   buildResistance,
   buildImmunity,
@@ -111,6 +112,11 @@ export class EffectBuilder {
 
   addModifier(options) {
     this.#definition.components.push(buildModifier(options));
+    return this;
+  }
+
+  addDamage(options) {
+    this.#definition.components.push(buildDamage(options));
     return this;
   }
 

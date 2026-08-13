@@ -91,6 +91,10 @@
                   <i class="fa-solid fa-sliders"></i>
                   {{localize "PF2E_CRITICAL_FORGE.EffectForge.Modifier"}}
                 </button>
+                <button type="button" data-action="addDamage">
+                  <i class="fa-solid fa-burst"></i>
+                  {{localize "PF2E_CRITICAL_FORGE.EffectForge.Damage"}}
+                </button>
                 <button type="button" data-action="addPersistentDamage">
                   <i class="fa-solid fa-droplet"></i>
                   {{localize "PF2E_CRITICAL_FORGE.EffectForge.PersistentDamage"}}
@@ -156,6 +160,9 @@
                     {{/if}}
                     {{#if component.isModifier}}
                       {{localize "PF2E_CRITICAL_FORGE.EffectForge.Modifier"}}
+                    {{/if}}
+                    {{#if component.isDamage}}
+                      {{localize "PF2E_CRITICAL_FORGE.EffectForge.Damage"}}
                     {{/if}}
                     {{#if component.isPersistentDamage}}
                       {{localize "PF2E_CRITICAL_FORGE.EffectForge.PersistentDamage"}}
@@ -288,6 +295,37 @@
                   >
                   <small class="effect-forge-field-hint">{{localize "PF2E_CRITICAL_FORGE.EffectForge.CustomSelectorHint"}}</small>
                 </label>
+              {{/if}}
+
+              {{#if component.isDamage}}
+                <div class="effect-forge-grid damage-grid">
+                  <label class="effect-forge-field">
+                    <span>{{localize "PF2E_CRITICAL_FORGE.EffectForge.DamageFormula"}}</span>
+                    <input
+                      type="text"
+                      name="components.{{component.index}}.formula"
+                      value="{{component.formula}}"
+                      placeholder="2d6+3"
+                      required
+                    >
+                  </label>
+
+                  <label class="effect-forge-field">
+                    <span>{{localize "PF2E_CRITICAL_FORGE.EffectForge.DamageType"}}</span>
+                    <select name="components.{{component.index}}.damageType">
+                      {{#each component.damageTypeGroups as |group|}}
+                        <optgroup label="{{group.label}}">
+                          {{#each group.options as |option|}}
+                            <option value="{{option.value}}" {{#if option.selected}}selected{{/if}}>{{option.label}}</option>
+                          {{/each}}
+                        </optgroup>
+                      {{/each}}
+                    </select>
+                  </label>
+                </div>
+                <p class="effect-forge-field-hint effect-forge-instant-hint">
+                  {{localize "PF2E_CRITICAL_FORGE.EffectForge.InstantDamageHint"}}
+                </p>
               {{/if}}
 
               {{#if component.isPersistentDamage}}
@@ -540,6 +578,7 @@
                 </div>
               {{/if}}
 
+              {{#unless component.isInstant}}
               <section class="effect-forge-component-duration" data-component-duration>
                 <header>
                   <label class="effect-forge-checkbox">
@@ -611,6 +650,7 @@
                   <span>{{localize "PF2E_CRITICAL_FORGE.EffectForge.UnlimitedDuration"}}</span>
                 </label>
               </section>
+              {{/unless}}
               {{/if}}
             </article>
           {{else}}

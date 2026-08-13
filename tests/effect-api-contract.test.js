@@ -7,8 +7,8 @@ installFoundryMock();
 const { API_VERSION } = await import("../scripts/constants.js");
 const { createEffectApi } = await import("../scripts/api/effect-api.js");
 
-test("Effect Engine public API version remains unchanged by the editor refactor", () => {
-  assert.equal(API_VERSION, "0.9.4");
+test("Effect Engine public API version exposes instant execution support", () => {
+  assert.equal(API_VERSION, "0.9.5");
 });
 
 test("Effect Engine public API surface remains backward compatible", () => {
@@ -22,6 +22,7 @@ test("Effect Engine public API surface remains backward compatible", () => {
     "createExport",
     "createItem",
     "createItems",
+    "execute",
     "migrate",
     "parseImport",
     "postToChat",

@@ -546,7 +546,9 @@
       "ComponentDurationInheritanceHint": "Without an individual duration, the global effect duration is inherited.",
       "ComponentDurationShort": "Duration",
       "ItemsCreated": "Created {count} Effect Items for “{name}”.",
-      "MultiDurationHint": "Components with different durations are created as a linked set of PF2e Effect Items."
+      "MultiDurationHint": "Components with different durations are created as a linked set of PF2e Effect Items.",
+      "Damage": "Damage",
+      "InstantDamageHint": "Rolled once when executed and applied as PF2e damage. This component does not create a persistent effect."
     },
     "Notifications": {
       "Initialized": "PF2E Critical Forge initialized.",
@@ -651,6 +653,11 @@
           "TypeInvalid": "“{movementType}” cannot be granted as a base Speed.",
           "ValueInvalid": "The base Speed must be a positive integer.",
           "UnusualIncrement": "The base Speed {value} does not use the usual 5-foot increment."
+        },
+        "Damage": {
+          "FormulaMissing": "The damage formula must not be empty.",
+          "TypeInvalid": "Unknown damage type: {damageType}.",
+          "DurationIgnored": "Instant damage has no duration. A component duration is ignored."
         }
       }
     },

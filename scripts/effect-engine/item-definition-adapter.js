@@ -12,6 +12,7 @@ import {
 const GUI_COMPONENT_TYPES = new Set([
   "condition",
   "modifier",
+  "damage",
   "persistentDamage",
   "resistance",
   "weakness",

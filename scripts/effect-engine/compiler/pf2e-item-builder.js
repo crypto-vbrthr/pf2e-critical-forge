@@ -62,14 +62,19 @@ function buildSource(compiled, group, segment) {
 }
 
 export function buildPf2eEffectSources(compiled, { bundleId = null } = {}) {
+  const persistentComponents = Array.isArray(compiled.persistentComponents)
+    ? compiled.persistentComponents
+    : compiled.components.filter((component) => component.execution !== "instant");
+  if (persistentComponents.length === 0) return [];
+
   const groups = Array.isArray(compiled.durationGroups) && compiled.durationGroups.length > 0
     ? compiled.durationGroups
     : [{
         index: 0,
         key: "global",
         duration: compiled.duration,
-        components: compiled.components,
-        componentIndexes: compiled.components.map((component, index) => component.componentIndex ?? index),
+        components: persistentComponents,
+        componentIndexes: persistentComponents.map((component, index) => component.componentIndex ?? index),
         usesGlobalDuration: true
       }];
 

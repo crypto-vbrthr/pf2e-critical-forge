@@ -196,7 +196,8 @@
 .effect-forge-grid.three-columns,
 .effect-forge-grid.modifier-grid,
 .effect-forge-grid.movement-grid,
-.effect-forge-grid.persistent-damage-grid {
+.effect-forge-grid.persistent-damage-grid,
+.effect-forge-grid.damage-grid {
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(110px, 0.72fr);
 }
 
@@ -311,6 +312,10 @@
   border-color: rgba(145, 91, 208, 0.85);
 }
 
+.effect-forge-component-card.component-damage {
+  border-color: rgba(228, 88, 72, 0.94);
+}
+
 .effect-forge-component-card.component-persistentDamage {
   border-color: rgba(220, 103, 103, 0.88);
 }
@@ -374,6 +379,10 @@
 
 .component-modifier .component-number {
   background: var(--ef-purple-bright);
+}
+
+.component-damage .component-number {
+  background: #d84f3c;
 }
 
 .component-persistentDamage .component-number {
@@ -647,6 +656,7 @@
   .effect-forge-grid.base-speed-grid,
   .effect-forge-grid.condition-grid,
   .effect-forge-grid.persistent-damage-grid,
+  .effect-forge-grid.damage-grid,
   .effect-forge-grid.resistance-grid,
   .effect-forge-grid.weakness-grid,
   .effect-forge-grid.regeneration-grid {

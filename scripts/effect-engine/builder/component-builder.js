@@ -72,6 +72,24 @@ export function buildModifier({
   return Object.freeze(component);
 }
 
+
+export function buildDamage({ formula, damageType } = {}) {
+  const normalizedFormula = String(formula ?? "").trim();
+  if (!normalizedFormula) {
+    throw new TypeError("Damage formula must not be empty.");
+  }
+
+  const normalizedDamageType = String(damageType ?? "").trim();
+  if (!normalizedDamageType) {
+    throw new TypeError("Damage type must not be empty.");
+  }
+
+  return Object.freeze({
+    type: "damage",
+    formula: normalizedFormula,
+    damageType: normalizedDamageType
+  });
+}
 export function buildPersistentDamage({ formula, damageType, dc, duration = null } = {}) {
   const normalizedFormula = String(formula ?? "").trim();
   if (!normalizedFormula) {

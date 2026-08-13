@@ -1,6 +1,7 @@
 import { compileEffectDefinition } from "./compiler/effect-compiler.js";
 import { buildPf2eEffectSources } from "./compiler/pf2e-item-builder.js";
 import { MODULE_ID } from "../constants.js";
+import { executeInstantComponents } from "./instant-execution.js";
 
 function resolveActor(target) {
   if (!target) return null;
@@ -111,6 +112,12 @@ export async function updateEffectItem(item, definition, options = {}) {
     options.unmanagedRules
   );
 
+  if (sources.length === 0) {
+    throw new TypeError(
+      "An instant-only Effect Definition cannot update a persistent PF2e Effect Item. Use effects.execute() to run instant components."
+    );
+  }
+
   const siblings = durationSiblings(item, previousBundleId);
   const updated = await item.update(itemChanges(sources[0]), { render: options.render ?? true });
   await deleteDocuments(siblings);
@@ -157,16 +164,25 @@ export async function applyEffectToTargets(definition, targets, options = {}) {
       buildPf2eEffectSources(compiled, { bundleId }),
       options.unmanagedRules
     );
-    const created = await actor.createEmbeddedDocuments(
-      "Item",
-      foundry.utils.deepClone(sources),
-      {
-        renderSheet: false,
-        ...(options.creationOptions ?? {}),
-        [MODULE_ID]: { durationBundleComplete: true }
-      }
-    );
-    results.push(...created);
+    if (sources.length > 0) {
+      const created = await actor.createEmbeddedDocuments(
+        "Item",
+        foundry.utils.deepClone(sources),
+        {
+          renderSheet: false,
+          ...(options.creationOptions ?? {}),
+          [MODULE_ID]: { durationBundleComplete: true }
+        }
+      );
+      results.push(...created);
+    }
+  }
+
+  if (options.executeInstant !== false && compiled.instantComponents.length > 0) {
+    await executeInstantComponents(definition, targets, {
+      ...options,
+      compiled
+    });
   }
 
   return results;

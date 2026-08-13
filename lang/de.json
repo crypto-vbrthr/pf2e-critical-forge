@@ -546,7 +546,9 @@
       "ComponentDurationInheritanceHint": "Ohne eigene Dauer gilt die globale Effektdauer.",
       "ComponentDurationShort": "Dauer",
       "ItemsCreated": "{count} Effekt-Items für „{name}“ erstellt.",
-      "MultiDurationHint": "Komponenten mit abweichender Dauer werden als zusammengehörige PF2e-Effekt-Items erzeugt."
+      "MultiDurationHint": "Komponenten mit abweichender Dauer werden als zusammengehörige PF2e-Effekt-Items erzeugt.",
+      "Damage": "Schaden",
+      "InstantDamageHint": "Wird bei der Ausführung einmalig gewürfelt und als PF2e-Schaden angewendet. Diese Komponente erzeugt keinen dauerhaften Effekt."
     },
     "Notifications": {
       "Initialized": "PF2E Critical Forge initialisiert.",
@@ -651,6 +653,11 @@
           "TypeInvalid": "„{movementType}“ kann nicht als Grundbewegungsrate verliehen werden.",
           "ValueInvalid": "Die Grundbewegungsrate muss eine positive ganze Zahl sein.",
           "UnusualIncrement": "Die Grundbewegungsrate {value} verwendet nicht das übliche 5-Fuß-Raster."
+        },
+        "Damage": {
+          "FormulaMissing": "Die Schadensformel darf nicht leer sein.",
+          "TypeInvalid": "Unbekannte Schadensart: {damageType}.",
+          "DurationIgnored": "Einmaliger Schaden besitzt keine Dauer. Eine angegebene Komponentendauer wird ignoriert."
         }
       }
     },

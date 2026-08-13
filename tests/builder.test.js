@@ -21,6 +21,10 @@ test("EffectBuilder creates an immutable normalized definition", () => {
       modifierType: "circumstance",
       predicate: ["self:condition:frightened"]
     })
+    .addDamage({
+      formula: "2d6+3",
+      damageType: "fire"
+    })
     .addPersistentDamage({
       formula: "1d6",
       damageType: "bleed",
@@ -60,39 +64,44 @@ test("EffectBuilder creates an immutable normalized definition", () => {
   });
   assert.equal(definition.components[1].value, -1);
   assert.deepEqual(definition.components[2], {
+    type: "damage",
+    formula: "2d6+3",
+    damageType: "fire"
+  });
+  assert.deepEqual(definition.components[3], {
     type: "persistentDamage",
     formula: "1d6",
     damageType: "bleed",
     dc: 17
   });
-  assert.deepEqual(definition.components[3], {
+  assert.deepEqual(definition.components[4], {
     type: "resistance",
     resistanceType: "fire",
     value: 5
   });
-  assert.deepEqual(definition.components[4], {
+  assert.deepEqual(definition.components[5], {
     type: "weakness",
     weaknessType: "cold",
     value: 3
   });
-  assert.deepEqual(definition.components[5], {
+  assert.deepEqual(definition.components[6], {
     type: "immunity",
     immunityType: "poison"
   });
-  assert.deepEqual(definition.components[6], {
+  assert.deepEqual(definition.components[7], {
     type: "fastHealing",
     value: 4
   });
-  assert.deepEqual(definition.components[7], {
+  assert.deepEqual(definition.components[8], {
     type: "regeneration",
     value: 5,
     deactivatedBy: ["acid", "fire"]
   });
-  assert.deepEqual(definition.components[8], {
+  assert.deepEqual(definition.components[9], {
     type: "temporaryHitPoints",
     value: 7
   });
-  assert.deepEqual(definition.components[9], {
+  assert.deepEqual(definition.components[10], {
     type: "baseSpeed",
     movementType: "fly",
     value: 30
@@ -148,6 +157,14 @@ test("builder rejects malformed component and duration input", () => {
   );
   assert.throws(
     () => createEffectBuilder().setDuration(1, "centuries", "turn-end"),
+    TypeError
+  );
+  assert.throws(
+    () => createEffectBuilder().addDamage({ formula: "", damageType: "fire" }),
+    TypeError
+  );
+  assert.throws(
+    () => createEffectBuilder().addDamage({ formula: "1d6", damageType: "" }),
     TypeError
   );
   assert.throws(

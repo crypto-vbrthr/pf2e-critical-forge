@@ -142,8 +142,19 @@ Important fields:
       componentIndex: 0,
       duration: { value: 1, unit: "rounds", expiry: "turn-end" },
       durationSource: "component"
+    },
+    {
+      kind: "damage",
+      execution: "instant",
+      formula: "2d6",
+      damageType: "poison",
+      componentIndex: 1,
+      duration: null,
+      durationSource: "instant"
     }
   ],
+  instantComponents: [ /* damage and future one-shot components */ ],
+  persistentComponents: [ /* components represented by native Effect Items */ ],
   durationGroups: [
     {
       index: 0,
@@ -157,7 +168,7 @@ Important fields:
 }
 ```
 
-`durationSource` is `"global"` when the component inherits the Effect Definition duration and `"component"` when it declares an override. Components with the same effective duration share a group.
+`durationSource` is `"global"` when a persistent component inherits the Effect Definition duration, `"component"` when it declares an override, and `"instant"` for one-shot components. Only `persistentComponents` participate in duration grouping.
 
 Compilation is asynchronous because condition UUIDs and metadata may need to be resolved from the PF2e condition compendium.
 
@@ -189,7 +200,7 @@ Returns every PF2e Effect Item source required for one logical definition.
 const sources = await api.effects.toItemSources(definition);
 ```
 
-The returned array always contains at least one source. Distinct effective durations produce linked sources with:
+Instant components are intentionally omitted from native Item sources. A definition containing only instant components returns an empty array. Distinct effective durations among persistent components produce linked sources with:
 
 - a matching Item-level duration;
 - only the Rule Elements belonging to that duration;
@@ -209,7 +220,7 @@ const primary = await api.effects.createItem(definition, {
 });
 ```
 
-When component durations differ, sibling Items are created as well.
+When component durations differ, sibling Items are created as well. Instant-only definitions create no world Item and return `null`; use `api.effects.execute()` to run them.
 
 ### `api.effects.createItems(definition, options?)`
 
@@ -222,7 +233,7 @@ const items = await api.effects.createItems(definition, {
 });
 ```
 
-Only the primary sheet is opened. Unmanaged Rule Elements are attached to the primary segment only.
+Only the primary sheet is opened. Unmanaged Rule Elements are attached to the primary segment only. An instant-only definition returns an empty array because instant components are execution events rather than persistent documents.
 
 ### `api.effects.readItem(item)`
 
@@ -299,9 +310,30 @@ await api.effects.updateItem(item, loaded.definition, {
 
 For a multi-duration definition, the selected Item becomes the primary segment. Existing siblings with the same bundle ID are removed and the current duration groups are recreated. The complete definition remains readable from every new segment.
 
+### `api.effects.execute(definition, targets, options?)`
+
+Executes only the definition's instant components. It does not create PF2e Effect Items. The first instant component is `damage`:
+
+```js
+const results = await api.effects.execute({
+  schemaVersion: 2,
+  name: "Venom Pulse",
+  duration: { value: -1, unit: "unlimited", expiry: null },
+  components: [
+    { type: "damage", formula: "2d6+3", damageType: "poison" }
+  ],
+  application: {},
+  metadata: {}
+}, actor);
+```
+
+For each target, Critical Forge creates a typed PF2e damage roll and delegates application to the PF2e Actor damage workflow. `options.skipIWR: true` may explicitly bypass immunity, weakness, and resistance handling; the default is `false`. Optional `item`, `rollOptions`, `shieldBlockRequest`, `outcome`, `notes`, `final`, and `label` context is forwarded where applicable.
+
+The returned array contains execution result records including the target Actor UUID, Token UUID, component index, original formula, damage type, evaluated roll, total, and PF2e application result.
+
 ### `api.effects.apply(definition, targets, options?)`
 
-Creates the logical effect as embedded PF2e Effect Items on one or more Actor or Token targets.
+Applies the complete logical definition to one or more Actor or Token targets. Persistent components become embedded PF2e Effect Items; instant components execute once after persistent Item creation.
 
 ```js
 const created = await api.effects.apply(definition, [actorA, tokenB], {
@@ -309,7 +341,9 @@ const created = await api.effects.apply(definition, [actorA, tokenB], {
 });
 ```
 
-The returned array contains every created duration segment across all targets. Targets may be supplied as Actors, Tokens, TokenDocuments, or arrays supported by the application service.
+The returned array remains backward compatible and contains every created persistent duration segment across all targets. Instant execution results are available through `api.effects.execute()` when a caller needs them directly. Pass `executeInstant: false` to `apply()` when the host wants to schedule or execute instant components separately.
+
+Targets may be supplied as Actors, Tokens, TokenDocuments, or arrays supported by the application service.
 
 ### `api.effects.remove(definitionId, targets)`
 
@@ -381,7 +415,8 @@ The original object is not mutated.
 | `mergeMetadata(data)` | Deep-merges metadata without mutating the source. |
 | `addComponent(component)` | Adds an arbitrary registered component. |
 | `addCondition(slug, value?, options?)` | Adds a PF2e condition component; `options.duration` is an optional override. |
-| `addModifier(options)` | Adds a modifier component; all component option objects accept optional `duration`. |
+| `addModifier(options)` | Adds a modifier component with optional `duration`. |
+| `addDamage(options)` | Adds one-shot typed damage with `formula` and `damageType`; instant damage has no duration. |
 | `addPersistentDamage(options)` | Adds persistent damage with `formula`, `damageType`, and optional `dc`. |
 | `addResistance(options)` | Adds resistance with `resistanceType` and positive integer `value`. |
 | `addWeakness(options)` | Adds weakness with `weaknessType` and positive integer `value`. |
@@ -397,7 +432,7 @@ The original object is not mutated.
 | `removeComponent(index)` | Removes one component or throws `RangeError`. |
 | `build()` | Returns the immutable Effect Definition. |
 
-Every built-in component object accepts optional `duration: { value, unit, expiry }`. Omit it to inherit the global duration. See [`COMPONENT_DURATIONS.md`](COMPONENT_DURATIONS.md).
+Every persistent built-in component accepts optional `duration: { value, unit, expiry }`. Omit it to inherit the global duration. Instant `damage` is the exception and deliberately has no duration. See [`COMPONENT_DURATIONS.md`](COMPONENT_DURATIONS.md).
 
 Persistent-damage example:
 

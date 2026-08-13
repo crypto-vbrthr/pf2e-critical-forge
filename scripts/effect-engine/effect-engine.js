@@ -2,6 +2,7 @@ import { componentRegistry } from "./component-registry.js";
 import { conditionComponent } from "./components/condition-component.js";
 import { modifierComponent } from "./components/modifier-component.js";
 import { persistentDamageComponent } from "./components/persistent-damage-component.js";
+import { damageComponent } from "./components/damage-component.js";
 import { resistanceComponent } from "./components/resistance-component.js";
 import { weaknessComponent } from "./components/weakness-component.js";
 import { immunityComponent } from "./components/immunity-component.js";
@@ -19,6 +20,7 @@ export function initializeEffectEngine() {
   componentRegistry.register(conditionComponent);
   componentRegistry.register(modifierComponent);
   componentRegistry.register(persistentDamageComponent);
+  componentRegistry.register(damageComponent);
   componentRegistry.register(resistanceComponent);
   componentRegistry.register(weaknessComponent);
   componentRegistry.register(immunityComponent);
