@@ -9,7 +9,7 @@ PF2E Critical Forge consists of two optional user-facing tools built on one alwa
 
 ## Status
 
-Version `1.0.1-rc.3` extends the instant Effect Engine with an explicit **death component** alongside one-shot typed damage. Death can be authored as direct death or as a death effect that respects applicable PF2e death-effect immunity, and the Effect Editor displays a prominent warning before such a component is configured. The public Effect Engine API is `0.9.6`.
+Version `1.0.1-rc.4` keeps the Effect Engine API at `0.9.6` and hardens the reusable **Embedded Effect Editor**. The embedded surface now carries its own palette, field/button styling, section framing, compact-layout metadata, and colored component cards so host modules do not depend on the standalone Critical Forge application wrapper for visual styling.
 
 The module targets **Foundry VTT 14** with **PF2e 8.1.2 or newer**.
 

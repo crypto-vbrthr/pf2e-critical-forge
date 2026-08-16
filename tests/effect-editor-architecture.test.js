@@ -8,6 +8,8 @@ import { installFoundryMock } from "./helpers/foundry-mock.js";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const appTemplate = readFileSync(join(root, "templates/effect-forge/effect-forge-app.hbs"), "utf8");
 const editorTemplate = readFileSync(join(root, "templates/effect-forge/effect-editor.hbs"), "utf8");
+const editorSource = readFileSync(join(root, "scripts/effect-forge/effect-editor.js"), "utf8");
+const criticalCss = readFileSync(join(root, "styles/critical-forge.css"), "utf8");
 
 installFoundryMock();
 globalThis.foundry.utils.randomID = () => "editor-test";
@@ -114,4 +116,16 @@ test("shared Effect Editor renderer is independently reusable by host containers
   assert.equal(capturedPath, EFFECT_EDITOR_TEMPLATE);
   assert.equal(capturedContext.state.effectName, "Aura Outcome");
   assert.equal(html, "<section>embedded</section>");
+});
+
+
+test("Embedded Effect Editor owns its compact layout metadata and visual theme", () => {
+  assert.match(editorSource, /data-effect-editor-layout=/);
+  assert.match(editorTemplate, /effect-forge-basic-section/);
+  assert.match(criticalCss, /\.effect-editor-embedded \{[\s\S]*--ef-bg:/);
+  assert.match(criticalCss, /\.effect-editor-embedded\[data-effect-editor-layout="compact"\] \{[\s\S]*grid-template-columns:/);
+  assert.match(criticalCss, /\.effect-editor-embedded > \.effect-forge-basic-section \{[\s\S]*border-top: 3px solid var\(--ef-orange\)/);
+  assert.match(criticalCss, /\.effect-editor-embedded > \.effect-forge-duration-section \{[\s\S]*border-top: 3px solid var\(--ef-purple-bright\)/);
+  assert.match(criticalCss, /\.effect-editor-embedded > \.effect-forge-components-section \{[\s\S]*border-top: 3px solid var\(--ef-teal\)/);
+  assert.match(criticalCss, /\.effect-editor-embedded button \{/);
 });

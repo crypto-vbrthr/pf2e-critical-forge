@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.1-rc.4
+
+- Made the public Embedded Effect Editor visually self-contained instead of inheriting its palette only from the standalone `.pf2e-critical-forge` application shell.
+- Added embedded-surface theme variables, dark panel backgrounds, visible field borders, focus states, button styling, and section framing for Basic Data, Duration, and Components.
+- Added colored top accents for the three primary editor sections while preserving component-type accent colors for conditions, modifiers, damage, resistance, weakness, immunity, healing, movement, and other component families.
+- Added `data-effect-editor-layout` to the mounted Embedded Effect Editor root so hosts can reliably style or inspect `full` versus `compact` layout mode.
+- Added a native compact two-column Basic Data / Duration arrangement with full-width Components and responsive single-column fallback.
+- Switched component-duration framing to the Effect Forge palette so nested editors no longer depend on host-specific Foundry CSS variables.
+- Kept the public Effect Engine API at `0.9.6` and Effect Definition schema at v2; this release changes reusable editor presentation only.
+- Synchronized module/package/runtime version metadata at `1.0.1-rc.4` and added embedded-theme/layout regression coverage.
+
 ## 1.0.1-rc.3
 
 - Added the instant Effect Definition component `death` for explicit immediate-death outcomes without simulating them through `dying`.

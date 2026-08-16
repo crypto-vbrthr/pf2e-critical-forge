@@ -20,6 +20,10 @@ import { effectDescriptionToPlainText } from "./effect-transfer.js";
 
 export const EFFECT_EDITOR_TEMPLATE = `modules/${MODULE_ID}/templates/effect-forge/effect-editor.hbs`;
 
+function normalizeEditorLayout(layout) {
+  return layout === "compact" ? "compact" : "full";
+}
+
 function clone(value) {
   return foundry.utils.deepClone(value);
 }
@@ -608,7 +612,7 @@ export class EmbeddedEffectEditor {
   } = {}) {
     this.session = session ?? createEffectEditorSession(definition);
     this.apiProvider = apiProvider;
-    this.layout = layout;
+    this.layout = normalizeEditorLayout(layout);
     this.onChange = typeof onChange === "function" ? onChange : null;
     this.componentMenuOpen = false;
     this.container = null;
@@ -646,8 +650,9 @@ export class EmbeddedEffectEditor {
     this.unmount();
     this.container = container;
 
-    const html = await this.renderHtml(options);
-    container.innerHTML = `<div class="effect-editor-embedded" data-effect-editor-root>${html}</div>`;
+    const layout = normalizeEditorLayout(options.layout ?? this.layout);
+    const html = await this.renderHtml({ ...options, layout });
+    container.innerHTML = `<div class="effect-editor-embedded" data-effect-editor-root data-effect-editor-layout="${layout}">${html}</div>`;
     this.root = container.querySelector("[data-effect-editor-root]");
     this.form = this.root;
 

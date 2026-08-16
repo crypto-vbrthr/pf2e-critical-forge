@@ -3,14 +3,15 @@
   margin-top: 0.25rem;
 }
 
-.pf2e-critical-forge {
+.pf2e-critical-forge,
+.effect-editor-embedded {
   --ef-bg: #090910;
   --ef-panel: #14141d;
   --ef-panel-alt: #191923;
   --ef-field: #242431;
   --ef-field-hover: #2b2b39;
-  --ef-border: #30303d;
-  --ef-border-soft: #262632;
+  --ef-border: #3a3947;
+  --ef-border-soft: #292936;
   --ef-text: #f0e8df;
   --ef-muted: #aaa4ac;
   --ef-orange: #f6a23a;
@@ -20,9 +21,83 @@
   --ef-green: #67bf72;
   --ef-teal: #55c6b0;
   --ef-red: #dc6767;
+  color: var(--ef-text);
+}
+
+.pf2e-critical-forge {
   min-width: 720px;
   min-height: 540px;
-  color: var(--ef-text);
+}
+
+/* Embedded surface theme. The Effect Editor must carry its own palette and
+   framing because hosts such as Creature Forge, Aura Forge and Affliction
+   Forge do not inherit the .pf2e-critical-forge application class. */
+.effect-editor-embedded {
+  display: grid;
+  gap: 0.8rem;
+  width: 100%;
+  min-width: 0;
+  padding: 0.8rem;
+  box-sizing: border-box;
+  border: 1px solid var(--ef-border);
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 86% -10%, rgba(117, 66, 178, 0.16), transparent 34%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.018), transparent 34%),
+    var(--ef-bg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025), 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.effect-editor-embedded[data-effect-editor-layout="compact"] {
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.78fr);
+  align-items: start;
+}
+
+.effect-editor-embedded[data-effect-editor-layout="compact"] > .effect-forge-components-section {
+  grid-column: 1 / -1;
+}
+
+.effect-editor-embedded > .effect-forge-section {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid var(--ef-border);
+  border-radius: 9px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.022), transparent), var(--ef-panel);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.effect-editor-embedded > .effect-forge-basic-section {
+  border-top: 3px solid var(--ef-orange);
+}
+
+.effect-editor-embedded > .effect-forge-duration-section {
+  border-top: 3px solid var(--ef-purple-bright);
+}
+
+.effect-editor-embedded > .effect-forge-components-section {
+  border-top: 3px solid var(--ef-teal);
+}
+
+.effect-editor-embedded .effect-forge-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--ef-border-soft);
+}
+
+.effect-editor-embedded .effect-forge-component-card {
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.16);
+}
+
+@media (max-width: 930px) {
+  .effect-editor-embedded[data-effect-editor-layout="compact"] {
+    grid-template-columns: 1fr;
+  }
+
+  .effect-editor-embedded[data-effect-editor-layout="compact"] > .effect-forge-components-section {
+    grid-column: auto;
+  }
 }
 
 .pf2e-critical-forge .window-content {
@@ -626,7 +701,8 @@
   box-shadow: 0 -5px 18px rgba(0, 0, 0, 0.28);
 }
 
-.pf2e-critical-forge button {
+.pf2e-critical-forge button,
+.effect-editor-embedded button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -638,21 +714,25 @@
   background: #1b1b24;
 }
 
-.pf2e-critical-forge button:hover:not(:disabled) {
+.pf2e-critical-forge button:hover:not(:disabled),
+.effect-editor-embedded button:hover:not(:disabled) {
   border-color: #706a77;
   background: #252531;
 }
 
-.pf2e-critical-forge button.primary {
+.pf2e-critical-forge button.primary,
+.effect-editor-embedded button.primary {
   border-color: #7142a7;
   background: linear-gradient(180deg, #7547ab, #5f358e);
 }
 
-.pf2e-critical-forge button.primary:hover:not(:disabled) {
+.pf2e-critical-forge button.primary:hover:not(:disabled),
+.effect-editor-embedded button.primary:hover:not(:disabled) {
   background: linear-gradient(180deg, #8656bd, #6d3ca0);
 }
 
-.pf2e-critical-forge button:disabled {
+.pf2e-critical-forge button:disabled,
+.effect-editor-embedded button:disabled {
   opacity: 0.4;
   cursor: not-allowed;
 }
@@ -2240,9 +2320,9 @@
 .effect-forge-component-duration {
   margin-top: 0.85rem;
   padding: 0.75rem;
-  border: 1px dashed color-mix(in srgb, var(--color-border-light-primary) 70%, transparent);
+  border: 1px dashed color-mix(in srgb, var(--ef-border) 82%, transparent);
   border-radius: 6px;
-  background: color-mix(in srgb, var(--color-bg-option) 72%, transparent);
+  background: color-mix(in srgb, var(--ef-panel-alt) 84%, transparent);
   opacity: 0.8;
   transition: opacity 120ms ease, border-color 120ms ease, background 120ms ease;
 }
@@ -2251,8 +2331,8 @@
 .effect-forge-component-duration:has([data-component-duration-override]:checked) {
   opacity: 1;
   border-style: solid;
-  border-color: var(--color-border-highlight);
-  background: color-mix(in srgb, var(--color-bg-option) 88%, transparent);
+  border-color: var(--ef-purple-bright);
+  background: color-mix(in srgb, var(--ef-panel-alt) 96%, transparent);
 }
 
 .effect-forge-component-duration > header {
