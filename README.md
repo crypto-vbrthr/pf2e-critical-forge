@@ -7,6 +7,15 @@ PF2E Critical Forge consists of two optional user-facing tools built on one alwa
 - **Effect Engine API**: an always-loaded public API for this and other modules.
 - **Embedded Effect Editor**: the reusable Effect Forge editing surface for host applications, without save/apply ownership.
 
+
+## Part of the Forge Suite
+
+Critical Forge is part of the **Forge Suite**, a growing collection of Foundry VTT modules and add-ons built for the busy Game Master. The suite is designed to reduce preparation and bookkeeping, make common GM tasks easier, and add useful tools that help make running and playing campaigns smoother and more enjoyable.
+
+An overview of the Forge Suite, its modules, add-ons, and shared documentation is available here:
+
+**Forge Suite:** https://github.com/crypto-vbrthr/pf2e-forge-suite
+
 ## Status
 
 Version `1.0.1-rc.4` keeps the Effect Engine API at `0.9.6` and hardens the reusable **Embedded Effect Editor**. The embedded surface now carries its own palette, field/button styling, section framing, compact-layout metadata, and colored component cards so host modules do not depend on the standalone Critical Forge application wrapper for visual styling.
