@@ -1,4 +1,4 @@
-# Release Candidate 1.0.1-rc.5
+# Release Candidate 1.0.1-rc.6.1
 
 This candidate adds critical skill-check infrastructure to the existing Critical Forge release line while keeping the Effect Engine and stored card/effect schemas stable. The objective is to verify PF2e skill recognition, action/item context, deck isolation, settings, extension compatibility, and regressions before a stable release.
 

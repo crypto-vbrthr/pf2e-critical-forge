@@ -26,6 +26,45 @@ export function normalizeStringArray(value) {
   return [...new Set(value.map((entry) => normalizeString(entry)).filter(Boolean))];
 }
 
+
+const CANONICAL_CORE_ACTION_SLUGS = Object.freeze([
+  "administer-first-aid", "balance", "climb", "coerce", "command-an-animal",
+  "conceal-an-object", "cover-tracks", "craft", "create-a-diversion", "create-forgery",
+  "decipher-writing", "demoralize", "disable-a-device", "earn-income", "feint", "force-open",
+  "gather-information", "hide", "high-jump", "identify-alchemy", "identify-magic", "impersonate",
+  "learn-a-spell", "lie", "long-jump", "make-an-impression", "maneuver-in-flight",
+  "palm-an-object", "perform", "pick-a-lock", "recall-knowledge", "repair", "request",
+  "sense-direction", "sense-motive", "seek", "sneak", "squeeze", "steal", "subsist", "swim",
+  "track", "treat-disease", "treat-poison", "treat-wounds", "tumble-through"
+]);
+
+const COLLAPSED_CORE_ACTION_SLUGS = new Map(
+  CANONICAL_CORE_ACTION_SLUGS.map((slug) => [slug.replaceAll("-", ""), slug])
+);
+
+export function normalizeActionSlug(value) {
+  let normalized = normalizeString(value);
+  if (!normalized) return "";
+  normalized = normalized
+    .replace(/^action:slug:/i, "")
+    .replace(/^action:/i, "")
+    .replace(/([A-Z]+)([A-Z][a-z])/g, "$1-$2")
+    .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
+    .toLowerCase()
+    .replace(/[’']/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .replace(/-{2,}/g, "-");
+  if (!normalized) return "";
+  return COLLAPSED_CORE_ACTION_SLUGS.get(normalized.replaceAll("-", "")) ?? normalized;
+}
+
+export function normalizeActionSlugArray(value) {
+  if (value == null) return [];
+  if (!Array.isArray(value)) throw new TypeError("Expected an array of action slugs.");
+  return [...new Set(value.map((entry) => normalizeActionSlug(entry)).filter(Boolean))];
+}
+
 export function intersect(left = [], right = []) {
   const rightSet = new Set(right);
   return left.filter((value) => rightSet.has(value));

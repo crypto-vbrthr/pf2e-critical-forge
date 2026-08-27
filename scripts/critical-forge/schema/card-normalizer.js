@@ -3,7 +3,7 @@ import {
   CARD_SCHEMA_VERSION,
   EFFECT_SCHEMA_VERSION
 } from "../../constants.js";
-import { deepClone, deepFreeze, normalizeString, normalizeStringArray } from "../utils.js";
+import { deepClone, deepFreeze, normalizeActionSlugArray, normalizeString, normalizeStringArray } from "../utils.js";
 import { normalizeConditionTree } from "../conditions/condition-normalizer.js";
 import { createPackDeckIndex, normalizeCardDeckType } from "../decks/card-deck.js";
 
@@ -33,7 +33,9 @@ export function normalizeCardDefinition(card, { packId = null, deckType = null }
 
   const normalizedFilters = {};
   for (const key of FILTER_KEYS) {
-    normalizedFilters[key] = normalizeStringArray(card.filters?.[key] ?? []);
+    normalizedFilters[key] = key === "actionSlugs"
+      ? normalizeActionSlugArray(card.filters?.[key] ?? [])
+      : normalizeStringArray(card.filters?.[key] ?? []);
   }
 
   const normalizedEffect = normalizeEffectTemplate(card.effect);

@@ -1,4 +1,4 @@
-import { normalizeStringArray, intersect } from "../utils.js";
+import { normalizeActionSlugArray, normalizeStringArray, intersect } from "../utils.js";
 import { evaluateConditionTree } from "../conditions/condition-evaluator.js";
 import { resolveRequestedCardDeck } from "../decks/card-deck.js";
 
@@ -13,7 +13,7 @@ export function normalizeSelectionContext(context = {}) {
     attackTraits: normalizeStringArray(context.attackTraits ?? []),
     saveTypes: normalizeStringArray(context.saveTypes ?? []),
     skillTypes: normalizeStringArray(context.skillTypes ?? []),
-    actionSlugs: normalizeStringArray(context.actionSlugs ?? []),
+    actionSlugs: normalizeActionSlugArray(context.actionSlugs ?? []),
     itemTypes: normalizeStringArray(context.itemTypes ?? []),
     itemTraits: normalizeStringArray(context.itemTraits ?? []),
     spellTraditions: normalizeStringArray(context.spellTraditions ?? []),

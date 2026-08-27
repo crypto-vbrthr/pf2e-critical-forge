@@ -9,7 +9,7 @@ import { readSaveContext } from "./save-context-reader.js";
 import { readSkillContext } from "./skill-context-reader.js";
 import { createPf2eContextSnapshot } from "./pf2e-context-snapshot.js";
 
-export const PF2E_CONTEXT_ADAPTER_VERSION = "1.5.0";
+export const PF2E_CONTEXT_ADAPTER_VERSION = "1.5.1";
 
 export function createPf2eSelectionContext(input = {}) {
   if (!input || typeof input !== "object" || Array.isArray(input)) {

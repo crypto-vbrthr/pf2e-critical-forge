@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.0.1-rc.6.1
+
+- Made the Goblin Engineering Pick a Lock regression test self-contained instead of importing card data from a developer-specific sibling checkout (`../ge_test`).
+- Added an embedded contract fixture for “Broken Pick Requests Promotion”; runtime behavior is unchanged from `1.0.1-rc.6`.
+- Prevents `ERR_MODULE_NOT_FOUND` when running the Critical Forge test suite from a normal standalone project checkout.
+- Synchronized release metadata at `1.0.1-rc.6.1`.
+
+## 1.0.1-rc.6
+
+- Fixed PF2e skill-action matching for current roll options such as `action:pick-a-lock`; Critical Forge now accepts both `action:<slug>` and `action:slug:<slug>` forms.
+- Canonicalized equivalent action identifiers such as `Pick a Lock`, `pickALock`, `pickalock`, and `pick-a-lock` before card matching.
+- Fixes valid skill cards such as Goblin Engineering's “Broken Pick Requests Promotion” being rejected by the `actionSlugs` filter after a Pick a Lock critical failure.
+- Raised the PF2e Context Adapter to `1.5.1`; public API remains `0.9.7` and Card/Card Pack schemas remain unchanged.
+- Added action-roll-option and action-slug regression tests and synchronized release metadata at `1.0.1-rc.6`.
+
 ## 1.0.1-rc.5
 
 - Added dedicated `skillCheckCriticalSuccess` and `skillCheckCriticalFailure` card categories for PF2e skill checks.

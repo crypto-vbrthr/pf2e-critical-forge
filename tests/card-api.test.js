@@ -41,7 +41,7 @@ test("public card API selects, localizes, and materializes cards", () => {
 });
 
 test("public card API exposes the headless PF2e context adapter", () => {
-  assert.equal(api.adapters.pf2e.version, "1.5.0");
+  assert.equal(api.adapters.pf2e.version, "1.5.1");
   const direct = api.adapters.pf2e.createContext({
     category: "criticalHit",
     damageTypes: ["slashing"]
@@ -214,5 +214,5 @@ test("public card API exposes battlefield threat evaluation helpers", () => {
   assert.equal(typeof api.battlefield.measureDistance, "function");
   assert.equal(typeof api.battlefield.resolvePerception, "function");
   assert.equal(typeof api.battlefield.testLineOfSight, "function");
-  assert.equal(api.adapters.pf2e.version, "1.5.0");
+  assert.equal(api.adapters.pf2e.version, "1.5.1");
 });

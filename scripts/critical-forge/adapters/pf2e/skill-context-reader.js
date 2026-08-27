@@ -1,9 +1,11 @@
 import {
   documentIdentity,
+  extractActionRollOptionSlugs,
   extractRollOptionValues,
   firstDefined,
   getPath,
   normalizeSlug,
+  uniqueActionSlugs,
   uniqueSlugs
 } from "./context-utils.js";
 
@@ -54,14 +56,14 @@ export function readSkillContext(input = {}, rollResult = {}, rollOptions = [], 
   );
   const skillTypes = statisticCandidates.filter(isSkillStatistic);
 
-  const actionSlugs = uniqueSlugs(
+  const actionSlugs = uniqueActionSlugs(
     input.actionSlugs,
     input.actionSlug,
     input.action,
     rollResult.action,
     contextFlag.action,
     contextFlag.slug,
-    extractRollOptionValues(rollOptions, "action:slug")
+    extractActionRollOptionSlugs(rollOptions)
   );
 
   const itemTraits = uniqueSlugs(

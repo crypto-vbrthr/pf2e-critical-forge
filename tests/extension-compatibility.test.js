@@ -25,7 +25,7 @@ test("version requirements support exact, comparator, caret, tilde, and prerelea
   assert.equal(satisfiesVersionRequirement("0.9.8", "^0.9.4"), true);
   assert.equal(satisfiesVersionRequirement("0.10.0", "^0.9.4"), false);
   assert.equal(satisfiesVersionRequirement("1.4.9", "~1.4.2"), true);
-  assert.equal(satisfiesVersionRequirement("1.5.0", "~1.4.2"), false);
+  assert.equal(satisfiesVersionRequirement("1.5.1", "~1.4.2"), false);
 });
 
 test("compatible extension requirements return a structured report", () => {
