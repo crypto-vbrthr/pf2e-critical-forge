@@ -28,6 +28,11 @@ Critical Forge cards are immutable, versioned data objects. They contain localiz
     attackTraits: ["spell"],
     excludedAttackTraits: [],
     saveTypes: [],
+    skillTypes: [],
+    actionSlugs: [],
+    itemTypes: [],
+    itemTraits: [],
+    excludedItemTraits: [],
     spellTraditions: ["arcane"],
     spellTraits: [],
     sourceTraits: [],
@@ -66,7 +71,7 @@ Critical Forge cards are immutable, versioned data objects. They contain localiz
 
 ## Categories
 
-Schema version 1 supports six categories:
+Schema version 1 supports eight categories:
 
 - `criticalHit`
 - `criticalFumble`
@@ -74,8 +79,10 @@ Schema version 1 supports six categories:
 - `spellCriticalFumble`
 - `savingThrowCriticalSuccess`
 - `savingThrowCriticalFailure`
+- `skillCheckCriticalSuccess`
+- `skillCheckCriticalFailure`
 
-The four newer categories are additive values within the existing schema. Existing packs remain compatible because unknown or omitted filter arrays normalize safely.
+The newer categories are additive values within the existing schema. Existing packs remain compatible because unknown or omitted filter arrays normalize safely.
 
 ## Deck assignment
 
@@ -83,11 +90,12 @@ The four newer categories are additive values within the existing schema. Existi
 
 - `default`
 - `attack`
+- `skill`
 - `fortitude`
 - `reflex`
 - `will`
 
-An omitted value normalizes to `default`. The `attack` deck accepts the four attack and spell-attack categories. The three save decks accept `savingThrowCriticalSuccess` and `savingThrowCriticalFailure`; their Fortitude, Reflex, or Will identity comes from the deck itself. `default` accepts every category because it is the compatibility and fallback deck.
+An omitted value normalizes to `default`. The `attack` deck accepts the four attack and spell-attack categories. The `skill` deck accepts `skillCheckCriticalSuccess` and `skillCheckCriticalFailure`. The three save decks accept `savingThrowCriticalSuccess` and `savingThrowCriticalFailure`; their Fortitude, Reflex, or Will identity comes from the deck itself. `default` accepts every category because it is the compatibility and fallback deck.
 
 Deck assignment is resolved per pack before filters and conditions. It is not a filter, tag, specificity bonus, or weight multiplier. See [`MULTI_DECK_PACKS.md`](MULTI_DECK_PACKS.md).
 
@@ -107,11 +115,11 @@ They do not alter the Effect Definition. Selection profiles use them only as wei
 ## Filter semantics
 
 - `damageTypes` and `weaponGroups`: at least one listed value must match.
-- `attackTraits`, `saveTypes`, `spellTraditions`, `spellTraits`, `sourceTraits`, and `targetTraits`: every listed value must be present.
-- `excludedAttackTraits`, `excludedSourceTraits`, and `excludedTargetTraits`: no listed value may be present.
+- `attackTraits`, `saveTypes`, `skillTypes`, `actionSlugs`, `itemTypes`, `itemTraits`, `spellTraditions`, `spellTraits`, `sourceTraits`, and `targetTraits`: every listed value must be present.
+- `excludedAttackTraits`, `excludedItemTraits`, `excludedSourceTraits`, and `excludedTargetTraits`: no listed value may be present.
 - Empty arrays do not restrict a card.
 
-`excludedAttackTraits: ["spell"]` is useful for ranged or otherwise generic attack cards that must never match spell attacks. `saveTypes` normally contains `fortitude`, `reflex`, or `will`. `spellTraditions` normally contains `arcane`, `divine`, `occult`, or `primal`. `spellTraits` stores normalized PF2e spell trait slugs.
+`excludedAttackTraits: ["spell"]` is useful for ranged or otherwise generic attack cards that must never match spell attacks. `saveTypes` normally contains `fortitude`, `reflex`, or `will`. Skill cards can narrow themselves with `skillTypes` (for example `crafting` or `thievery`), `actionSlugs` (for example `repair`), and connected `itemTypes`/`itemTraits`; `excludedItemTraits` rejects listed item traits. `spellTraditions` normally contains `arcane`, `divine`, `occult`, or `primal`. `spellTraits` stores normalized PF2e spell trait slugs.
 
 ## Effect template
 
@@ -165,6 +173,7 @@ Normalization adds explicit `type` values and freezes the complete tree. Support
 Field paths address serializable snapshot data, for example:
 
 - `roll.saveType`
+- `roll.skillType`
 - `roll.dc`
 - `participants.source.level`
 - `participants.source.hp.ratio`

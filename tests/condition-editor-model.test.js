@@ -23,6 +23,8 @@ const {
 test("condition editor exposes stable field metadata and type-specific operators", () => {
   assert.equal(CONDITION_FIELD_CATALOG.length > 30, true);
   assert.equal(conditionFieldDefinition("participants.source.hp.ratio").type, "number");
+  assert.equal(conditionFieldDefinition("roll.skillType").type, "string");
+  assert.equal(conditionFieldDefinition("roll.category").values.includes("skillCheckCriticalFailure"), true);
   assert.deepEqual(conditionOperatorsForField("participants.source.hp.ratio"), [
     "eq", "neq", "lt", "lte", "gt", "gte", "exists", "notExists"
   ]);
@@ -138,6 +140,9 @@ test("editor test snapshots evaluate cards without Foundry documents", () => {
   assert.equal(result.snapshot.provider, "card-editor-test");
   assert.equal(result.snapshot.participants.source.hp.ratio, 0.4);
   assert.equal(result.rows.length, 4);
+
+  const skill = createConditionTestSnapshot({ category: "skillCheckCriticalFailure", skillType: "crafting" });
+  assert.equal(skill.roll.skillType, "crafting");
 
   const missing = createConditionTestSnapshot({ sourceHpRatio: "" });
   assert.equal(missing.participants.source.hp.ratio, null);

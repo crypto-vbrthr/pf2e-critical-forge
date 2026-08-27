@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.0.1-rc.5
+
+- Added dedicated `skillCheckCriticalSuccess` and `skillCheckCriticalFailure` card categories for PF2e skill checks.
+- Added `skill` as a specialized Multi-Deck type so skill-check add-ons can remain isolated from attack and saving-throw decks.
+- Added PF2e skill recognition for the sixteen core skills and Lore statistics while deliberately excluding Perception from the skill-check family.
+- Added skill context metadata for statistic, action slug, DC, Lore state, and best-effort associated item identity.
+- Added card-selection filters for `skillTypes`, `actionSlugs`, `itemTypes`, `itemTraits`, and `excludedItemTraits`.
+- Added Skill deck/category/filter authoring support to the Card Pack Editor and matching German/English localization.
+- Added independent skill-check critical-success/failure behavior and natural-roll trigger settings. Both behaviors default to disabled until a GM opts in.
+- Extended automatic chat-message processing and diagnostics to accept supported skill-check criticals without weakening attack/save guards.
+- Added public capability `cards.skillCheckCriticals` and Card API capability `skillCheckCriticals` for extension modules.
+- Raised the PF2e Context Adapter to `1.5.0`, the built-in snapshot provider to `1.2.0`, and the public API to `0.9.7`; Effect Definition schema remains v2 and Card/Card Pack schemas remain v1.
+- Preserved legacy degree-only critical contexts as attack criticals for backward compatibility.
+- Synchronized module/package/runtime version metadata at `1.0.1-rc.5` and added skill-check regression coverage.
+
 ## 1.0.1-rc.4
 
 - Made the public Embedded Effect Editor visually self-contained instead of inheriting its palette only from the standalone `.pf2e-critical-forge` application shell.

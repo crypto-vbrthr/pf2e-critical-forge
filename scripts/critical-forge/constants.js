@@ -4,7 +4,9 @@ export const CARD_CATEGORIES = Object.freeze([
   "spellCriticalHit",
   "spellCriticalFumble",
   "savingThrowCriticalSuccess",
-  "savingThrowCriticalFailure"
+  "savingThrowCriticalFailure",
+  "skillCheckCriticalSuccess",
+  "skillCheckCriticalFailure"
 ]);
 
 export const EFFECT_TARGETS = Object.freeze([

@@ -3,7 +3,7 @@ import { getPath } from "./context-utils.js";
 import { evaluatePf2eBattlefieldThreats } from "./battlefield/battlefield-threat-evaluator.js";
 
 export const PF2E_CONTEXT_SNAPSHOT_PROVIDER_ID = "core-pf2e";
-export const PF2E_CONTEXT_SNAPSHOT_PROVIDER_VERSION = "1.1.0";
+export const PF2E_CONTEXT_SNAPSHOT_PROVIDER_VERSION = "1.2.0";
 
 export function createPf2eContextSnapshot({
   input = {},
@@ -75,9 +75,13 @@ export function createPf2eContextSnapshot({
       isNatural20: metadata.roll?.isNatural20,
       isNatural1: metadata.roll?.isNatural1,
       saveType: metadata.save?.type ?? context.saveTypes?.[0] ?? null,
-      dc: metadata.save?.dc
+      skillType: metadata.skill?.type ?? context.skillTypes?.[0] ?? null,
+      dc: metadata.save?.dc ?? metadata.skill?.dc
     })
-    .setItem(metadata.attack ?? {})
+    .setItem({
+      ...(metadata.attack ?? {}),
+      skillItem: metadata.skill?.item ?? null
+    })
     .setParticipant("source", participantSnapshot(sourceActor, sourceToken, metadata.source))
     .setParticipant("target", participantSnapshot(targetActor, targetToken, metadata.target))
     .setRoles({

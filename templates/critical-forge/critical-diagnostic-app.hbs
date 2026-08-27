@@ -129,6 +129,30 @@
               </div>
             </div>
             <div class="critical-diagnostic-tag-group">
+              <h3>{{localize "PF2E_CRITICAL_FORGE.CriticalDiagnostic.SkillTypes"}}</h3>
+              <div class="critical-diagnostic-tags">
+                {{#each report.skillTypes}}<span>{{this}}</span>{{else}}<em>—</em>{{/each}}
+              </div>
+            </div>
+            <div class="critical-diagnostic-tag-group">
+              <h3>{{localize "PF2E_CRITICAL_FORGE.CriticalDiagnostic.ActionSlugs"}}</h3>
+              <div class="critical-diagnostic-tags">
+                {{#each report.actionSlugs}}<span>{{this}}</span>{{else}}<em>—</em>{{/each}}
+              </div>
+            </div>
+            <div class="critical-diagnostic-tag-group">
+              <h3>{{localize "PF2E_CRITICAL_FORGE.CriticalDiagnostic.ItemTypes"}}</h3>
+              <div class="critical-diagnostic-tags">
+                {{#each report.itemTypes}}<span>{{this}}</span>{{else}}<em>—</em>{{/each}}
+              </div>
+            </div>
+            <div class="critical-diagnostic-tag-group">
+              <h3>{{localize "PF2E_CRITICAL_FORGE.CriticalDiagnostic.ItemTraits"}}</h3>
+              <div class="critical-diagnostic-tags">
+                {{#each report.itemTraits}}<span>{{this}}</span>{{else}}<em>—</em>{{/each}}
+              </div>
+            </div>
+            <div class="critical-diagnostic-tag-group">
               <h3>{{localize "PF2E_CRITICAL_FORGE.CriticalDiagnostic.SpellTraditions"}}</h3>
               <div class="critical-diagnostic-tags">
                 {{#each report.spellTraditions}}<span>{{this}}</span>{{else}}<em>—</em>{{/each}}

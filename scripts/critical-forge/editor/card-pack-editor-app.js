@@ -52,6 +52,11 @@ const FILTER_FIELDS = Object.freeze([
   "attackTraits",
   "excludedAttackTraits",
   "saveTypes",
+  "skillTypes",
+  "actionSlugs",
+  "itemTypes",
+  "itemTraits",
+  "excludedItemTraits",
   "spellTraditions",
   "spellTraits",
   "sourceTraits",
@@ -310,7 +315,7 @@ export class CardPackEditorApp extends HandlebarsApplicationMixin(ApplicationV2)
             target: localizeEffectTarget(card.effect.target)
           })
         : game.i18n.localize("PF2E_CRITICAL_FORGE.CardEditor.NoEffect"),
-      categoryOptions: optionList(["criticalHit", "criticalFumble", "spellCriticalHit", "spellCriticalFumble", "savingThrowCriticalSuccess", "savingThrowCriticalFailure"].filter((category) => categorySupportsCardDeck(category, card.deckType)), card.category, "Categories"),
+      categoryOptions: optionList(["criticalHit", "criticalFumble", "spellCriticalHit", "spellCriticalFumble", "savingThrowCriticalSuccess", "savingThrowCriticalFailure", "skillCheckCriticalSuccess", "skillCheckCriticalFailure"].filter((category) => categorySupportsCardDeck(category, card.deckType)), card.category, "Categories"),
       toneOptions: optionList(["neutral", "serious", "dramatic", "humorous"], card.tone, "Tones"),
       impactOptions: optionList(["narrative", "light", "moderate", "strong"], card.impact, "Impacts"),
       effectTargetOptions: optionList(["target", "source"], card.effect?.target ?? "target", "EffectTargets"),
@@ -831,7 +836,9 @@ function prepareConditionTestView(input, result, fallbackCategory) {
     "spellCriticalHit",
     "spellCriticalFumble",
     "savingThrowCriticalSuccess",
-    "savingThrowCriticalFailure"
+    "savingThrowCriticalFailure",
+    "skillCheckCriticalSuccess",
+    "skillCheckCriticalFailure"
   ];
   const saveTypes = ["", "fortitude", "reflex", "will"];
   return {

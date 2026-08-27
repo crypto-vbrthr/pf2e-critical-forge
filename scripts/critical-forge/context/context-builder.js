@@ -59,6 +59,7 @@ export class CriticalContextBuilder {
       isNatural20: Boolean(roll.isNatural20),
       isNatural1: Boolean(roll.isNatural1),
       saveType: nullableString(roll.saveType),
+      skillType: nullableString(roll.skillType),
       dc: finiteNumber(roll.dc)
     };
     return this;
@@ -201,6 +202,7 @@ function emptyRoll() {
     isNatural20: false,
     isNatural1: false,
     saveType: null,
+    skillType: null,
     dc: null
   };
 }

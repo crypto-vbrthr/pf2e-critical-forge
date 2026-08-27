@@ -71,3 +71,16 @@ Version `0.9.4-dev.6` does not change Critical Card schema `1`, Critical Card Pa
 ## Battlefield threat capability
 
 Version `0.9.4-dev.7` exposes `cards.battlefieldThreatEvaluation` to compatibility checks. Extensions may consume the built-in snapshot field `battlefield.hostileThreatCount` or call `api.cards.battlefield` helpers. The core evaluator and explicit compatibility override are documented in [`BATTLEFIELD_THREATS.md`](BATTLEFIELD_THREATS.md).
+
+## Skill-check capability
+
+Critical Forge `1.0.1-rc.5` / API `0.9.7` exposes `cards.skillCheckCriticals`. Extensions that register cards in the `skill` deck should require both the API version and capability rather than relying on module-version guessing:
+
+```js
+requirements: {
+  apiVersion: ">=0.9.7",
+  capabilities: ["cards.multiDeckPacks", "cards.skillCheckCriticals"]
+}
+```
+
+Skill-card packs can filter by `skillTypes`, `actionSlugs`, `itemTypes`, `itemTraits`, and `excludedItemTraits`.

@@ -3,7 +3,7 @@
 PF2E Critical Forge consists of two optional user-facing tools built on one always-available Effect Engine:
 
 - **Effect Forge**: a GM interface for building reusable PF2e effects.
-- **Critical Forge**: a localized card system for critical attacks, spell attacks, and saving throws, with configurable automation and GM-confirmed effect application.
+- **Critical Forge**: a localized card system for critical attacks, spell attacks, saving throws, and skill checks, with configurable automation and GM-confirmed effect application.
 - **Effect Engine API**: an always-loaded public API for this and other modules.
 - **Embedded Effect Editor**: the reusable Effect Forge editing surface for host applications, without save/apply ownership.
 
@@ -18,7 +18,7 @@ An overview of the Forge Suite, its modules, add-ons, and shared documentation i
 
 ## Status
 
-Version `1.0.1-rc.4` keeps the Effect Engine API at `0.9.6` and hardens the reusable **Embedded Effect Editor**. The embedded surface now carries its own palette, field/button styling, section framing, compact-layout metadata, and colored component cards so host modules do not depend on the standalone Critical Forge application wrapper for visual styling.
+Version `1.0.1-rc.5` raises the public API to `0.9.7` and adds first-class **critical skill-check support**. PF2e skill checks now receive dedicated critical-success and critical-failure categories, a dedicated `skill` deck, action/skill/item context, card filters, editor controls, diagnostics, and automation guards. Both new skill-check trigger behaviors are disabled by default so Critical Forge remains quiet until a compatible skill card pack is enabled and the GM opts in.
 
 The module targets **Foundry VTT 14** with **PF2e 8.1.2 or newer**.
 
@@ -30,27 +30,23 @@ The current module includes:
 - versioned Critical Card and Card Pack schemas;
 - transactional Pack Registry, globally indexed Card Registry, and rollback-safe world-pack persistence;
 - localized title, description, and effect-name resolution with fallbacks;
-- a 96-card localized core test library:
-  - 30 critical weapon hits;
-  - 18 critical weapon fumbles;
-  - 12 critical spell hits;
-  - 12 critical spell fumbles;
-  - 12 critically successful saving throws;
-  - 12 critically failed saving throws;
-- a GM-only Card Pack Editor for world-managed packs, five fixed deck tabs, cards, filters, tone, impact, weights, fallback text, localization keys, per-pack activation, and visual nested context conditions;
-- filters for damage types, weapon groups, required or excluded attack traits, save types, spell traditions, spell traits, source traits, and target traits;
+- a 96-card localized core test library for attacks, spell attacks, and saving throws;
+- a GM-only Card Pack Editor for world-managed packs with `default`, `attack`, `skill`, `fortitude`, `reflex`, and `will` deck tabs;
+- filters for damage types, weapon groups, attack traits, saving throws, skills, action slugs, item types/traits, spell data, and source/target traits;
 - direct mechanical-effect editing through a dedicated Effect Forge handoff;
 - portable card-pack JSON import and export through files or the clipboard;
 - headless per-pack deck resolution, filter matching, optional snapshot conditions, tone/impact profile weighting, and transparent candidate reports;
-- a PF2e Context Adapter, immutable runtime snapshots, and a GM-only Diagnostics 2.0 workbench with pipeline reports, session history, replay, simulation, and JSON export;
+- a PF2e Context Adapter with dedicated attack, spell-attack, saving-throw, and skill-check recognition plus immutable runtime snapshots;
+- skill-check metadata for the statistic, action slug, DC, and best-effort associated item data, including Lore statistics;
+- a GM-only Diagnostics 2.0 workbench with pipeline reports, session history, replay, simulation, and JSON export;
 - localized result cards with configurable `blind`, `gm`, `public`, or `self` visibility;
-- independent behavior and natural-roll trigger settings for all six supported critical categories;
+- independent behavior and natural-roll trigger settings for all eight supported critical categories;
 - redrawable cards with bounded draw history and no immediate repeats;
 - GM-confirmed effect application to the stored source or target Actor;
 - target re-resolution, target-aware validation, duplicate protection, and application audit flags;
-- a primary-GM-owned `createChatMessage` hook that detects supported PF2e critical rolls, asks or draws according to world settings, and never applies effects automatically.
+- a primary-GM-owned `createChatMessage` hook that detects supported PF2e critical rolls, asks or draws according to world settings, and never applies effects automatically;
 - a versioned module-bound extension contract with capability checks, ownership isolation, transactional Multi-Deck pack registration, Context/Condition/Diagnostic Providers, and structured conflict diagnostics;
-- an additive Context Provider API and public Condition Engine API with capability detection for context-sensitive extensions.
+- extension capability `cards.skillCheckCriticals` for add-ons that require the new skill-check categories and filters;
 - automatic PF2e melee-threat analysis using alliances, ready Strike reach, occupied token spaces, elevation, relative perception, and wall collision, with complete per-token diagnostic evidence.
 
 ## API access

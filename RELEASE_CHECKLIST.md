@@ -15,13 +15,16 @@
 - [ ] Register a test extension through `api.extensions.forModule(moduleId, { requirements })`, add two Multi-Deck packs and all three provider types, replace one owned resource, call `unregisterAll()`, and confirm core, unowned, and unrelated resources remain untouched.
 - [ ] Open Critical Diagnostics and confirm the toolbar shows `Schlachtfeldanalyse · 1.0.0-rc.1`, the three pipeline phases, session history, replay buttons, runtime-context summary, requested deck, and raw snapshot.
 - [ ] Diagnose one attack and one saving throw; confirm the rolling Actor is `source`, the hostile opponent/origin is `target`, and HP/level data matches the current Actors.
+- [ ] Diagnose a critical Crafting/Repair or Thievery check; confirm the context exposes the correct skill, action slug, DC, and connected item data when PF2e provides it.
+- [ ] Confirm Perception criticals are not classified as skill checks.
+- [ ] Confirm both skill-check trigger behaviors default to disabled, then enable one and verify prompt/automatic processing according to its trigger policy.
 - [ ] Place Party and Opposition tokens at 5-foot and extended melee reach, diagnose a roll, and confirm the threat count and selected Strike are correct.
 - [ ] Verify an ally, neutral token, dead/defeated enemy, ranged-only enemy, out-of-reach enemy, undetected/unnoticed roller, and wall-blocked enemy are rejected with the expected diagnostic reason.
 - [ ] Verify concealed and hidden rollers still count as threatened, while an invisible roller without an explicit relative state does not.
 - [ ] Verify Tiny, Large, and elevated tokens use occupied spaces rather than token centers.
-- [ ] Open an editable pack and verify all five deck tabs (`Standard`, `Angriff`, `Zähigkeit`, `Reflex`, `Wille`) show independent card counts and lists.
-- [ ] Move or create one card in each specialized deck; verify attack cards cannot retain a saving-throw category and save-deck cards cannot retain an attack category.
-- [ ] Draw an attack, Fortitude, Reflex, and Will result; verify each specialized deck is isolated, and verify a legacy `cards`-only pack remains eligible through its default deck.
+- [ ] Open an editable pack and verify all six deck tabs (`Standard`, `Angriff`, `Fertigkeit`, `Zähigkeit`, `Reflex`, `Wille`) show independent card counts and lists.
+- [ ] Move or create one card in each specialized deck; verify attack cards, skill-check cards, and save cards cannot retain categories incompatible with their deck.
+- [ ] Draw an attack, skill-check, Fortitude, Reflex, and Will result; verify each specialized deck is isolated, and verify a legacy `cards`-only pack remains eligible through its default deck.
 - [ ] Remove a specialized deck from one pack and confirm only that pack falls back to its default deck while other specialized and legacy packs remain eligible.
 - [ ] Open an editable card, enable conditions, create a nested `all`/`any` tree, change field types and operators, save, reopen, and confirm the tree is identical.
 - [ ] Test a provider-defined custom path once as a number and once as text; confirm the configured type and value survive rerendering and JSON export/import.

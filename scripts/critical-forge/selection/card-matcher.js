@@ -12,6 +12,10 @@ export function normalizeSelectionContext(context = {}) {
     weaponGroups: normalizeStringArray(context.weaponGroups ?? []),
     attackTraits: normalizeStringArray(context.attackTraits ?? []),
     saveTypes: normalizeStringArray(context.saveTypes ?? []),
+    skillTypes: normalizeStringArray(context.skillTypes ?? []),
+    actionSlugs: normalizeStringArray(context.actionSlugs ?? []),
+    itemTypes: normalizeStringArray(context.itemTypes ?? []),
+    itemTraits: normalizeStringArray(context.itemTraits ?? []),
     spellTraditions: normalizeStringArray(context.spellTraditions ?? []),
     spellTraits: normalizeStringArray(context.spellTraits ?? []),
     sourceTraits: normalizeStringArray(context.sourceTraits ?? []),
@@ -40,6 +44,11 @@ export function matchCard(card, rawContext = {}, { snapshot = null, activeDeckTy
   matchAll("attackTraits", card.filters.attackTraits, context.attackTraits);
   excludeAny("excludedAttackTraits", card.filters.excludedAttackTraits, context.attackTraits);
   matchAny("saveTypes", card.filters.saveTypes, context.saveTypes);
+  matchAny("skillTypes", card.filters?.skillTypes ?? [], context.skillTypes);
+  matchAny("actionSlugs", card.filters?.actionSlugs ?? [], context.actionSlugs);
+  matchAny("itemTypes", card.filters?.itemTypes ?? [], context.itemTypes);
+  matchAll("itemTraits", card.filters?.itemTraits ?? [], context.itemTraits);
+  excludeAny("excludedItemTraits", card.filters?.excludedItemTraits ?? [], context.itemTraits);
   matchAny("spellTraditions", card.filters.spellTraditions, context.spellTraditions);
   matchAll("spellTraits", card.filters.spellTraits, context.spellTraits);
   matchAll("sourceTraits", card.filters.sourceTraits, context.sourceTraits);

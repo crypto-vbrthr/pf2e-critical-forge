@@ -32,7 +32,9 @@ export const CONDITION_FIELD_CATALOG = Object.freeze([
     "spellCriticalHit",
     "spellCriticalFumble",
     "savingThrowCriticalSuccess",
-    "savingThrowCriticalFailure"
+    "savingThrowCriticalFailure",
+    "skillCheckCriticalSuccess",
+    "skillCheckCriticalFailure"
   ]),
   FIELD("roll.family", CONDITION_FIELD_TYPES.STRING, "RollFamily", "Roll"),
   FIELD("roll.type", CONDITION_FIELD_TYPES.STRING, "RollType", "Roll"),
@@ -44,6 +46,7 @@ export const CONDITION_FIELD_CATALOG = Object.freeze([
   FIELD("roll.isNatural20", CONDITION_FIELD_TYPES.BOOLEAN, "Natural20", "Roll"),
   FIELD("roll.isNatural1", CONDITION_FIELD_TYPES.BOOLEAN, "Natural1", "Roll"),
   FIELD("roll.saveType", CONDITION_FIELD_TYPES.ENUM, "SaveType", "Roll", ["fortitude", "reflex", "will"]),
+  FIELD("roll.skillType", CONDITION_FIELD_TYPES.STRING, "SkillType", "Roll"),
   FIELD("roll.dc", CONDITION_FIELD_TYPES.NUMBER, "DifficultyClass", "Roll"),
 
   FIELD("item.type", CONDITION_FIELD_TYPES.STRING, "ItemType", "Item"),
@@ -223,6 +226,7 @@ export function createConditionTestSnapshot(input = {}) {
       isNatural20: Boolean(input.isNatural20),
       isNatural1: Boolean(input.isNatural1),
       saveType: stringOrNull(input.saveType),
+      skillType: stringOrNull(input.skillType),
       dc: finiteOrNull(input.dc)
     },
     item: {
@@ -264,6 +268,7 @@ export function defaultConditionTestInput(category = "criticalHit") {
   return {
     category,
     saveType: "",
+    skillType: "",
     dc: "",
     sourceLevel: "",
     sourceHpRatio: "",
@@ -281,6 +286,7 @@ export function syncConditionTestInput(current = {}, formData) {
   const keys = [
     "category",
     "saveType",
+    "skillType",
     "dc",
     "sourceLevel",
     "sourceHpRatio",

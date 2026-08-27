@@ -3,6 +3,7 @@ import { deepFreeze, normalizeString } from "../utils.js";
 export const CARD_DECK_TYPES = Object.freeze([
   "default",
   "attack",
+  "skill",
   "fortitude",
   "reflex",
   "will"
@@ -22,6 +23,11 @@ const ATTACK_CATEGORIES = new Set([
 const SAVE_CATEGORIES = new Set([
   "savingThrowCriticalSuccess",
   "savingThrowCriticalFailure"
+]);
+
+const SKILL_CATEGORIES = new Set([
+  "skillCheckCriticalSuccess",
+  "skillCheckCriticalFailure"
 ]);
 
 const SAVE_TYPE_ALIASES = Object.freeze({
@@ -44,6 +50,7 @@ export function isCardDeckType(value) {
 export function resolveRequestedCardDeck(context = {}) {
   const category = String(context?.category ?? "").trim();
   if (ATTACK_CATEGORIES.has(category)) return "attack";
+  if (SKILL_CATEGORIES.has(category)) return "skill";
   if (!SAVE_CATEGORIES.has(category)) return "default";
 
   const saveTypes = Array.isArray(context?.saveTypes) ? context.saveTypes : [];
@@ -57,6 +64,7 @@ export function categorySupportsCardDeck(category, deckType) {
   const normalizedDeck = String(deckType ?? "default");
   if (normalizedDeck === "default") return true;
   if (normalizedDeck === "attack") return ATTACK_CATEGORIES.has(String(category ?? ""));
+  if (normalizedDeck === "skill") return SKILL_CATEGORIES.has(String(category ?? ""));
   return SAVE_CATEGORIES.has(String(category ?? ""));
 }
 
@@ -94,6 +102,7 @@ export function resolvePackCardDeck(pack, requestedDeckType) {
 
 export function deckTypeForCategory(category, saveType = null) {
   if (ATTACK_CATEGORIES.has(String(category ?? ""))) return "attack";
+  if (SKILL_CATEGORIES.has(String(category ?? ""))) return "skill";
   if (!SAVE_CATEGORIES.has(String(category ?? ""))) return "default";
   return SAVE_TYPE_ALIASES[String(saveType ?? "").trim().toLowerCase()] ?? "default";
 }

@@ -162,6 +162,40 @@
           "All": "All critical results",
           "Natural": "Only natural 20/1 with a critical final result"
         }
+      },
+      "SkillCheckCriticalSuccessBehavior": {
+        "Name": "Critical Skill Check Successes",
+        "Hint": "How Critical Forge reacts to critically successful skill checks. Disabled by default until a skill-check card pack is enabled.",
+        "Choices": {
+          "Disabled": "Disabled",
+          "Prompt": "Prompt",
+          "Automatic": "Draw automatically"
+        }
+      },
+      "SkillCheckCriticalFailureBehavior": {
+        "Name": "Critical Skill Check Failures",
+        "Hint": "How Critical Forge reacts to critically failed skill checks. Disabled by default until a skill-check card pack is enabled.",
+        "Choices": {
+          "Disabled": "Disabled",
+          "Prompt": "Prompt",
+          "Automatic": "Draw automatically"
+        }
+      },
+      "SkillCheckCriticalSuccessTrigger": {
+        "Name": "Skill Check Success Trigger",
+        "Hint": "Whether every critical success triggers, or only a natural 20 that ends as a critical success.",
+        "Choices": {
+          "All": "All critical results",
+          "Natural": "Only natural 20/1 with a critical final result"
+        }
+      },
+      "SkillCheckCriticalFailureTrigger": {
+        "Name": "Skill Check Failure Trigger",
+        "Hint": "Whether every critical failure triggers, or only a natural 1 that ends as a critical failure.",
+        "Choices": {
+          "All": "All critical results",
+          "Natural": "Only natural 20/1 with a critical final result"
+        }
       }
     },
     "EffectForge": {
@@ -1558,7 +1592,11 @@
       "ThreatReasonNoMeleeAttack": "No available melee attack",
       "ThreatReasonOutOfReach": "No available melee attack reaches the actor",
       "ThreatReasonWallBlocked": "The attack path is blocked by a wall",
-      "ThreatReasonUnknown": "Unknown rejection reason"
+      "ThreatReasonUnknown": "Unknown rejection reason",
+      "SkillTypes": "Skills",
+      "ActionSlugs": "Action slugs",
+      "ItemTypes": "Item types",
+      "ItemTraits": "Item traits"
     },
     "CriticalPreview": {
       "ShowInChat": "Show card in chat",
@@ -1684,6 +1722,15 @@
         "savingThrowCriticalFailure": {
           "Title": "Critical Saving Throw Failure",
           "Question": "Draw a Critical Forge card for this critically failed saving throw?"
+        },
+        "SkillCheck": "Skill check",
+        "skillCheckCriticalSuccess": {
+          "Title": "Critical Skill Check Success",
+          "Question": "Draw a Critical Forge card for this critically successful skill check?"
+        },
+        "skillCheckCriticalFailure": {
+          "Title": "Critical Skill Check Failure",
+          "Question": "Draw a Critical Forge card for this critically failed skill check?"
         }
       },
       "Errors": {
@@ -1768,7 +1815,9 @@
         "SpellCriticalHit": "Critical Spell Hit",
         "SpellCriticalFumble": "Critical Spell Fumble",
         "SavingThrowCriticalSuccess": "Saving Throw: Critical Success",
-        "SavingThrowCriticalFailure": "Saving Throw: Critical Failure"
+        "SavingThrowCriticalFailure": "Saving Throw: Critical Failure",
+        "SkillCheckCriticalSuccess": "Skill Check: Critical Success",
+        "SkillCheckCriticalFailure": "Skill Check: Critical Failure"
       },
       "Tones": {
         "Neutral": "Neutral",
@@ -1956,7 +2005,8 @@
         "SelectedTargetCount": "Selected targets",
         "HostileThreatCount": "Hostile threats",
         "ThreatEvaluation": "Threat evaluation method",
-        "Custom": "Custom field path…"
+        "Custom": "Custom field path…",
+        "SkillType": "Skill"
       },
       "ConditionWarnings": {
         "CARD_CONDITION_CONTRADICTION": "Field “{field}” contains conditions in an AND group that may exclude one another."
@@ -1976,8 +2026,15 @@
         "Attack": "Attack",
         "Fortitude": "Fortitude",
         "Reflex": "Reflex",
-        "Will": "Will"
-      }
+        "Will": "Will",
+        "Skill": "Skill"
+      },
+      "FilterSkillTypes": "Skills",
+      "FilterActionSlugs": "Action slugs",
+      "FilterItemTypes": "Item types",
+      "FilterItemTraits": "Item traits",
+      "FilterExcludedItemTraits": "Excluded item traits",
+      "ConditionTestSkillType": "Skill"
     }
   }
 }

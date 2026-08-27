@@ -1,32 +1,36 @@
-# Release Candidate 0.8.0-rc.2
+# Release Candidate 1.0.1-rc.5
 
-This candidate freezes the combined Effect Forge and Critical Forge feature set. The objective is to find regressions, PF2e context mismatches, permission issues, localization gaps, and awkward table workflows before the stable `0.8.0` tag.
+This candidate adds critical skill-check infrastructure to the existing Critical Forge release line while keeping the Effect Engine and stored card/effect schemas stable. The objective is to verify PF2e skill recognition, action/item context, deck isolation, settings, extension compatibility, and regressions before a stable release.
 
 ## Compatibility target
 
 - Foundry VTT: 14
 - Pathfinder Second Edition system: 8.1.2 or newer
 - Node.js for development tests: 20 or newer
-- Public API: 0.8.0
-- Effect Definition schema: 1
+- Public API: 0.9.7
+- PF2e Context Adapter: 1.5.0
+- Built-in PF2e Context Provider: 1.2.0
+- Effect Definition schema: 2
 - Critical Card schema: 1
 - Critical Card Pack schema: 1
+- Context Snapshot schema: 1
 
-## Frozen scope
+## Candidate scope
 
-- Effect Engine and Effect Forge with all existing effect components
-- world Item editing, copying, import/export, migration, and unmanaged-rule preservation
-- 96 localized core cards
-- critical weapon attacks and fumbles
-- critical spell attacks and spell fumbles
-- critically successful and critically failed saving throws
-- independent prompt, automatic, disabled, and natural-roll trigger settings
-- redraw history and profile weighting
-- GM-confirmed effect application
-- Card Pack Editor with Effect Forge handoff, JSON transfer, and **Paket aktivieren**
-- public registration API for optional third-party or companion-module card packs
+- all existing Effect Engine and Effect Forge functionality;
+- 96 localized core cards without content migration;
+- critical weapon and spell attacks;
+- critical saving throws;
+- `skillCheckCriticalSuccess` and `skillCheckCriticalFailure`;
+- dedicated `skill` deck alongside `default`, `attack`, `fortitude`, `reflex`, and `will`;
+- recognition of the 16 core PF2e skills and Lore, explicitly excluding Perception;
+- skill, action/activity, DC, and connected item context when PF2e provides it;
+- `skillTypes`, `actionSlugs`, `itemTypes`, `itemTraits`, and `excludedItemTraits` card filters;
+- skill support in Card Pack Editor, condition fields/test snapshot, diagnostics, and result prompts;
+- independent behavior/trigger settings for skill critical success and failure, both disabled by default;
+- extension capability `cards.skillCheckCriticals` for skill-aware companion modules.
 
-No new effect component, card category, automation family, or editor subsystem should enter during this candidate line.
+No Effect Definition, Critical Card, Card Pack, or Context Snapshot schema migration is introduced by this candidate.
 
 ## Automated gate
 
@@ -43,48 +47,46 @@ The command runs the complete Node suite and verifies synchronized version metad
 | Area | Candidate check |
 |---|---|
 | Startup | Install the exact candidate ZIP in a clean Foundry 14 PF2e world and confirm a clean console startup. |
-| Permissions | Confirm Effect Forge, Critical diagnostics, Card Pack Editor, redraw, and effect application remain GM-controlled. |
-| Localization | Exercise the primary workflows once in German and once in English; confirm no raw localization keys appear. |
-| Effect components | Create, compile, and apply at least one effect using every built-in component type. |
-| Item editing | Load a world Effect Item, update it, create a copy, and preserve an unsupported Rule Element. |
-| Effect transfer | Export and import through file and clipboard, including one legacy schema-0 fixture. |
-| Attack automation | Test critical weapon hits and fumbles in prompt and automatic modes. |
-| Spell automation | Test critical spell hits and fumbles, including one trait-specific card pool. |
-| Saving throws | Test critical success and failure for Reflex, Fortitude, and Will. |
-| Natural results | Confirm natural 20/1 modes require both the natural die and the matching final critical degree. |
-| Visibility | Publish one card in blind, GM-only, public, and self modes. |
-| Redraw | Redraw several times, confirm recent-history avoidance, then apply an effect and confirm redraw is blocked. |
-| Effect application | Apply source-targeted and target-targeted effects and verify duplicate protection. |
-| Card editor | Copy a protected core card, edit text and filters, edit its effect in Effect Forge, and save the world pack. |
-| Pack activation | Disable the custom pack with **Paket aktivieren**, confirm its cards stop appearing, then re-enable it. |
-| Pack transfer | Export the custom pack, delete it, import it again, save it, draw a card, and apply its effect. |
-| Protected packs | Confirm core and external packs remain read-only and can only be copied into world-managed packs. |
+| Regression | Confirm attack, spell-attack, Fortitude, Reflex, and Will critical workflows behave as before. |
+| Deck editor | Verify six tabs: Standard, Attack, Skill, Fortitude, Reflex, and Will, with isolated counts and category compatibility. |
+| Skill settings | Confirm skill critical-success and critical-failure behavior settings default to disabled, then test prompt and automatic modes. |
+| Skill recognition | Roll critical results with Acrobatics/Crafting/Medicine/Thievery and at least one Lore statistic; confirm the category and skill slug. |
+| Perception exclusion | Roll a critical Perception check and confirm it is not processed as a skill critical. |
+| Action metadata | Use an activity such as Repair or Treat Wounds and confirm the action slug is exposed when PF2e supplies it. |
+| Item metadata | Use a skill check with a connected tool/item and confirm item type/traits appear in diagnostics when available. |
+| Skill filters | Create a test card filtered by skill, action, item type, and item trait; verify matching and rejection reasons. |
+| Skill conditions | Add a `roll.skillType` condition, test it in the Card Editor simulator, save/reopen the pack, and verify persistence. |
+| Source/target | Confirm the rolling Actor is source; verify target may legitimately be absent for Craft/Repair-style checks. |
+| Natural results | Confirm natural 20/1 modes require both the natural die and the matching final critical degree for skill checks too. |
+| Diagnostics | Diagnose a skill critical and confirm skill, action, item, requested `skill` deck, snapshot, and candidate evidence. |
+| Extension contract | Register a temporary extension requiring `cards.skillCheckCriticals` and API `>=0.9.7`; confirm compatibility passes. |
+| Legacy packs | Confirm historical root-`cards` packs still normalize to `default` and require no migration. |
+| Localization | Exercise skill settings/editor/diagnostics once in German and once in English; confirm no raw localization keys appear. |
+| Permissions | Confirm diagnostics, Card Pack Editor, redraw, and effect application remain GM-controlled. |
 | Multiple GMs | With two active GMs, confirm only the primary active GM processes automatic critical rolls. |
-| Upgrade | Upgrade a world containing custom packs from `0.7.1-dev`; confirm packs, enabled states, cards, and effects survive. |
 
 ## Known limitations
 
-- Critical effects are never applied automatically. A GM must confirm application from the result card.
-- The Context Adapter depends on PF2e chat metadata. Unusual third-party roll producers may provide incomplete source, target, spell, or save information.
-- External packs are registered by their providing module. The core module does not manage installation, updates, or activation settings for separate companion modules.
-- Unsupported and third-party Rule Elements are preserved but do not receive dedicated Effect Forge component editors.
-- This candidate declares Foundry 14 compatibility only.
+- Critical effects are never applied automatically. Automatic mode only draws/publishes a card; a GM still confirms mechanical application.
+- Skill context depends on the metadata provided by PF2e and the originating roll. Third-party roll producers may omit action or item information.
+- A skill check does not necessarily have an opposing Actor. Skill-card mechanics must tolerate a missing target.
+- Activities without a roll, such as Raise a Shield, do not become Critical Forge skill triggers merely because they use equipment.
+- Perception is deliberately outside the skill-check category.
+- External packs remain owned and configured by their providing module.
 
 ## Candidate policy
 
-Allowed changes during the RC phase:
+Allowed changes during this RC phase:
 
-- bug fixes
-- compatibility corrections
-- localization repairs
-- documentation corrections
-- tests reproducing candidate defects
-- narrowly scoped defensive checks that preserve the frozen behavior
+- bug fixes;
+- PF2e metadata compatibility corrections;
+- localization or documentation repairs;
+- tests reproducing candidate defects;
+- narrowly scoped defensive checks that preserve the public contract.
 
-Deferred until after `0.8.0`:
+Deferred until after this candidate is verified:
 
-- new card categories
-- new automatic roll families
-- new effect component types
-- large card-library expansions
-- companion card-pack modules
+- new Effect Engine component types;
+- additional critical roll families beyond recognized skills;
+- schema-breaking card/filter changes;
+- core skill-card content. Skill cards are expected to arrive through optional companion modules such as Goblin Engineering.

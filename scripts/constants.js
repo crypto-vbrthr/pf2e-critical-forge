@@ -1,6 +1,6 @@
 export const MODULE_ID = "pf2e-critical-forge";
-export const MODULE_VERSION = "1.0.1-rc.4";
-export const API_VERSION = "0.9.6";
+export const MODULE_VERSION = "1.0.1-rc.5";
+export const API_VERSION = "0.9.7";
 export const EFFECT_SCHEMA_VERSION = 2;
 export const CARD_SCHEMA_VERSION = 1;
 export const CARD_PACK_SCHEMA_VERSION = 1;
@@ -22,6 +22,10 @@ export const SETTINGS = Object.freeze({
   SAVING_THROW_CRITICAL_FAILURE_BEHAVIOR: "savingThrowCriticalFailureBehavior",
   SAVING_THROW_CRITICAL_SUCCESS_TRIGGER: "savingThrowCriticalSuccessTrigger",
   SAVING_THROW_CRITICAL_FAILURE_TRIGGER: "savingThrowCriticalFailureTrigger",
+  SKILL_CHECK_CRITICAL_SUCCESS_BEHAVIOR: "skillCheckCriticalSuccessBehavior",
+  SKILL_CHECK_CRITICAL_FAILURE_BEHAVIOR: "skillCheckCriticalFailureBehavior",
+  SKILL_CHECK_CRITICAL_SUCCESS_TRIGGER: "skillCheckCriticalSuccessTrigger",
+  SKILL_CHECK_CRITICAL_FAILURE_TRIGGER: "skillCheckCriticalFailureTrigger",
   CRITICAL_CARD_PROFILE: "criticalCardProfile",
   CRITICAL_CARD_CUSTOM_TONE: "criticalCardCustomTone",
   CRITICAL_CARD_CUSTOM_IMPACT: "criticalCardCustomImpact",

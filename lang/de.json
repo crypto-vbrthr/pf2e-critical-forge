@@ -162,6 +162,40 @@
           "All": "Alle kritischen Ergebnisse",
           "Natural": "Nur natürliche 20/1 mit kritischem Endergebnis"
         }
+      },
+      "SkillCheckCriticalSuccessBehavior": {
+        "Name": "Kritisch gelungene Fertigkeitsproben",
+        "Hint": "Wie Critical Forge auf kritisch gelungene Fertigkeitsproben reagiert. Standardmäßig deaktiviert, bis ein passender Fertigkeits-Kartensatz aktiviert ist.",
+        "Choices": {
+          "Disabled": "Deaktiviert",
+          "Prompt": "Nachfragen",
+          "Automatic": "Automatisch Karte ziehen"
+        }
+      },
+      "SkillCheckCriticalFailureBehavior": {
+        "Name": "Kritisch misslungene Fertigkeitsproben",
+        "Hint": "Wie Critical Forge auf kritisch misslungene Fertigkeitsproben reagiert. Standardmäßig deaktiviert, bis ein passender Fertigkeits-Kartensatz aktiviert ist.",
+        "Choices": {
+          "Disabled": "Deaktiviert",
+          "Prompt": "Nachfragen",
+          "Automatic": "Automatisch Karte ziehen"
+        }
+      },
+      "SkillCheckCriticalSuccessTrigger": {
+        "Name": "Auslöser für gelungene Fertigkeitsproben",
+        "Hint": "Ob jeder kritische Erfolg oder nur eine natürliche 20 mit endgültigem kritischem Erfolg auslöst.",
+        "Choices": {
+          "All": "Alle kritischen Ergebnisse",
+          "Natural": "Nur natürliche 20/1 mit kritischem Endergebnis"
+        }
+      },
+      "SkillCheckCriticalFailureTrigger": {
+        "Name": "Auslöser für misslungene Fertigkeitsproben",
+        "Hint": "Ob jeder kritische Fehlschlag oder nur eine natürliche 1 mit endgültigem kritischem Fehlschlag auslöst.",
+        "Choices": {
+          "All": "Alle kritischen Ergebnisse",
+          "Natural": "Nur natürliche 20/1 mit kritischem Endergebnis"
+        }
       }
     },
     "EffectForge": {
@@ -1558,7 +1592,11 @@
       "ThreatReasonNoMeleeAttack": "Kein verfügbarer Nahkampfangriff",
       "ThreatReasonOutOfReach": "Kein verfügbarer Nahkampfangriff reicht bis zum Actor",
       "ThreatReasonWallBlocked": "Angriffsweg ist durch eine Wand blockiert",
-      "ThreatReasonUnknown": "Unbekannter Ablehnungsgrund"
+      "ThreatReasonUnknown": "Unbekannter Ablehnungsgrund",
+      "SkillTypes": "Fertigkeiten",
+      "ActionSlugs": "Handlungs-Slugs",
+      "ItemTypes": "Gegenstandsarten",
+      "ItemTraits": "Gegenstandsmerkmale"
     },
     "CriticalPreview": {
       "ShowInChat": "Karte im Chat anzeigen",
@@ -1684,6 +1722,15 @@
         "savingThrowCriticalFailure": {
           "Title": "Kritisch misslungener Rettungswurf",
           "Question": "Soll für diesen kritisch misslungenen Rettungswurf eine Critical-Forge-Karte gezogen werden?"
+        },
+        "SkillCheck": "Fertigkeitsprobe",
+        "skillCheckCriticalSuccess": {
+          "Title": "Kritischer Erfolg bei einer Fertigkeitsprobe",
+          "Question": "Eine Critical-Forge-Karte für diese kritisch gelungene Fertigkeitsprobe ziehen?"
+        },
+        "skillCheckCriticalFailure": {
+          "Title": "Kritischer Fehlschlag bei einer Fertigkeitsprobe",
+          "Question": "Eine Critical-Forge-Karte für diese kritisch misslungene Fertigkeitsprobe ziehen?"
         }
       },
       "Errors": {
@@ -1768,7 +1815,9 @@
         "SpellCriticalHit": "Kritischer Zaubertreffer",
         "SpellCriticalFumble": "Kritischer Zauberpatzer",
         "SavingThrowCriticalSuccess": "Rettungswurf: Kritischer Erfolg",
-        "SavingThrowCriticalFailure": "Rettungswurf: Kritischer Fehlschlag"
+        "SavingThrowCriticalFailure": "Rettungswurf: Kritischer Fehlschlag",
+        "SkillCheckCriticalSuccess": "Fertigkeitsprobe: Kritischer Erfolg",
+        "SkillCheckCriticalFailure": "Fertigkeitsprobe: Kritischer Fehlschlag"
       },
       "Tones": {
         "Neutral": "Neutral",
@@ -1956,7 +2005,8 @@
         "SelectedTargetCount": "Ausgewählte Ziele",
         "HostileThreatCount": "Bedrohende Gegner",
         "ThreatEvaluation": "Art der Bedrohungsanalyse",
-        "Custom": "Eigener Feldpfad …"
+        "Custom": "Eigener Feldpfad …",
+        "SkillType": "Fertigkeit"
       },
       "ConditionWarnings": {
         "CARD_CONDITION_CONTRADICTION": "Das Feld „{field}“ enthält in einer UND-Gruppe Bedingungen, die sich möglicherweise gegenseitig ausschließen."
@@ -1976,8 +2026,15 @@
         "Attack": "Angriff",
         "Fortitude": "Zähigkeit",
         "Reflex": "Reflex",
-        "Will": "Wille"
-      }
+        "Will": "Wille",
+        "Skill": "Fertigkeit"
+      },
+      "FilterSkillTypes": "Fertigkeiten",
+      "FilterActionSlugs": "Handlungs-Slugs",
+      "FilterItemTypes": "Gegenstandsarten",
+      "FilterItemTraits": "Gegenstandsmerkmale",
+      "FilterExcludedItemTraits": "Ausgeschlossene Gegenstandsmerkmale",
+      "ConditionTestSkillType": "Fertigkeit"
     }
   }
 }

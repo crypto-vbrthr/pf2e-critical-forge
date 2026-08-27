@@ -42,7 +42,7 @@ The snapshot contains only serializable plain data:
   schemaVersion: 1,
   system: "pf2e",
   provider: "core-pf2e",
-  providerVersion: "1.1.0",
+  providerVersion: "1.2.0",
   capturedAt: 1234567890,
   message: {},
   roll: {
@@ -50,6 +50,7 @@ The snapshot contains only serializable plain data:
     family: "savingThrow",
     outcome: "criticalSuccess",
     saveType: "will",
+    skillType: null,
     dc: 31
   },
   item: {},
@@ -95,7 +96,7 @@ The snapshot contains only serializable plain data:
 }
 ```
 
-For saving throws, `source` remains the creature that rolled the save and `target` remains the originating hostile Actor or effect when known. The explicit role aliases make that legacy convention visible without changing existing card behavior.
+For saving throws, `source` remains the creature that rolled the save and `target` remains the originating hostile Actor or effect when known. For skill checks, `source` is the rolling Actor and `target` is populated only when the activity or caller provides an opposing Actor. The snapshot roll block exposes `skillType` for recognized skill checks. The explicit role aliases preserve existing behavior while making these conventions visible.
 
 When the rolling Actor, its unique scene token, and the scene can be resolved, the built-in PF2e provider evaluates Party/Opposition melee threats automatically. It records every candidate, ready melee Strike reach, occupied-space distance, relative perception, wall result, and rejection reason. If the scene context cannot be resolved, `hostileThreatCount` remains `null`; unknown information is never guessed as zero. An explicitly supplied `hostileThreatCount` remains authoritative for compatibility. See [`BATTLEFIELD_THREATS.md`](BATTLEFIELD_THREATS.md).
 
@@ -107,7 +108,7 @@ Providers can create compatible immutable snapshots through the public builder:
 const builder = api.cards.contexts.createBuilder({
   system: "my-system",
   provider: "my-provider",
-  providerVersion: "1.1.0"
+  providerVersion: "1.2.0"
 });
 
 const snapshot = builder
@@ -132,7 +133,7 @@ The built-in provider is registered as:
 ```text
 system:  pf2e
 id:      core-pf2e
-version: 1.1.0
+version: 1.2.0
 ```
 
 Public API:
@@ -183,6 +184,7 @@ api.cards.capabilities.contextSnapshots; // true
 api.cards.capabilities.contextProviders; // true
 api.cards.capabilities.contextConditions; // true in phase 2
 api.cards.capabilities.multiDeckPacks; // true
+api.cards.capabilities.skillCheckCriticals; // true
 api.cards.capabilities.battlefieldThreatEvaluation; // true
 ```
 

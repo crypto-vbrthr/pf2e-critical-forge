@@ -760,7 +760,7 @@ The compiler emits `{ key: "BaseSpeed", selector: "fly", value: 30 }`. See [`BAS
 
 ## Critical cards
 
-Critical Forge card architecture, the PF2e Context Adapter, runtime Context Engine, manual diagnostics, configurable result chat cards, card profiles, trigger policies, automatic attack, spell-attack, and saving-throw processing, redraws, GM-confirmed effect application, world-persistent custom packs, and external pack registration are available through `api.cards`. Version `0.9.4-dev.5` adds per-pack `default`, `attack`, `fortitude`, `reflex`, and `will` decks while retaining all existing APIs and schema-version-1 pack compatibility.
+Critical Forge card architecture, the PF2e Context Adapter, runtime Context Engine, manual diagnostics, configurable result chat cards, card profiles, trigger policies, automatic attack, spell-attack, saving-throw, and skill-check processing, redraws, GM-confirmed effect application, world-persistent custom packs, and external pack registration are available through `api.cards`. API `0.9.7` adds critical skill checks and the specialized `skill` deck while retaining schema-version-1 pack compatibility.
 
 Capability detection:
 
@@ -770,18 +770,19 @@ api.cards.capabilities.contextProviders; // true
 api.cards.capabilities.contextConditions; // true
 api.cards.capabilities.conditionEditor; // true
 api.cards.capabilities.multiDeckPacks; // true
+api.cards.capabilities.skillCheckCriticals; // true
 ```
 
 ### Multi-Deck helpers
 
 ```js
-api.cards.deckTypes;                    // default, attack, fortitude, reflex, will
+api.cards.deckTypes;                    // default, attack, skill, fortitude, reflex, will
 api.cards.decks.types;
-api.cards.decks.specializedTypes;       // attack, fortitude, reflex, will
+api.cards.decks.specializedTypes;       // attack, skill, fortitude, reflex, will
 api.cards.decks.requested(context);      // requested deck for a neutral context
-api.cards.decks.resolvePack(packOrId, "reflex");
+api.cards.decks.resolvePack(packOrId, "skill");
 api.cards.decks.listPackTypes(packOrId, { populatedOnly: true });
-api.cards.decks.supportsCategory("savingThrowCriticalSuccess", "will");
+api.cards.decks.supportsCategory("skillCheckCriticalFailure", "skill");
 ```
 
 Deck resolution is per pack. A populated requested deck is used first, then that pack's `default` deck, then no cards from that pack. The helpers do not mutate or register pack data. See [`MULTI_DECK_PACKS.md`](MULTI_DECK_PACKS.md).
@@ -800,6 +801,7 @@ editor.operatorsForField("participants.source.level");
 editor.analyzeContradictions(tree);
 editor.createTestSnapshot({ sourceHpRatio: 0.4, saveType: "reflex" });
 editor.evaluateTest(tree, { sourceHpRatio: 0.4, saveType: "reflex" });
+editor.createTestSnapshot({ category: "skillCheckCriticalFailure", skillType: "crafting" });
 ```
 
 The catalog is descriptive and frozen. `evaluateTest()` uses the production Condition Engine against a synthetic serializable snapshot and never accesses Foundry documents. Provider-defined field paths remain supported even when they are not present in the built-in catalog. The editor stores optional `valueType` metadata (`string`, `number`, `boolean`, or `stringArray`) so custom operands remain stable even for unary conditions.
@@ -827,6 +829,7 @@ const result = await api.cards.automation.processMessage(message);
 const audit = api.cards.automation.inspectMessage(message);
 const isAttack = api.cards.automation.isAttackReport(report, input);
 const isSave = api.cards.automation.isSavingThrowReport(report, input);
+const isSkill = api.cards.automation.isSkillCheckReport(report, input);
 const isSupported = api.cards.automation.isSupportedReport(report, input);
 ```
 
@@ -915,7 +918,7 @@ The generic entry point is equivalent:
 const report = api.cards.createContext(input, { system: "pf2e" });
 ```
 
-`report.context` contains only the neutral fields used by card matching. `report.metadata` preserves diagnostic details such as degree of success, actor level and size, item identity, range mode, and roll options. `report.snapshot` contains the serializable runtime state used by diagnostics and optional card conditions. Missing optional data produces structured information entries rather than exceptions. A missing critical category is an error because the resulting context cannot be selected.
+`report.context` contains only the neutral fields used by card matching, including skill/action/item arrays for recognized skill checks. `report.metadata` preserves diagnostic details such as degree of success, actor level and size, item identity, skill statistic, action slug, range mode, and roll options. `report.snapshot` contains the serializable runtime state used by diagnostics and optional card conditions. Missing optional data produces structured information entries rather than exceptions. A missing critical category is an error because the resulting context cannot be selected.
 
 See [`PF2E_CONTEXT_ADAPTER.md`](PF2E_CONTEXT_ADAPTER.md).
 
@@ -1009,6 +1012,10 @@ const context = {
   weaponGroups: ["sword"],
   attackTraits: ["ranged"],
   saveTypes: [],
+  skillTypes: [],
+  actionSlugs: [],
+  itemTypes: [],
+  itemTraits: [],
   spellTraditions: [],
   spellTraits: [],
   sourceTraits: ["humanoid"],

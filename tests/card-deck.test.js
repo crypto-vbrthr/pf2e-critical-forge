@@ -55,15 +55,16 @@ test("nested multi-deck input flattens into cards and a deterministic deck index
     cards: [rawCard("multi.default-save", "savingThrowCriticalSuccess")],
     decks: {
       attack: { cards: [rawCard("multi.attack")] },
+      skill: { cards: [rawCard("multi.skill", "skillCheckCriticalFailure")] },
       fortitude: [rawCard("multi.fortitude", "savingThrowCriticalFailure")],
       reflex: { cards: [rawCard("multi.reflex", "savingThrowCriticalSuccess")] },
       will: { cards: [rawCard("multi.will", "savingThrowCriticalFailure")] }
     }
   }));
 
-  assert.equal(pack.cards.length, 5);
+  assert.equal(pack.cards.length, 6);
   assert.deepEqual(pack.cards.map((card) => card.deckType), [
-    "default", "attack", "fortitude", "reflex", "will"
+    "default", "attack", "skill", "fortitude", "reflex", "will"
   ]);
   for (const type of CARD_DECK_TYPES) {
     assert.equal(pack.decks[type].cardIds.length, 1);
@@ -71,9 +72,11 @@ test("nested multi-deck input flattens into cards and a deterministic deck index
   assert.equal(validatePackDefinition(pack).valid, true);
 });
 
-test("deck resolution distinguishes attack and the three saving throws", () => {
+test("deck resolution distinguishes attack, skill checks, and the three saving throws", () => {
   assert.equal(resolveRequestedCardDeck({ category: "criticalHit" }), "attack");
   assert.equal(resolveRequestedCardDeck({ category: "spellCriticalFumble" }), "attack");
+  assert.equal(resolveRequestedCardDeck({ category: "skillCheckCriticalSuccess", skillTypes: ["crafting"] }), "skill");
+  assert.equal(resolveRequestedCardDeck({ category: "skillCheckCriticalFailure", skillTypes: ["thievery"] }), "skill");
   assert.equal(resolveRequestedCardDeck({
     category: "savingThrowCriticalSuccess",
     saveTypes: ["fortitude"]
@@ -108,6 +111,7 @@ test("a specialized deck wins inside its pack while default remains the fallback
 
 test("specialized deck categories are validated", () => {
   assert.equal(categorySupportsCardDeck("criticalHit", "attack"), true);
+  assert.equal(categorySupportsCardDeck("skillCheckCriticalFailure", "skill"), true);
   assert.equal(categorySupportsCardDeck("savingThrowCriticalSuccess", "reflex"), true);
   assert.equal(categorySupportsCardDeck("criticalHit", "will"), false);
 

@@ -7,12 +7,14 @@ export const CRITICAL_TRIGGER_SCOPES = Object.freeze(["all", "natural"]);
 const SUCCESS_CATEGORIES = new Set([
   "criticalHit",
   "spellCriticalHit",
-  "savingThrowCriticalSuccess"
+  "savingThrowCriticalSuccess",
+  "skillCheckCriticalSuccess"
 ]);
 const FAILURE_CATEGORIES = new Set([
   "criticalFumble",
   "spellCriticalFumble",
-  "savingThrowCriticalFailure"
+  "savingThrowCriticalFailure",
+  "skillCheckCriticalFailure"
 ]);
 
 const SETTING_KEYS = Object.freeze({
@@ -39,6 +41,14 @@ const SETTING_KEYS = Object.freeze({
   savingThrowCriticalFailure: Object.freeze({
     behavior: SETTINGS.SAVING_THROW_CRITICAL_FAILURE_BEHAVIOR,
     scope: SETTINGS.SAVING_THROW_CRITICAL_FAILURE_TRIGGER
+  }),
+  skillCheckCriticalSuccess: Object.freeze({
+    behavior: SETTINGS.SKILL_CHECK_CRITICAL_SUCCESS_BEHAVIOR,
+    scope: SETTINGS.SKILL_CHECK_CRITICAL_SUCCESS_TRIGGER
+  }),
+  skillCheckCriticalFailure: Object.freeze({
+    behavior: SETTINGS.SKILL_CHECK_CRITICAL_FAILURE_BEHAVIOR,
+    scope: SETTINGS.SKILL_CHECK_CRITICAL_FAILURE_TRIGGER
   })
 });
 
@@ -76,7 +86,9 @@ export function evaluateCriticalTrigger(report, policy = {}) {
 
 export function configuredTriggerPolicy(category) {
   const keys = SETTING_KEYS[category] ?? SETTING_KEYS.criticalHit;
-  const defaultBehavior = category === "savingThrowCriticalSuccess" ? "disabled" : "prompt";
+  const defaultBehavior = ["savingThrowCriticalSuccess", "skillCheckCriticalSuccess", "skillCheckCriticalFailure"].includes(category)
+    ? "disabled"
+    : "prompt";
   return Object.freeze({
     behavior: setting(keys.behavior, defaultBehavior),
     scope: setting(keys.scope, "all")

@@ -161,10 +161,13 @@ export function isSupportedCriticalReport(report, input = {}) {
     "spellCriticalHit",
     "spellCriticalFumble",
     "savingThrowCriticalSuccess",
-    "savingThrowCriticalFailure"
+    "savingThrowCriticalFailure",
+    "skillCheckCriticalSuccess",
+    "skillCheckCriticalFailure"
   ].includes(category)) return false;
 
   if (category.startsWith("savingThrow")) return isSavingThrowReport(report, input);
+  if (category.startsWith("skillCheck")) return isSkillCheckReport(report, input);
   return isAttackCriticalReport(report, input);
 }
 
@@ -221,6 +224,35 @@ export function isSavingThrowReport(report, input = {}) {
   });
 }
 
+export function isSkillCheckReport(report, input = {}) {
+  if (!report?.valid || !report.context?.category?.startsWith("skillCheck")) return false;
+  const messageContextType = normalize(input?.message?.flags?.pf2e?.context?.type);
+  const rollType = normalize(report.metadata?.roll?.type);
+  const rollFamily = normalize(report.metadata?.roll?.family);
+  const identifier = normalize(report.metadata?.roll?.identifier);
+  const skillTypes = report.context?.skillTypes ?? [];
+  const rollOptions = Array.isArray(report.metadata?.rollOptions) ? report.metadata.rollOptions : [];
+
+  if (rollFamily === "skillcheck" || rollFamily === "skill-check") return true;
+  if ([messageContextType, rollType].some((value) => value.includes("skill-check") || value.includes("skillcheck"))) return true;
+  if (skillTypes.length > 0 || isSkillIdentifier(identifier)) return true;
+  return rollOptions.some((option) => {
+    const value = normalize(option);
+    if (!value.startsWith("check:statistic:")) return false;
+    return isSkillIdentifier(value.slice("check:statistic:".length));
+  });
+}
+
+const PF2E_SKILL_IDENTIFIERS = new Set([
+  "acrobatics", "arcana", "athletics", "crafting", "deception", "diplomacy", "intimidation", "medicine",
+  "nature", "occultism", "performance", "religion", "society", "stealth", "survival", "thievery"
+]);
+
+function isSkillIdentifier(value) {
+  const normalized = normalize(value);
+  return PF2E_SKILL_IDENTIFIERS.has(normalized) || normalized === "lore" || normalized.endsWith("-lore");
+}
+
 export function isPrimaryAutomationUser(user = globalThis.game?.user, users = globalThis.game?.users) {
   if (!user?.isGM || user?.active === false) return false;
   const activeGM = users?.activeGM;
@@ -253,7 +285,17 @@ async function defaultPromptForCard({ report }) {
   );
   const source = escapeHtml(report.metadata?.source?.name ?? "—");
   const target = escapeHtml(report.metadata?.target?.name ?? "—");
-  const item = escapeHtml(report.metadata?.attack?.name ?? "—");
+  const isSkillCheck = category.startsWith("skillCheck");
+  const detailLabel = localize(
+    isSkillCheck ? "PF2E_CRITICAL_FORGE.CriticalAutomation.Prompt.SkillCheck" : "PF2E_CRITICAL_FORGE.CriticalAutomation.Prompt.Attack",
+    isSkillCheck ? "Skill check" : "Attack"
+  );
+  const skillDetail = [
+    report.metadata?.skill?.type,
+    report.metadata?.skill?.action,
+    report.metadata?.skill?.item?.name
+  ].filter(Boolean).join(" · ");
+  const item = escapeHtml(isSkillCheck ? (skillDetail || "—") : (report.metadata?.attack?.name ?? "—"));
   const content = `
     <div class="pf2e-critical-forge-automation-prompt">
       <p>${escapeHtml(localize(
@@ -263,7 +305,7 @@ async function defaultPromptForCard({ report }) {
       <dl>
         <dt>${escapeHtml(localize("PF2E_CRITICAL_FORGE.CriticalAutomation.Prompt.Source", "Source"))}</dt><dd>${source}</dd>
         <dt>${escapeHtml(localize("PF2E_CRITICAL_FORGE.CriticalAutomation.Prompt.Target", "Target"))}</dt><dd>${target}</dd>
-        <dt>${escapeHtml(localize("PF2E_CRITICAL_FORGE.CriticalAutomation.Prompt.Attack", "Attack"))}</dt><dd>${item}</dd>
+        <dt>${escapeHtml(detailLabel)}</dt><dd>${item}</dd>
       </dl>
     </div>`;
   return Boolean(await DialogV2.confirm({
@@ -390,7 +432,9 @@ function categoryFallback(category) {
     spellCriticalHit: "Critical Spell Hit",
     spellCriticalFumble: "Critical Spell Fumble",
     savingThrowCriticalSuccess: "Critical Saving Throw Success",
-    savingThrowCriticalFailure: "Critical Saving Throw Failure"
+    savingThrowCriticalFailure: "Critical Saving Throw Failure",
+    skillCheckCriticalSuccess: "Critical Skill Check Success",
+    skillCheckCriticalFailure: "Critical Skill Check Failure"
   })[category] ?? "Critical Result";
 }
 

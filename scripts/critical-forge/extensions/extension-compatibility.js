@@ -18,6 +18,7 @@ export const CRITICAL_EXTENSION_CAPABILITIES = Object.freeze([
   "cards.diagnosticHistory",
   "cards.diagnosticSimulation",
   "cards.multiDeckPacks",
+  "cards.skillCheckCriticals",
   "extensions.contracts",
   "extensions.conditionProviders",
   "extensions.diagnosticProviders",

@@ -1,14 +1,17 @@
 # Critical Roll Automation
 
-Version `0.9.4-dev.2` extends the connection between the PF2e Context Adapter, trigger policy, profile weighting, card selector, and chat-card publisher for supported PF2e critical rolls.
+The Critical Roll Automation connects the PF2e Context Adapter, trigger policy, profile weighting, card selector, and chat-card publisher for supported PF2e critical rolls.
 
 ## Supported roll families
 
 - weapon and unarmed attack critical successes and failures;
 - spell-attack critical successes and failures;
-- saving-throw critical successes and failures.
+- saving-throw critical successes and failures;
+- recognized skill-check critical successes and failures.
 
-Each category has its own behavior (`disabled`, `prompt`, or `automatic`) and trigger scope (`all` or `natural`). Critically successful saving throws default to disabled; the other new categories default to prompt.
+Each category has its own behavior (`disabled`, `prompt`, or `automatic`) and trigger scope (`all` or `natural`). Critically successful saving throws remain disabled by default. Both skill-check behaviors also default to disabled so a world receives no skill-card prompts until a skill-capable pack is installed and the GM explicitly enables them.
+
+Recognized skill checks cover the 16 core PF2e skills plus Lore. Perception is deliberately not treated as a skill check.
 
 ## Hook boundary
 
@@ -20,7 +23,7 @@ Critical Forge ignores:
 - messages already carrying an automation audit flag;
 - ordinary successes and failures;
 - disabled or non-matching trigger policies;
-- skill checks, damage rolls, and unsupported roll families.
+- damage rolls, Perception checks, and unsupported roll families.
 
 ## Live flow
 
@@ -55,14 +58,16 @@ Effects are never applied automatically. Automatic mode only draws and publishes
 
 Natural scope requires both the natural die and the final PF2e result:
 
-- natural 20 plus final critical success for hit and save-success categories;
-- natural 1 plus final critical failure for fumble and save-failure categories.
+- natural 20 plus final critical success for hit, save-success, and skill-success categories;
+- natural 1 plus final critical failure for fumble, save-failure, and skill-failure categories.
 
 A natural 20/1 that produces only an ordinary success or failure does not trigger a card.
 
 ## Source and target resolution
 
-For attack and spell-attack messages, the attack origin is the source and the attacked creature is the target. For saving throws, the rolling creature is the source and the originating Actor/effect is the target when PF2e records it. Missing references do not invent a target; the resulting card can remain narrative or report that a mechanical target is unavailable. The same immutable snapshot is passed to card conditions and stored with the published preview.
+For attack and spell-attack messages, the attack origin is the source and the attacked creature is the target. For saving throws, the rolling creature is the source and the originating Actor/effect is the target when PF2e records it. For skill checks, the rolling Actor is the source and an opposing target exists only when PF2e or the caller supplies one. Missing references do not invent a target; the resulting card can remain narrative or report that a mechanical target is unavailable.
+
+The same immutable snapshot is passed to card conditions and stored with the published preview. Skill snapshots expose the resolved `roll.skillType`, while the neutral context can additionally expose `skillTypes`, `actionSlugs`, `itemTypes`, and `itemTraits` for filters.
 
 ## Recent-card history
 
@@ -79,8 +84,8 @@ flags["pf2e-critical-forge"].criticalRollAutomation = {
   version: 1,
   status: "published", // ignored | dismissed | no-card | published
   reason: "automatic",
-  category: "savingThrowCriticalFailure",
-  cardId: "core.save-failure.full-impact",
+  category: "skillCheckCriticalFailure",
+  cardId: "my-pack.repair.catastrophic-optimization",
   previewMessageUuid: "ChatMessage...",
   processedAt: "...",
   processedBy: "..."
@@ -98,6 +103,7 @@ await cards.automation.processMessage(message);
 cards.automation.inspectMessage(message);
 cards.automation.isAttackReport(report, input);
 cards.automation.isSavingThrowReport(report, input);
+cards.automation.isSkillCheckReport(report, input);
 cards.automation.isSupportedReport(report, input);
 ```
 

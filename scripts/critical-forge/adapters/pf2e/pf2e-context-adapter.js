@@ -6,9 +6,10 @@ import { createAdapterReport, diagnostic } from "./context-diagnostics.js";
 import { getPath, uniqueSlugs } from "./context-utils.js";
 import { readRollResult, resolveCriticalCategory } from "./roll-result-reader.js";
 import { readSaveContext } from "./save-context-reader.js";
+import { readSkillContext } from "./skill-context-reader.js";
 import { createPf2eContextSnapshot } from "./pf2e-context-snapshot.js";
 
-export const PF2E_CONTEXT_ADAPTER_VERSION = "1.4.0";
+export const PF2E_CONTEXT_ADAPTER_VERSION = "1.5.0";
 
 export function createPf2eSelectionContext(input = {}) {
   if (!input || typeof input !== "object" || Array.isArray(input)) {
@@ -30,6 +31,7 @@ export function createPf2eSelectionContext(input = {}) {
     rollResult
   });
   const save = readSaveContext(input, rollResult, rollOptions);
+  const skill = readSkillContext(input, rollResult, rollOptions, item);
   const resolvedCategory = resolveCriticalCategory(rollResult, { isSpell: attack.metadata.isSpell });
   rollResult.category = resolvedCategory.category;
   rollResult.categorySource = resolvedCategory.source;
@@ -59,6 +61,10 @@ export function createPf2eSelectionContext(input = {}) {
     weaponGroups: attack.weaponGroups,
     attackTraits: attack.attackTraits,
     saveTypes: save.saveTypes,
+    skillTypes: skill.skillTypes,
+    actionSlugs: skill.actionSlugs,
+    itemTypes: skill.itemTypes,
+    itemTraits: skill.itemTraits,
     spellTraditions: attack.spellTraditions,
     spellTraits: attack.spellTraits,
     sourceTraits: source.traits,
@@ -92,6 +98,12 @@ export function createPf2eSelectionContext(input = {}) {
     diagnostics.push(diagnostic("PF2E_CONTEXT_SAVE_TYPE_UNRESOLVED", {
       severity: "info",
       path: "saveTypes"
+    }));
+  }
+  if (context.category.startsWith("skillCheck") && !context.skillTypes.length) {
+    diagnostics.push(diagnostic("PF2E_CONTEXT_SKILL_TYPE_UNRESOLVED", {
+      severity: "warning",
+      path: "skillTypes"
     }));
   }
   if (context.category.startsWith("spellCritical") && !attack.metadata.isSpell) {
@@ -137,6 +149,11 @@ export function createPf2eSelectionContext(input = {}) {
     target: target.metadata,
     attack: attack.metadata,
     save: save.metadata,
+    skill: skill.metadata,
+    item: {
+      types: skill.itemTypes,
+      traits: skill.itemTraits
+    },
     spell: {
       isSpell: attack.metadata.isSpell,
       rank: attack.metadata.spellRank,
@@ -150,6 +167,10 @@ export function createPf2eSelectionContext(input = {}) {
       weaponGroups: attack.weaponGroups.length ? "attack" : null,
       attackTraits: attack.attackTraits.length ? "attack" : null,
       saveTypes: save.saveTypes.length ? "saving-throw" : null,
+      skillTypes: skill.skillTypes.length ? "skill-check" : null,
+      actionSlugs: skill.actionSlugs.length ? "skill-check" : null,
+      itemTypes: skill.itemTypes.length ? "item-or-roll-options" : null,
+      itemTraits: skill.itemTraits.length ? "item-or-roll-options" : null,
       spellTraditions: attack.spellTraditions.length ? "spell" : null,
       spellTraits: attack.spellTraits.length ? "spell" : null,
       sourceTraits: source.traits.length ? "actor-or-roll-options" : null,
@@ -226,6 +247,8 @@ function emptyMetadata() {
     target: null,
     attack: null,
     save: null,
+    skill: null,
+    item: null,
     spell: null,
     rollOptions: [],
     provenance: {}

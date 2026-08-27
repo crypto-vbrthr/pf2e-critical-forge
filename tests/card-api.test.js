@@ -41,7 +41,7 @@ test("public card API selects, localizes, and materializes cards", () => {
 });
 
 test("public card API exposes the headless PF2e context adapter", () => {
-  assert.equal(api.adapters.pf2e.version, "1.4.0");
+  assert.equal(api.adapters.pf2e.version, "1.5.0");
   const direct = api.adapters.pf2e.createContext({
     category: "criticalHit",
     damageTypes: ["slashing"]
@@ -173,9 +173,10 @@ test("public card API exposes Diagnostics 2.0 reports, history, replay, and simu
 
 test("public card API exposes multi-deck capabilities without changing schema versions", () => {
   assert.equal(api.capabilities.multiDeckPacks, true);
-  assert.deepEqual(api.deckTypes, ["default", "attack", "fortitude", "reflex", "will"]);
-  assert.deepEqual(api.decks.specializedTypes, ["attack", "fortitude", "reflex", "will"]);
+  assert.deepEqual(api.deckTypes, ["default", "attack", "skill", "fortitude", "reflex", "will"]);
+  assert.deepEqual(api.decks.specializedTypes, ["attack", "skill", "fortitude", "reflex", "will"]);
   assert.equal(api.decks.requested({ category: "criticalHit" }), "attack");
+  assert.equal(api.decks.requested({ category: "skillCheckCriticalFailure", skillTypes: ["crafting"] }), "skill");
   assert.equal(api.decks.requested({
     category: "savingThrowCriticalSuccess",
     saveTypes: ["reflex"]
@@ -183,6 +184,7 @@ test("public card API exposes multi-deck capabilities without changing schema ve
   assert.equal(api.decks.resolvePack("core", "attack"), "default");
   assert.deepEqual(api.decks.listPackTypes("core"), ["default"]);
   assert.equal(api.decks.supportsCategory("criticalHit", "attack"), true);
+  assert.equal(api.decks.supportsCategory("skillCheckCriticalFailure", "skill"), true);
   assert.equal(api.decks.supportsCategory("criticalHit", "will"), false);
 });
 
@@ -212,5 +214,5 @@ test("public card API exposes battlefield threat evaluation helpers", () => {
   assert.equal(typeof api.battlefield.measureDistance, "function");
   assert.equal(typeof api.battlefield.resolvePerception, "function");
   assert.equal(typeof api.battlefield.testLineOfSight, "function");
-  assert.equal(api.adapters.pf2e.version, "1.4.0");
+  assert.equal(api.adapters.pf2e.version, "1.5.0");
 });

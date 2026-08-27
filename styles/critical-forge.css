@@ -2817,7 +2817,7 @@
 
 .card-editor-deck-tabs {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 0.22rem;
   padding: 0.38rem 0.4rem;
   border-bottom: 1px solid var(--ef-border-soft);

@@ -11,6 +11,10 @@ The selection service is headless and deterministic when supplied with a determi
   weaponGroups: ["sword"],
   attackTraits: ["agile"],
   saveTypes: [],
+  skillTypes: [],
+  actionSlugs: [],
+  itemTypes: [],
+  itemTraits: [],
   spellTraditions: [],
   spellTraits: [],
   sourceTraits: ["humanoid"],
@@ -25,6 +29,7 @@ The selection service is headless and deterministic when supplied with a determi
 The selector derives one requested deck from the neutral context:
 
 - attack and spell-attack categories request `attack`;
+- skill-check categories request `skill`;
 - saving-throw categories request `fortitude`, `reflex`, or `will` when exactly one normalized save type is known;
 - ambiguous or unsupported contexts request `default`.
 
@@ -76,7 +81,7 @@ console.log(result.eligible);
 console.log(result.rejected);
 ```
 
-A card may combine positive and negative attack filters. For example, `attackTraits: ["ranged"]` together with `excludedAttackTraits: ["spell"]` matches ranged weapon attacks but rejects ranged spell attacks.
+A card may combine positive and negative filters. For example, `attackTraits: ["ranged"]` together with `excludedAttackTraits: ["spell"]` matches ranged weapon attacks but rejects ranged spell attacks. A skill card can use `skillTypes: ["crafting"]`, `actionSlugs: ["repair"]`, and item filters to narrow itself to a specific activity and tool context.
 
 The returned report makes the choice auditable. Rejected entries identify `deckType` when their assigned deck is not the pack's active deck. Repetition prevention is supplied by the caller through `excludeCardIds`; the architecture stores no campaign history by itself.
 

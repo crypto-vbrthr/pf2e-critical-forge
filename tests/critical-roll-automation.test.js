@@ -6,6 +6,7 @@ installFoundryMock();
 
 const {
   isAttackCriticalReport,
+  isSkillCheckReport,
   isPrimaryAutomationUser,
   processCriticalChatMessage
 } = await import("../scripts/critical-forge/automation/critical-roll-automation.js");
@@ -89,15 +90,16 @@ test("prompt mode can be declined without publishing a card", async () => {
   assert.equal(state.status, "dismissed");
 });
 
-test("non-attack critical checks are ignored", async () => {
+test("unsupported generic critical checks are ignored", async () => {
   const result = await processCriticalChatMessage(
-    { id: "skill-critical", flags: {} },
+    { id: "generic-critical", flags: {} },
     baseOptions({
       resolveMessageInput: async (message) => ({ input: { message, item: null }, diagnostics: [] }),
       diagnose: () => {
-        const value = report({ rollType: "skill-check" });
-        value.metadata.roll.action = "recall-knowledge";
-        value.metadata.roll.identifier = "arcana";
+        const value = report({ rollType: "check" });
+        value.metadata.roll.family = "unknown";
+        value.metadata.roll.action = "";
+        value.metadata.roll.identifier = "perception";
         value.metadata.attack.isMelee = null;
         return value;
       }
@@ -105,6 +107,39 @@ test("non-attack critical checks are ignored", async () => {
   );
   assert.equal(result.valid, false);
   assert.equal(result.code, "CRITICAL_AUTOMATION_UNSUPPORTED_ROLL");
+});
+
+test("critical skill checks are handled by the automatic pipeline", async () => {
+  const published = [];
+  const result = await processCriticalChatMessage(
+    { id: "skill-critical", flags: {} },
+    baseOptions({
+      resolveMessageInput: async (message) => ({ input: { message, item: { type: "equipment" } }, diagnostics: [] }),
+      diagnose: () => {
+        const value = report({ category: "skillCheckCriticalFailure", rollType: "skill-check" });
+        value.context.skillTypes = ["crafting"];
+        value.context.actionSlugs = ["repair"];
+        value.metadata.roll.family = "skillCheck";
+        value.metadata.roll.identifier = "crafting";
+        value.metadata.roll.action = "repair";
+        value.metadata.roll.dieResult = 1;
+        value.metadata.attack.isMelee = null;
+        return value;
+      },
+      publishPreview: async (card, options) => {
+        published.push({ card, options });
+        return { message: { uuid: "ChatMessage.skill-preview" } };
+      }
+    })
+  );
+  assert.equal(result.valid, true);
+  assert.equal(published.length, 1);
+  assert.equal(published[0].options.context.category, "skillCheckCriticalFailure");
+  assert.equal(isSkillCheckReport({
+    valid: true,
+    context: { category: "skillCheckCriticalFailure", skillTypes: ["crafting"] },
+    metadata: { roll: { family: "skillCheck", type: "skill-check", identifier: "crafting" }, rollOptions: [] }
+  }), true);
 });
 
 test("only the primary active GM handles document hooks", () => {

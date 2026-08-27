@@ -106,6 +106,7 @@ import {
   getCriticalRollAutomationData,
   isAttackCriticalReport,
   isSavingThrowReport,
+  isSkillCheckReport,
   isSupportedCriticalReport,
   processCriticalChatMessage
 } from "../critical-forge/automation/critical-roll-automation.js";
@@ -156,7 +157,8 @@ export function createCardApi() {
       conditionProviders: true,
       diagnosticProviders: true,
       registrationDiagnostics: true,
-      battlefieldThreatEvaluation: true
+      battlefieldThreatEvaluation: true,
+      skillCheckCriticals: true
     }),
     categories: [...CARD_CATEGORIES],
     deckTypes: [...CARD_DECK_TYPES],
@@ -195,6 +197,7 @@ export function createCardApi() {
       inspectMessage: (message) => getCriticalRollAutomationData(message),
       isAttackReport: (report, input = {}) => isAttackCriticalReport(report, input),
       isSavingThrowReport: (report, input = {}) => isSavingThrowReport(report, input),
+      isSkillCheckReport: (report, input = {}) => isSkillCheckReport(report, input),
       isSupportedReport: (report, input = {}) => isSupportedCriticalReport(report, input)
     }),
 

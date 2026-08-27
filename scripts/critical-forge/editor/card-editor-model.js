@@ -90,9 +90,9 @@ export function ensurePackCardOwnership(pack) {
 }
 
 export function defaultCategoryForDeck(deckType) {
-  return ["fortitude", "reflex", "will"].includes(String(deckType))
-    ? "savingThrowCriticalSuccess"
-    : "criticalHit";
+  if (["fortitude", "reflex", "will"].includes(String(deckType))) return "savingThrowCriticalSuccess";
+  if (String(deckType) === "skill") return "skillCheckCriticalFailure";
+  return "criticalHit";
 }
 
 export function coerceCategoryForDeck(category, deckType) {
@@ -148,6 +148,11 @@ function emptyFilters() {
     attackTraits: [],
     excludedAttackTraits: [],
     saveTypes: [],
+    skillTypes: [],
+    actionSlugs: [],
+    itemTypes: [],
+    itemTraits: [],
+    excludedItemTraits: [],
     spellTraditions: [],
     spellTraits: [],
     sourceTraits: [],

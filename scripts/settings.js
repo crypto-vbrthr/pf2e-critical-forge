@@ -73,6 +73,18 @@ export function registerSettings() {
   registerChoiceSetting(SETTINGS.SAVING_THROW_CRITICAL_FAILURE_TRIGGER, "SavingThrowCriticalFailureTrigger", {
     all: "All", natural: "Natural"
   }, "all");
+  registerChoiceSetting(SETTINGS.SKILL_CHECK_CRITICAL_SUCCESS_BEHAVIOR, "SkillCheckCriticalSuccessBehavior", {
+    disabled: "Disabled", prompt: "Prompt", automatic: "Automatic"
+  }, "disabled");
+  registerChoiceSetting(SETTINGS.SKILL_CHECK_CRITICAL_FAILURE_BEHAVIOR, "SkillCheckCriticalFailureBehavior", {
+    disabled: "Disabled", prompt: "Prompt", automatic: "Automatic"
+  }, "disabled");
+  registerChoiceSetting(SETTINGS.SKILL_CHECK_CRITICAL_SUCCESS_TRIGGER, "SkillCheckCriticalSuccessTrigger", {
+    all: "All", natural: "Natural"
+  }, "all");
+  registerChoiceSetting(SETTINGS.SKILL_CHECK_CRITICAL_FAILURE_TRIGGER, "SkillCheckCriticalFailureTrigger", {
+    all: "All", natural: "Natural"
+  }, "all");
   registerChoiceSetting(SETTINGS.CRITICAL_CARD_PROFILE, "CriticalCardProfile", {
     relaxed: "Relaxed", balanced: "Balanced", dramatic: "Dramatic", brutal: "Brutal", custom: "Custom"
   }, "balanced");

@@ -258,3 +258,17 @@ The low-level APIs remain available for compatibility and core tooling. Third-pa
 ## Battlefield threat capability
 
 Version `0.9.4-dev.7` exposes `cards.battlefieldThreatEvaluation` to compatibility checks. Extensions may consume the built-in snapshot field `battlefield.hostileThreatCount` or call `api.cards.battlefield` helpers. The core evaluator and explicit compatibility override are documented in [`BATTLEFIELD_THREATS.md`](BATTLEFIELD_THREATS.md).
+
+## Skill-check capability
+
+API `0.9.7` adds the compatibility capability `cards.skillCheckCriticals`. Extensions that depend on the `skillCheckCriticalSuccess` / `skillCheckCriticalFailure` categories or the `skill` deck should require it explicitly:
+
+```js
+requirements: {
+  apiVersion: ">=0.9.7",
+  extensionContractVersion: ">=1",
+  capabilities: ["cards.multiDeckPacks", "cards.skillCheckCriticals"]
+}
+```
+
+This is additive. The extension contract remains version `1` and existing extensions require no migration.

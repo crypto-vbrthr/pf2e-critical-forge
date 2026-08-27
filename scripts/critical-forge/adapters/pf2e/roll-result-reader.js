@@ -1,6 +1,7 @@
 import { CARD_CATEGORIES } from "../../constants.js";
 import { firstDefined, getPath, normalizeSlug, uniqueSlugs } from "./context-utils.js";
 import { normalizeSaveType } from "./save-context-reader.js";
+import { isSkillStatistic } from "./skill-context-reader.js";
 
 const DEGREE_KEYS = Object.freeze([
   "criticalFailure",
@@ -87,15 +88,27 @@ export function resolveCriticalCategory(rollResult, { isSpell = false } = {}) {
       source: "savingThrowDegreeOfSuccess"
     };
   }
-  if (isSpell) {
+  if (rollResult.rollFamily === "skillCheck") {
+    return {
+      category: degree === 3 ? "skillCheckCriticalSuccess" : "skillCheckCriticalFailure",
+      source: "skillCheckDegreeOfSuccess"
+    };
+  }
+  if (isSpell || rollResult.rollFamily === "spellAttack") {
     return {
       category: degree === 3 ? "spellCriticalHit" : "spellCriticalFumble",
       source: "spellAttackDegreeOfSuccess"
     };
   }
+  if (rollResult.rollFamily === "attack") {
+    return {
+      category: degree === 3 ? "criticalHit" : "criticalFumble",
+      source: "attackDegreeOfSuccess"
+    };
+  }
   return {
     category: degree === 3 ? "criticalHit" : "criticalFumble",
-    source: "attackDegreeOfSuccess"
+    source: "legacyCriticalDegreeOfSuccess"
   };
 }
 
@@ -118,9 +131,11 @@ function readRollFamily({ explicit, rollType, identifier, action, options, expli
   const normalizedExplicit = normalizeSlug(explicit);
   if (["savingthrow", "saving-throw", "save"].includes(normalizedExplicit)) return "savingThrow";
   if (["spellattack", "spell-attack"].includes(normalizedExplicit)) return "spellAttack";
+  if (["skillcheck", "skill-check", "skill"].includes(normalizedExplicit)) return "skillCheck";
   if (["attack", "attack-roll"].includes(normalizedExplicit)) return "attack";
 
   if (explicitCategory?.startsWith("savingThrow")) return "savingThrow";
+  if (explicitCategory?.startsWith("skillCheck")) return "skillCheck";
   if (explicitCategory?.startsWith("spellCritical")) return "spellAttack";
   if (["criticalHit", "criticalFumble"].includes(explicitCategory)) return "attack";
 
@@ -136,6 +151,11 @@ function readRollFamily({ explicit, rollType, identifier, action, options, expli
   }
   if (values.some((value) => value.includes("spell-attack"))) return "spellAttack";
   if (values.some((value) => value.includes("attack") || value === "strike")) return "attack";
+  if (values.some((value) => value.includes("skill-check") || value.includes("skillcheck"))) return "skillCheck";
+  if (values.some((value) => isSkillStatistic(value))) return "skillCheck";
+  if (options.some((option) => option.startsWith("check:statistic:") && isSkillStatistic(option.slice("check:statistic:".length)))) {
+    return "skillCheck";
+  }
   return "unknown";
 }
 

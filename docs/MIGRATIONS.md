@@ -68,6 +68,10 @@ Loaded legacy data is migrated only in memory. The original Foundry Item is not 
 
 Integrations should call `api.effects.migrate()` before validating long-lived stored definitions.
 
+## Critical Forge 1.0.1-rc.5
+
+No data migration runs. Critical Card schema remains `1`, Critical Card Pack schema remains `1`, Effect Definition schema remains `2`, and Context Snapshot schema remains `1`. The new skill-check categories, `skill` deck, and skill/action/item filter arrays are additive; older cards normalize omitted arrays to empty lists. Public API advances to `0.9.7`.
+
 ## Critical Forge 0.9.4-dev.5
 
 No migration runs. `deckType` and `pack.decks` are optional authoring fields within Critical Card and Card Pack schema version `1`. Cards without `deckType` normalize to `default`; historical packs with only a root `cards` array become one default deck in memory. Original source objects are not rewritten. Diagnostics report schema remains `1`, preview schema remains `4`, Effect Definition schema remains `2`, and public API version remains `0.9.4`.

@@ -136,8 +136,8 @@ api.cards.battlefield.resolvePerception(sourceActor, sourceToken, observerActor,
 api.cards.battlefield.testLineOfSight(observerToken, sourceToken, options);
 ```
 
-The PF2e Context Adapter version is `1.4.0`; the built-in snapshot provider version is `1.1.0`.
+The PF2e Context Adapter version is `1.5.0`; the built-in snapshot provider version is `1.2.0`.
 
 ## Compatibility
 
-No data migration runs. Critical Card schema remains `1`, Card Pack schema remains `1`, Effect Definition schema remains `2`, diagnostic report schema remains `1`, and public API version remains `0.9.4`. Existing packs without battlefield conditions behave exactly as before.
+No data migration runs. Critical Card schema remains `1`, Card Pack schema remains `1`, Effect Definition schema remains `2`, diagnostic report schema remains `1`, and public API is currently `0.9.7`. Existing packs without battlefield conditions behave exactly as before.

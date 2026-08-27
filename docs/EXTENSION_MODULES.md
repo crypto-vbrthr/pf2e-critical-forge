@@ -232,3 +232,7 @@ The same bound controller can register Context, Condition, and Diagnostic Provid
 ## Battlefield threat capability
 
 Version `0.9.4-dev.7` exposes `cards.battlefieldThreatEvaluation` to compatibility checks. Extensions may consume the built-in snapshot field `battlefield.hostileThreatCount` or call `api.cards.battlefield` helpers. The core evaluator and explicit compatibility override are documented in [`BATTLEFIELD_THREATS.md`](BATTLEFIELD_THREATS.md).
+
+## Skill-check expansions
+
+From Critical Forge API `0.9.7`, an extension can require `cards.skillCheckCriticals` and register dedicated `skill` decks. This is the recommended contract for modules that react to critical Crafting, Medicine, Thievery, Lore, or other recognized skill checks.
