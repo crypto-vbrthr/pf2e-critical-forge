@@ -16,6 +16,20 @@ An overview of the Forge Suite, its modules, add-ons, and shared documentation i
 
 **Forge Suite:** https://github.com/crypto-vbrthr/pf2e-forge-suite
 
+
+## Feedback, Bug Reports & Feature Requests
+
+Found a bug, have an idea for an improvement, or would like to suggest a new feature?
+
+Feedback is always welcome. Please feel free to open a new **GitHub Issue** at any time, whether you want to report a problem, suggest a quality-of-life improvement, propose a new feature, or share an idea for how the module could be made more useful.
+
+When reporting a bug, please include as much relevant information as possible, such as the Foundry VTT version, PF2e system version, module version, steps to reproduce the issue, and any console errors or screenshots that may help identify the problem.
+
+Suggestions and feature requests are equally welcome. Even small ideas can lead to useful improvements.
+
+**Open an issue here:** https://github.com/crypto-vbrthr/pf2e-critical-forge/issues
+
+
 ## Status
 
 Version `1.0.1-rc.6.1` keeps public API `0.9.7` and fixes PF2e **skill-action slug matching**, including current `action:<slug>` roll options. Version `1.0.1-rc.5` introduced first-class critical skill-check support. PF2e skill checks now receive dedicated critical-success and critical-failure categories, a dedicated `skill` deck, action/skill/item context, card filters, editor controls, diagnostics, and automation guards. Both new skill-check trigger behaviors are disabled by default so Critical Forge remains quiet until a compatible skill card pack is enabled and the GM opts in.
