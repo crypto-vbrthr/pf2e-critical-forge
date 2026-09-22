@@ -9,6 +9,7 @@ export function buildEffectFlags(compiled, segment = null) {
         name: compiled.name,
         description: compiled.description,
         img: compiled.img,
+        power: foundry.utils.deepClone(compiled.power ?? { type: "effect", value: 1 }),
         duration: compiled.duration,
         components: [],
         application: compiled.application,

@@ -390,3 +390,21 @@ test("duplicate base Speeds of the same movement mode produce a warning", () => 
     (issue) => issue.code === "BASE_SPEED_DUPLICATE_TYPE"
   ), true);
 });
+
+test("effect power validates non-spell levels and spell ranks", () => {
+  const validSpell = shakenNerves();
+  validSpell.power = { type: "spell", value: 10 };
+  assert.equal(analyzeEffectDefinition(validSpell).valid, true);
+
+  const invalidSpell = shakenNerves();
+  invalidSpell.power = { type: "spell", value: 11 };
+  const spellReport = analyzeEffectDefinition(invalidSpell);
+  assert.equal(spellReport.valid, false);
+  assert.equal(spellReport.errors.some((entry) => entry.code === "SCHEMA_SPELL_RANK"), true);
+
+  const invalidLevel = shakenNerves();
+  invalidLevel.power = { type: "effect", value: 2.5 };
+  const levelReport = analyzeEffectDefinition(invalidLevel);
+  assert.equal(levelReport.valid, false);
+  assert.equal(levelReport.errors.some((entry) => entry.code === "SCHEMA_POWER_VALUE"), true);
+});

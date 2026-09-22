@@ -53,6 +53,8 @@ export function createInitialEffectEditorState({ example = false } = {}) {
       ? game.i18n.localize("PF2E_CRITICAL_FORGE.Examples.ShakenNerves.PlainDescription")
       : "",
     img: example ? "icons/svg/terror.svg" : "icons/svg/aura.svg",
+    powerType: "effect",
+    powerValue: 1,
     durationValue: example ? 2 : 1,
     durationUnit: "rounds",
     durationExpiry: "turn-end",
@@ -118,6 +120,8 @@ export class EffectEditorSession {
       effectName: definition?.name ?? fallbackName,
       description: effectDescriptionToPlainText(definition?.description ?? ""),
       img: definition?.img ?? fallbackImage,
+      powerType: definition?.power?.type === "spell" ? "spell" : "effect",
+      powerValue: Number.isInteger(definition?.power?.value) ? definition.power.value : 1,
       durationValue: definition?.duration?.unit === "unlimited"
         ? 1
         : (definition?.duration?.value ?? 1),
@@ -169,6 +173,8 @@ export class EffectEditorSession {
     this.state.effectName = String(data.get("effectName") ?? "");
     this.state.description = String(data.get("description") ?? "").slice(0, 1000);
     this.state.img = String(data.get("img") ?? "icons/svg/aura.svg");
+    this.state.powerType = String(data.get("powerType") ?? "effect") === "spell" ? "spell" : "effect";
+    this.state.powerValue = Number(data.get("powerValue") ?? 1);
 
     const unlimited = data.get("unlimitedDuration") === "on";
     this.state.durationValue = Number(data.get("durationValue") ?? 0);
@@ -315,6 +321,7 @@ export class EffectEditorSession {
       .setName(this.state.effectName)
       .setDescription(`<p>${escapeHtml(this.state.description.trim())}</p>`)
       .setImage(this.state.img)
+      .setPower(this.state.powerType, this.state.powerValue)
       .setApplication(this.application)
       .setMetadata({
         ...this.metadata,
@@ -778,6 +785,22 @@ export class EmbeddedEffectEditor {
     description?.addEventListener("input", () => {
       if (counter) counter.textContent = `${description.value.length} / 1000`;
     });
+
+    const powerSource = root.querySelector('[data-power-source]');
+    const powerValue = root.querySelector('[data-power-value]');
+    const effectLevelLabel = root.querySelector('[data-power-effect-label]');
+    const spellRankLabel = root.querySelector('[data-power-spell-label]');
+    const updatePowerState = () => {
+      const spell = powerSource?.value === "spell";
+      if (effectLevelLabel) effectLevelLabel.hidden = spell;
+      if (spellRankLabel) spellRankLabel.hidden = !spell;
+      if (powerValue) {
+        if (spell) powerValue.setAttribute("max", "10");
+        else powerValue.removeAttribute("max");
+      }
+    };
+    powerSource?.addEventListener("change", updatePowerState);
+    updatePowerState();
 
     const unlimited = root.querySelector('input[name="unlimitedDuration"]');
     const durationControls = root.querySelectorAll("[data-duration-control]");

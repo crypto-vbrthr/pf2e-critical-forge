@@ -235,3 +235,45 @@ test("creating a copy also preserves unmanaged rules", async () => {
     globalThis.Item = previousItem;
   }
 });
+
+test("foreign PF2e Effect Items expose native level and spell rank in Effect Forge", async () => {
+  const source = {
+    _id: "spell-effect",
+    name: "Spell Residue",
+    type: "effect",
+    img: "icons/svg/aura.svg",
+    system: {
+      description: { value: "<p>Residue.</p>" },
+      level: { value: 6 },
+      fromSpell: true,
+      duration: { value: 1, unit: "rounds", expiry: "turn-end" },
+      rules: [{ key: "Resistance", type: "fire", value: 5 }]
+    },
+    flags: {}
+  };
+
+  const result = await extractEffectDefinitionFromItem(itemFromSource(source, { id: "spell-effect" }));
+  assert.deepEqual(result.definition.power, { type: "spell", value: 6 });
+});
+
+test("updating an Effect Item writes level and fromSpell back to PF2e", async () => {
+  let captured = null;
+  const item = {
+    id: "power-effect",
+    type: "effect",
+    async update(changes) {
+      captured = changes;
+      return this;
+    }
+  };
+  const definition = fireResistance({ value: 7 });
+  definition.power = { type: "spell", value: 5 };
+
+  await updateEffectItem(item, definition, { render: false });
+  assert.deepEqual(captured.system.level, { value: 5 });
+  assert.equal(captured.system.fromSpell, true);
+  assert.deepEqual(captured.flags["pf2e-critical-forge"].definition.power, {
+    type: "spell",
+    value: 5
+  });
+});

@@ -36,7 +36,7 @@ api.cardPackSchemaVersion  // supported Critical Card Pack schema version
 api.cards.contexts.snapshotVersion // Critical runtime snapshot schema
 ```
 
-Consumers should branch on `api.version` and `api.cards.capabilities` for API capabilities, on `api.schemaVersion` when importing stored Effect Definitions, and on `api.cards.contexts.snapshotVersion` when persisting runtime snapshots.
+Consumers should branch on `api.version` and `api.cards.capabilities` for API capabilities, on `api.schemaVersion` when importing stored Effect Definitions, and on `api.cards.contexts.snapshotVersion` when persisting runtime snapshots. Current public API version `0.9.8` adds Effect Power authoring while keeping Effect Definition schema version `2`.
 
 ## Effects
 
@@ -134,6 +134,7 @@ Important fields:
   schemaVersion: 2,
   id: "example.effect",
   name: "Example Effect",
+  power: { type: "effect", value: 10 },
   duration: { value: 2, unit: "rounds", expiry: "turn-end" },
   components: [
     {
@@ -1218,3 +1219,16 @@ api.cards.battlefield.testLineOfSight(observerToken, sourceToken, options);
 ```
 
 An explicit `hostileThreatCount` remains authoritative. Full counting, perception, reach, collision, evidence, and compatibility rules are documented in [`BATTLEFIELD_THREATS.md`](BATTLEFIELD_THREATS.md).
+
+## Effect Builder power helpers
+
+API `0.9.8` adds three additive helpers to `api.builders.effect()` / `EffectBuilder`:
+
+```js
+api.builders.effect().setPower("effect", 12);
+api.builders.effect().setEffectLevel(12);
+api.builders.effect().setSpellRank(6);
+```
+
+They write the schema-2 `power` object used by the compiler to populate native PF2e `system.level.value` and `system.fromSpell`.
+

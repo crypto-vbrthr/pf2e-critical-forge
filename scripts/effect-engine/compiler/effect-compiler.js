@@ -1,6 +1,7 @@
 import { componentRegistry } from "../component-registry.js";
 import { validateEffectDefinition } from "../effect-validator.js";
 import { EffectValidationError } from "../../core/errors.js";
+import { normalizeEffectPower } from "../power.js";
 import { normalizeDuration } from "../builder/duration-builder.js";
 import {
   groupCompiledComponents,
@@ -12,6 +13,7 @@ export async function compileEffectDefinition(definition, context = {}) {
   if (!validation.valid) throw new EffectValidationError(validation);
 
   const cloned = foundry.utils.deepClone(definition);
+  cloned.power = normalizeEffectPower(cloned.power);
   const globalDuration = foundry.utils.deepClone(normalizeDuration(cloned.duration));
   const components = [];
 
@@ -47,6 +49,7 @@ export async function compileEffectDefinition(definition, context = {}) {
     name: cloned.name,
     description: cloned.description ?? "",
     img: cloned.img ?? "icons/svg/aura.svg",
+    power: foundry.utils.deepFreeze(foundry.utils.deepClone(cloned.power)),
     duration: foundry.utils.deepFreeze(foundry.utils.deepClone(globalDuration)),
     components: Object.freeze(components),
     instantComponents: Object.freeze(instantComponents),

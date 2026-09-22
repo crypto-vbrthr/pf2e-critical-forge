@@ -1,5 +1,6 @@
 import { EFFECT_SCHEMA_VERSION, MODULE_ID } from "../constants.js";
 import { migrateEffectDefinition } from "./migration/migration-engine.js";
+import { normalizeEffectPower } from "./power.js";
 import {
   initializeConditionCatalog,
   listConditionDefinitions
@@ -102,6 +103,17 @@ function normalizeDuration(duration) {
     unit,
     expiry: duration?.expiry ?? "turn-end"
   };
+}
+
+function readEffectPower(storedPower, system = {}) {
+  if (storedPower && typeof storedPower === "object" && !Array.isArray(storedPower)) {
+    return normalizeEffectPower(storedPower);
+  }
+
+  return normalizeEffectPower({
+    type: system?.fromSpell === true ? "spell" : "effect",
+    value: system?.level?.value ?? 1
+  });
 }
 
 function hasOnlyKeys(rule, allowed) {
@@ -321,6 +333,7 @@ export async function extractEffectDefinitionFromItem(item) {
     name: String(stored?.name ?? source.name ?? ""),
     description: stripHtml(stored?.description ?? source.system?.description?.value ?? ""),
     img: String(stored?.img ?? source.img ?? "icons/svg/aura.svg"),
+    power: readEffectPower(stored?.power, source.system),
     duration: normalizeDuration(stored?.duration ?? source.system?.duration),
     components,
     application: clone(stored?.application ?? {}),

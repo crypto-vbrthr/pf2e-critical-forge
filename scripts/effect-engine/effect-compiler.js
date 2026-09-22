@@ -1,12 +1,14 @@
 import { componentRegistry } from "./component-registry.js";
 import { validateEffectDefinition } from "./effect-validator.js";
 import { EffectValidationError } from "../core/errors.js";
+import { normalizeEffectPower } from "./power.js";
 
 export async function compileEffectDefinition(definition, context = {}) {
   const validation = validateEffectDefinition(definition);
   if (!validation.valid) throw new EffectValidationError(validation);
 
   const cloned = foundry.utils.deepClone(definition);
+  cloned.power = normalizeEffectPower(cloned.power);
   const components = [];
 
   for (const [index, component] of cloned.components.entries()) {
@@ -27,6 +29,7 @@ export async function compileEffectDefinition(definition, context = {}) {
     name: cloned.name,
     description: cloned.description ?? "",
     img: cloned.img ?? "icons/svg/aura.svg",
+    power: foundry.utils.deepFreeze(foundry.utils.deepClone(cloned.power)),
     duration: cloned.duration ?? { value: -1, unit: "unlimited", expiry: null },
     components,
     rules,

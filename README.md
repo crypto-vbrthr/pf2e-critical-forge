@@ -32,7 +32,7 @@ Suggestions and feature requests are equally welcome. Even small ideas can lead 
 
 ## Status
 
-Version `1.0.1-rc.6.1` keeps public API `0.9.7` and fixes PF2e **skill-action slug matching**, including current `action:<slug>` roll options. Version `1.0.1-rc.5` introduced first-class critical skill-check support. PF2e skill checks now receive dedicated critical-success and critical-failure categories, a dedicated `skill` deck, action/skill/item context, card filters, editor controls, diagnostics, and automation guards. Both new skill-check trigger behaviors are disabled by default so Critical Forge remains quiet until a compatible skill card pack is enabled and the GM opts in.
+Version `1.0.1-rc.6.2` raises the public API to `0.9.8` and adds first-class **Effect Power** authoring: non-spell effects can store a PF2e effect level, spell effects can store a spell rank, and compiled Effect Items now preserve native `system.level.value` and `system.fromSpell`. Version `1.0.1-rc.6.1` fixed PF2e **skill-action slug matching**, including current `action:<slug>` roll options. Version `1.0.1-rc.5` introduced first-class critical skill-check support. PF2e skill checks now receive dedicated critical-success and critical-failure categories, a dedicated `skill` deck, action/skill/item context, card filters, editor controls, diagnostics, and automation guards. Both new skill-check trigger behaviors are disabled by default so Critical Forge remains quiet until a compatible skill card pack is enabled and the GM opts in.
 
 The module targets **Foundry VTT 14** with **PF2e 8.1.2 or newer**.
 

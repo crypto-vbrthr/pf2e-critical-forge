@@ -41,6 +41,8 @@ function itemChanges(source) {
     system: {
       description: foundry.utils.deepClone(source.system.description),
       rules: foundry.utils.deepClone(source.system.rules),
+      level: foundry.utils.deepClone(source.system.level),
+      fromSpell: Boolean(source.system.fromSpell),
       duration: foundry.utils.deepClone(source.system.duration)
     },
     flags: {

@@ -10,6 +10,11 @@ Current schema version: `2`.
   description: "<p>Das Ziel ist erschüttert und mental verwundbar.</p>",
   img: "icons/svg/terror.svg",
 
+  power: {
+    type: "effect",
+    value: 10
+  },
+
   duration: {
     value: 2,
     unit: "rounds",
@@ -51,7 +56,7 @@ Current schema version: `2`.
 - `name`: non-empty string.
 - `components`: non-empty array containing registered component types.
 
-`id`, `description`, `img`, `duration`, `application`, and `metadata` are optional at the raw schema level, although the Builder supplies normalized defaults.
+`id`, `description`, `img`, `power`, `duration`, `application`, and `metadata` are optional at the raw schema level, although the Builder supplies normalized defaults.
 
 ## Identity
 
@@ -68,6 +73,41 @@ Example:
 ```text
 weather-forge.extreme-heat.exhaustion
 ```
+
+## Effect power
+
+PF2e Effect Items carry a level and can additionally be marked as originating from a spell. Critical Forge exposes this through the optional `power` object:
+
+```js
+{
+  power: {
+    type: "effect",
+    value: 10
+  }
+}
+```
+
+For a spell effect, `value` is the spell rank:
+
+```js
+{
+  power: {
+    type: "spell",
+    value: 5
+  }
+}
+```
+
+Compilation maps these fields to native PF2e Item data:
+
+```js
+system.level.value
+system.fromSpell
+```
+
+`type` is either `effect` or `spell`. `value` must be a non-negative integer; spell ranks are limited to `0` through `10`. Definitions that omit `power` remain valid and normalize to a level-1 non-spell effect for backward compatibility.
+
+The public Builder provides `setPower(type, value)`, `setEffectLevel(level)`, and `setSpellRank(rank)`.
 
 ## Duration
 

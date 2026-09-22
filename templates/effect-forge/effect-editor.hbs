@@ -31,6 +31,31 @@
         </label>
       </section>
 
+      <section class="effect-forge-section effect-forge-power-section">
+        <h2>{{localize "PF2E_CRITICAL_FORGE.EffectForge.EffectPower"}}</h2>
+
+        <div class="effect-forge-grid two-columns">
+          <label class="effect-forge-field">
+            <span>{{localize "PF2E_CRITICAL_FORGE.EffectForge.PowerSource"}}</span>
+            <select name="powerType" data-power-source>
+              <option value="effect" {{#if (eq state.powerType "effect")}}selected{{/if}}>{{localize "PF2E_CRITICAL_FORGE.EffectForge.PowerSourceEffect"}}</option>
+              <option value="spell" {{#if (eq state.powerType "spell")}}selected{{/if}}>{{localize "PF2E_CRITICAL_FORGE.EffectForge.PowerSourceSpell"}}</option>
+            </select>
+          </label>
+
+          <label class="effect-forge-field">
+            <span data-power-effect-label {{#if (eq state.powerType "spell")}}hidden{{/if}}>{{localize "PF2E_CRITICAL_FORGE.EffectForge.EffectLevel"}}</span>
+            <span data-power-spell-label {{#unless (eq state.powerType "spell")}}hidden{{/unless}}>{{localize "PF2E_CRITICAL_FORGE.EffectForge.SpellRank"}}</span>
+            <input data-power-value type="number" name="powerValue" value="{{state.powerValue}}" min="0" step="1" required {{#if (eq state.powerType "spell")}}max="10"{{/if}}>
+          </label>
+        </div>
+
+        <p class="effect-forge-field-hint">
+          <i class="fa-solid fa-scale-balanced"></i>
+          {{localize "PF2E_CRITICAL_FORGE.EffectForge.EffectPowerHint"}}
+        </p>
+      </section>
+
       <section class="effect-forge-section effect-forge-duration-section">
         <h2>{{localize "PF2E_CRITICAL_FORGE.EffectForge.Duration"}}</h2>
 

@@ -53,6 +53,21 @@
   align-items: start;
 }
 
+.effect-editor-embedded[data-effect-editor-layout="compact"] > .effect-forge-basic-section {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+
+.effect-editor-embedded[data-effect-editor-layout="compact"] > .effect-forge-power-section {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.effect-editor-embedded[data-effect-editor-layout="compact"] > .effect-forge-duration-section {
+  grid-column: 2;
+  grid-row: 2;
+}
+
 .effect-editor-embedded[data-effect-editor-layout="compact"] > .effect-forge-components-section {
   grid-column: 1 / -1;
 }
@@ -68,6 +83,10 @@
 
 .effect-editor-embedded > .effect-forge-basic-section {
   border-top: 3px solid var(--ef-orange);
+}
+
+.effect-editor-embedded > .effect-forge-power-section {
+  border-top: 3px solid var(--ef-green);
 }
 
 .effect-editor-embedded > .effect-forge-duration-section {
@@ -95,8 +114,12 @@
     grid-template-columns: 1fr;
   }
 
+  .effect-editor-embedded[data-effect-editor-layout="compact"] > .effect-forge-basic-section,
+  .effect-editor-embedded[data-effect-editor-layout="compact"] > .effect-forge-power-section,
+  .effect-editor-embedded[data-effect-editor-layout="compact"] > .effect-forge-duration-section,
   .effect-editor-embedded[data-effect-editor-layout="compact"] > .effect-forge-components-section {
     grid-column: auto;
+    grid-row: auto;
   }
 }
 
@@ -266,6 +289,10 @@
   display: grid;
   gap: 1rem;
   min-width: 0;
+}
+
+.effect-forge-grid.two-columns {
+  grid-template-columns: minmax(0, 1.2fr) minmax(110px, 0.8fr);
 }
 
 .effect-forge-grid.three-columns,
@@ -767,6 +794,7 @@
   }
 
   .effect-forge-name-image-row,
+  .effect-forge-grid.two-columns,
   .effect-forge-grid.three-columns,
   .effect-forge-grid.modifier-grid,
   .effect-forge-grid.movement-grid,

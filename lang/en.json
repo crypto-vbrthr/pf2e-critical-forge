@@ -591,7 +591,14 @@
         "Hint": "Direct death ignores immunity to death effects. “Death effect” respects an applicable PF2e immunity.",
         "Direct": "Direct death",
         "DeathEffect": "Death effect"
-      }
+      },
+      "EffectPower": "Effect power",
+      "PowerSource": "Source",
+      "PowerSourceEffect": "Non-spell effect",
+      "PowerSourceSpell": "Spell effect",
+      "EffectLevel": "Effect level",
+      "SpellRank": "Spell rank",
+      "EffectPowerHint": "PF2e uses this value for effect scaling and counteracting. Spell effects use spell rank; other effects use effect level."
     },
     "Notifications": {
       "Initialized": "PF2E Critical Forge initialized.",
@@ -636,7 +643,11 @@
         "DurationValue": "Duration value must be a non-negative number.",
         "ComponentsRequired": "The effect requires at least one component.",
         "ComponentObject": "The component must be an object.",
-        "ComponentUnknown": "Component type “{type}” is not registered."
+        "ComponentUnknown": "Component type “{type}” is not registered.",
+        "PowerObject": "Effect power must be an object.",
+        "PowerType": "Effect power type “{type}” is unsupported.",
+        "PowerValue": "Effect level or spell rank must be a non-negative integer.",
+        "SpellRank": "Spell rank {value} is outside the supported range 0–10."
       },
       "Rules": {
         "FrightenedStatus": "Frightened {frightenedValue} already applies a status penalty to this roll. The additional status penalty {modifierValue} normally has no effect while Frightened is at least as high.",

@@ -8,7 +8,7 @@ const { API_VERSION } = await import("../scripts/constants.js");
 const { createEffectApi } = await import("../scripts/api/effect-api.js");
 
 test("Effect Engine public API version exposes instant execution support", () => {
-  assert.equal(API_VERSION, "0.9.7");
+  assert.equal(API_VERSION, "0.9.8");
 });
 
 test("Effect Engine public API surface remains backward compatible", () => {

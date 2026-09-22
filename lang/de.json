@@ -591,7 +591,14 @@
         "Hint": "Direkter Tod ignoriert Immunität gegen Todeseffekte. „Todeseffekt“ respektiert eine passende PF2e-Immunität.",
         "Direct": "Direkter Tod",
         "DeathEffect": "Todeseffekt"
-      }
+      },
+      "EffectPower": "Effektstärke",
+      "PowerSource": "Quelle",
+      "PowerSourceEffect": "Nicht-Zaubereffekt",
+      "PowerSourceSpell": "Zaubereffekt",
+      "EffectLevel": "Effektstufe",
+      "SpellRank": "Zauberrang",
+      "EffectPowerHint": "PF2e verwendet diesen Wert für die Skalierung und beim Entgegenwirken. Zaubereffekte verwenden den Zauberrang, andere Effekte die Effektstufe."
     },
     "Notifications": {
       "Initialized": "PF2E Critical Forge initialisiert.",
@@ -636,7 +643,11 @@
         "DurationValue": "Der Dauerwert muss eine nichtnegative Zahl sein.",
         "ComponentsRequired": "Der Effekt benötigt mindestens eine Komponente.",
         "ComponentObject": "Die Komponente muss ein Objekt sein.",
-        "ComponentUnknown": "Der Komponententyp „{type}“ ist nicht registriert."
+        "ComponentUnknown": "Der Komponententyp „{type}“ ist nicht registriert.",
+        "PowerObject": "Die Effektstärke muss als Objekt angegeben werden.",
+        "PowerType": "Der Typ der Effektstärke „{type}“ wird nicht unterstützt.",
+        "PowerValue": "Effektstufe oder Zauberrang müssen eine nichtnegative ganze Zahl sein.",
+        "SpellRank": "Zauberrang {value} liegt außerhalb des unterstützten Bereichs 0–10."
       },
       "Rules": {
         "FrightenedStatus": "Verängstigt {frightenedValue} erzeugt bereits einen Zustandsmalus auf diesen Wurf. Der zusätzliche Statusmalus {modifierValue} wirkt normalerweise nicht, solange Verängstigt mindestens gleich hoch ist.",

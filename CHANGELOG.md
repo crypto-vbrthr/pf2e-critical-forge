@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.1-rc.6.2
+
+- Added optional Effect Definition `power` metadata with `effect` level and `spell` rank modes while keeping Effect Definition schema version `2`.
+- Added Effect Forge and Embedded Effect Editor controls for **Effect Level** versus **Spell Rank**, including PF2e-aware validation.
+- Compiled PF2e Effect Items now write `system.level.value` and `system.fromSpell` instead of hard-coding every effect to level 1.
+- Existing and foreign PF2e Effect Items now import their native level / spell-source data into editable Effect Definitions.
+- Updating an Effect Item now preserves level and `fromSpell` alongside duration, rules, description, flags, and image.
+- Added `EffectBuilder.setPower()`, `setEffectLevel()`, and `setSpellRank()`; public API advances to `0.9.8`.
+- Legacy schema-2 definitions without `power` remain valid and compile as level-1 non-spell effects, so no data migration is required.
+- Added regression coverage for builder, compiler, Item round-trip, editor round-trip, validation, and update behavior.
+- Synchronized release metadata at `1.0.1-rc.6.2`.
+
 ## 1.0.1-rc.6.1
 
 - Made the Goblin Engineering Pick a Lock regression test self-contained instead of importing card data from a developer-specific sibling checkout (`../ge_test`).

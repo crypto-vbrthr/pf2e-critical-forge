@@ -68,6 +68,11 @@ Loaded legacy data is migrated only in memory. The original Foundry Item is not 
 
 Integrations should call `api.effects.migrate()` before validating long-lived stored definitions.
 
+## Critical Forge 1.0.1-rc.6.2
+
+No data migration runs. Effect Definition schema remains `2`. The optional `power` object is additive; schema-2 definitions that omit it normalize at compile/edit time to `{ type: "effect", value: 1 }`. Existing PF2e Effect Items without stored Critical Forge power metadata are read from their native `system.level.value` and `system.fromSpell` fields. Public API advances to `0.9.8`.
+
+
 ## Critical Forge 1.0.1-rc.5
 
 No data migration runs. Critical Card schema remains `1`, Critical Card Pack schema remains `1`, Effect Definition schema remains `2`, and Context Snapshot schema remains `1`. The new skill-check categories, `skill` deck, and skill/action/item filter arrays are additive; older cards normalize omitted arrays to empty lists. Public API advances to `0.9.7`.

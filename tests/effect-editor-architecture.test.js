@@ -34,6 +34,9 @@ test("Effect Forge container embeds the shared editor surface", () => {
 
 test("shared Effect Editor owns editing controls but no persistence or application actions", () => {
   assert.match(editorTemplate, /EffectForge\.BasicData/);
+  assert.match(editorTemplate, /EffectForge\.EffectPower/);
+  assert.match(editorTemplate, /name="powerType"/);
+  assert.match(editorTemplate, /name="powerValue"/);
   assert.match(editorTemplate, /EffectForge\.Duration/);
   assert.match(editorTemplate, /EffectForge\.Components/);
   assert.match(editorTemplate, /data-action="addCondition"/);
@@ -60,6 +63,7 @@ test("Effect Editor session round-trips definitions without changing metadata or
     name: "Embedded Test",
     description: "<p>Shared editor.</p>",
     img: "icons/svg/aura.svg",
+    power: { type: "spell", value: 4 },
     duration: { value: 2, unit: "rounds", expiry: "turn-end" },
     application: { stackMode: "replace" },
     metadata: { originModule: "external-module", custom: "keep-me" },
@@ -93,6 +97,7 @@ test("Effect Editor session round-trips definitions without changing metadata or
   const built = session.buildDefinition({ api });
 
   assert.equal(built.name, "Edited Name");
+  assert.deepEqual(built.power, source.power);
   assert.deepEqual(built.application, source.application);
   assert.equal(built.metadata.originModule, "external-module");
   assert.equal(built.metadata.custom, "keep-me");
@@ -125,6 +130,7 @@ test("Embedded Effect Editor owns its compact layout metadata and visual theme",
   assert.match(criticalCss, /\.effect-editor-embedded \{[\s\S]*--ef-bg:/);
   assert.match(criticalCss, /\.effect-editor-embedded\[data-effect-editor-layout="compact"\] \{[\s\S]*grid-template-columns:/);
   assert.match(criticalCss, /\.effect-editor-embedded > \.effect-forge-basic-section \{[\s\S]*border-top: 3px solid var\(--ef-orange\)/);
+  assert.match(criticalCss, /\.effect-editor-embedded > \.effect-forge-power-section \{[\s\S]*border-top: 3px solid var\(--ef-green\)/);
   assert.match(criticalCss, /\.effect-editor-embedded > \.effect-forge-duration-section \{[\s\S]*border-top: 3px solid var\(--ef-purple-bright\)/);
   assert.match(criticalCss, /\.effect-editor-embedded > \.effect-forge-components-section \{[\s\S]*border-top: 3px solid var\(--ef-teal\)/);
   assert.match(criticalCss, /\.effect-editor-embedded button \{/);

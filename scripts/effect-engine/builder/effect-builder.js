@@ -16,6 +16,7 @@ import {
   cloneComponent
 } from "./component-builder.js";
 import { buildDuration } from "./duration-builder.js";
+import { validateEffectPowerValue } from "../power.js";
 
 export class EffectBuilder {
   #definition;
@@ -29,6 +30,7 @@ export class EffectBuilder {
           name: "",
           description: "",
           img: "icons/svg/aura.svg",
+          power: { type: "effect", value: 1 },
           duration: buildDuration(-1, "unlimited", null),
           components: [],
           application: {},
@@ -36,6 +38,7 @@ export class EffectBuilder {
         };
 
     this.#definition.schemaVersion = EFFECT_SCHEMA_VERSION;
+    this.#definition.power ??= { type: "effect", value: 1 };
     this.#definition.components ??= [];
     this.#definition.application ??= {};
     this.#definition.metadata ??= {};
@@ -66,6 +69,20 @@ export class EffectBuilder {
   setImage(img) {
     this.#definition.img = String(img ?? "").trim() || "icons/svg/aura.svg";
     return this;
+  }
+
+
+  setPower(type = "effect", value = 1) {
+    this.#definition.power = validateEffectPowerValue(type, value);
+    return this;
+  }
+
+  setEffectLevel(level = 1) {
+    return this.setPower("effect", level);
+  }
+
+  setSpellRank(rank = 1) {
+    return this.setPower("spell", rank);
   }
 
   setDuration(value, unit = "rounds", expiry = "turn-end") {

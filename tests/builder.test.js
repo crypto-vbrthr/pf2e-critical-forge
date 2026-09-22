@@ -252,3 +252,22 @@ test("base Speed builder normalizes a granted movement mode", () => {
     /positive integer/
   );
 });
+
+test("EffectBuilder stores PF2e effect levels and spell ranks", () => {
+  const effect = createEffectBuilder()
+    .setName("Levelled Effect")
+    .setEffectLevel(12)
+    .addResistance({ resistanceType: "fire", value: 5 })
+    .build();
+  assert.deepEqual(effect.power, { type: "effect", value: 12 });
+
+  const spell = createEffectBuilder()
+    .setName("Spell Effect")
+    .setSpellRank(6)
+    .addResistance({ resistanceType: "fire", value: 5 })
+    .build();
+  assert.deepEqual(spell.power, { type: "spell", value: 6 });
+
+  assert.throws(() => createEffectBuilder().setSpellRank(11), /0 and 10/);
+  assert.throws(() => createEffectBuilder().setEffectLevel(-1), /non-negative integer/);
+});

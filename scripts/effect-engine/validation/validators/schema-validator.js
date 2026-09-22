@@ -32,6 +32,33 @@ function validateDuration(duration, componentIndex = null) {
   return issues;
 }
 
+
+function validatePower(power) {
+  const issues = [];
+  if (power == null) return issues;
+
+  if (typeof power !== "object" || Array.isArray(power)) {
+    issues.push(issue("error", "SCHEMA_POWER_OBJECT", "Validation.Schema.PowerObject"));
+    return issues;
+  }
+
+  if (!new Set(["effect", "spell"]).has(power.type)) {
+    issues.push(issue("error", "SCHEMA_POWER_TYPE", "Validation.Schema.PowerType", {
+      type: String(power.type ?? "")
+    }));
+  }
+
+  if (!Number.isInteger(power.value) || power.value < 0) {
+    issues.push(issue("error", "SCHEMA_POWER_VALUE", "Validation.Schema.PowerValue"));
+  } else if (power.type === "spell" && power.value > 10) {
+    issues.push(issue("error", "SCHEMA_SPELL_RANK", "Validation.Schema.SpellRank", {
+      value: power.value
+    }));
+  }
+
+  return issues;
+}
+
 export function validateSchema(definition) {
   const issues = [];
 
@@ -50,6 +77,7 @@ export function validateSchema(definition) {
     issues.push(issue("error", "SCHEMA_NAME_REQUIRED", "Validation.Schema.NameRequired"));
   }
 
+  issues.push(...validatePower(definition.power));
   issues.push(...validateDuration(definition.duration));
 
   if (!Array.isArray(definition.components) || definition.components.length === 0) {

@@ -273,3 +273,27 @@ test("base Speed components compile to native BaseSpeed Rule Elements", async ()
     value: 25
   });
 });
+
+test("PF2e Item source preserves effect level and spell-source semantics", async () => {
+  const definition = shakenNerves();
+  definition.power = { type: "effect", value: 14 };
+  let compiled = await compileEffectDefinition(definition);
+  let source = buildPf2eEffectSource(compiled);
+  assert.deepEqual(compiled.power, { type: "effect", value: 14 });
+  assert.deepEqual(source.system.level, { value: 14 });
+  assert.equal(source.system.fromSpell, false);
+
+  definition.power = { type: "spell", value: 7 };
+  compiled = await compileEffectDefinition(definition);
+  source = buildPf2eEffectSource(compiled);
+  assert.deepEqual(source.system.level, { value: 7 });
+  assert.equal(source.system.fromSpell, true);
+});
+
+test("legacy schema-2 definitions without power default to a level-1 non-spell effect", async () => {
+  const compiled = await compileEffectDefinition(shakenNerves());
+  const source = buildPf2eEffectSource(compiled);
+  assert.deepEqual(compiled.power, { type: "effect", value: 1 });
+  assert.deepEqual(source.system.level, { value: 1 });
+  assert.equal(source.system.fromSpell, false);
+});

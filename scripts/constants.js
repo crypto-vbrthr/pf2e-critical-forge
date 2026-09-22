@@ -1,6 +1,6 @@
 export const MODULE_ID = "pf2e-critical-forge";
-export const MODULE_VERSION = "1.0.1-rc.6.1";
-export const API_VERSION = "0.9.7";
+export const MODULE_VERSION = "1.0.1-rc.6.2";
+export const API_VERSION = "0.9.8";
 export const EFFECT_SCHEMA_VERSION = 2;
 export const CARD_SCHEMA_VERSION = 1;
 export const CARD_PACK_SCHEMA_VERSION = 1;
