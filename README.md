@@ -32,7 +32,7 @@ Suggestions and feature requests are equally welcome. Even small ideas can lead 
 
 ## Status
 
-Version `1.0.1-rc.6.2` raises the public API to `0.9.8` and adds first-class **Effect Power** authoring: non-spell effects can store a PF2e effect level, spell effects can store a spell rank, and compiled Effect Items now preserve native `system.level.value` and `system.fromSpell`. Version `1.0.1-rc.6.1` fixed PF2e **skill-action slug matching**, including current `action:<slug>` roll options. Version `1.0.1-rc.5` introduced first-class critical skill-check support. PF2e skill checks now receive dedicated critical-success and critical-failure categories, a dedicated `skill` deck, action/skill/item context, card filters, editor controls, diagnostics, and automation guards. Both new skill-check trigger behaviors are disabled by default so Critical Forge remains quiet until a compatible skill card pack is enabled and the GM opts in.
+Version `1.0.1` promotes the verified 1.0.1 release-candidate line to stable. It raises the public API to `0.9.8`, adds first-class **Effect Power** authoring for PF2e effect levels and spell ranks, includes critical skill-check support with a dedicated `skill` deck and contextual filters, and contains the release-candidate fixes for skill-action slug matching, embedded Effect Editor presentation, and instant damage/death components. Existing Effect Definition, Critical Card, Card Pack, and Context Snapshot schema versions remain unchanged.
 
 The module targets **Foundry VTT 14** with **PF2e 8.1.2 or newer**.
 
@@ -144,5 +144,6 @@ See [`docs/TESTING.md`](docs/TESTING.md) for the test layout and mocking strateg
 - [`docs/EXAMPLES.md`](docs/EXAMPLES.md): complete examples
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): subsystem boundaries
 - [`docs/TESTING.md`](docs/TESTING.md): local test execution and conventions
+- [`docs/RELEASE_1.0.1.md`](docs/RELEASE_1.0.1.md): stable 1.0.1 release notes, compatibility, and migration summary
 - [`docs/RELEASE_CANDIDATE.md`](docs/RELEASE_CANDIDATE.md): historical Effect Forge RC scope and manual test matrix
 - [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md): final packaging and publication checklist

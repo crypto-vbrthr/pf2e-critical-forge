@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.1
+
+- Promoted the verified `1.0.1-rc.6.2` candidate line to the stable `1.0.1` release.
+- Added first-class Effect Power metadata and authoring for PF2e non-spell effect levels and spell ranks, compiled through native `system.level.value` and `system.fromSpell`.
+- Added critical skill-check support with dedicated critical-success/failure categories, a `skill` deck, PF2e skill/action/item context, filters, editor integration, diagnostics, and opt-in automation settings.
+- Added instant typed damage and immediate-death Effect Definition components with explicit execution support.
+- Added the reusable Embedded Effect Editor surface and public UI integration API used by Forge Suite companion modules.
+- Included the release-candidate fixes for current PF2e skill-action roll options, standalone test portability, localization/editor presentation, and regression hardening.
+- Public API is `0.9.8`; Effect Definition schema remains `2`, Critical Card and Card Pack schemas remain `1`, and no data migration is required.
+- Synchronized stable release metadata and download URLs at `1.0.1`.
+
 ## 1.0.1-rc.6.2
 
 - Added optional Effect Definition `power` metadata with `effect` level and `spell` rank modes while keeping Effect Definition schema version `2`.
