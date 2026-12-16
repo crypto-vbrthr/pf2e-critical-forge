@@ -285,6 +285,8 @@
       },
       "CustomSelector": "Benutzerdefinierter Selektor",
       "CustomSelectorPlaceholder": "z. B. mein-modul-spezialwurf",
+      "AttackDamageTypes": "Schadensarten des Angriffs",
+      "AttackDamageHint": "Ohne Auswahl gilt der Modifikator wie bisher. Mit Auswahl muss ein Waffenangriff oder natürlicher Angriff eine der markierten Schadensarten haben.",
       "CustomSelectorHint": "Für spezielle PF2e- oder Modul-Selektoren. Den passenden Wert kannst du über „Wurf untersuchen“ prüfen.",
       "SelectorGroups": {
         "SavingThrows": "Rettungswürfe",

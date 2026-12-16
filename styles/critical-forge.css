@@ -3035,3 +3035,10 @@
 .critical-diagnostic-threat-reasons ul {
   margin: 0.25rem 0 0 1.15rem;
 }
+
+.effect-forge-attack-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin-block: 0.5rem;
+}

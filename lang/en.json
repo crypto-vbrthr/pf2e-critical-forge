@@ -285,6 +285,8 @@
       },
       "CustomSelector": "Custom selector",
       "CustomSelectorPlaceholder": "e.g. my-module-special-check",
+      "AttackDamageTypes": "Attack damage types",
+      "AttackDamageHint": "Leave empty to keep the original scope. Otherwise, a weapon or unarmed Strike must match at least one selected damage type.",
       "CustomSelectorHint": "For specialized PF2e or module selectors. Verify the value with “Inspect Roll”.",
       "SelectorGroups": {
         "SavingThrows": "Saving Throws",

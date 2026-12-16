@@ -1,3 +1,4 @@
+import { readAttackFilter } from "./attack-damage-filter.js";
 import { EFFECT_SCHEMA_VERSION, MODULE_ID } from "../constants.js";
 import { migrateEffectDefinition } from "./migration/migration-engine.js";
 import { normalizeEffectPower } from "./power.js";
@@ -33,8 +34,7 @@ function isGuiEditableStoredComponent(component) {
   if (component.type === "modifier") {
     if (Array.isArray(component.selector) || typeof component.selector !== "string") return false;
     if (component.label) return false;
-    if (Array.isArray(component.predicate) && component.predicate.length > 0) return false;
-    if (component.predicate !== undefined && !Array.isArray(component.predicate)) return false;
+    if (readAttackFilter(component) === null) return false;
   }
 
   return true;
@@ -157,7 +157,8 @@ async function resolveConditionSlug(uuid) {
 }
 
 function parseFlatModifier(rule) {
-  if (!hasOnlyKeys(rule, new Set(["key", "selector", "value", "type"]))) return null;
+  if (!hasOnlyKeys(rule, new Set(["key", "selector", "value", "type", "predicate"]))) return null;
+  if (readAttackFilter(rule) === null) return null;
   if (Array.isArray(rule.selector)) return null;
 
   const selector = String(rule.selector ?? "").trim();
@@ -176,6 +177,7 @@ function parseFlatModifier(rule) {
 
   return {
     type: "modifier",
+    ...(rule.predicate?.length ? { predicate: clone(rule.predicate) } : {}),
     selector,
     value,
     modifierType: String(rule.type ?? "untyped")

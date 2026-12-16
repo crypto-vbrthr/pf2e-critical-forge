@@ -32,7 +32,11 @@ Suggestions and feature requests are equally welcome. Even small ideas can lead 
 
 ## Status
 
-Version `1.0.1` promotes the verified 1.0.1 release-candidate line to stable. It raises the public API to `0.9.8`, adds first-class **Effect Power** authoring for PF2e effect levels and spell ranks, includes critical skill-check support with a dedicated `skill` deck and contextual filters, and contains the release-candidate fixes for skill-action slug matching, embedded Effect Editor presentation, and instant damage/death components. Existing Effect Definition, Critical Card, Card Pack, and Context Snapshot schema versions remain unchanged.
+Version `1.1.0` adds optional attack damage filters to Effect Forge and the embedded editor. Existing effects need no migration.
+
+For an underwater melee penalty, add a **Modifier**, select **Melee Attack Rolls**, set a −2 circumstance penalty and check **Slashing** and **Bludgeoning**. Apply the effect while the penalty is relevant. The filter uses PF2e attack roll options for weapons and unarmed or NPC Strikes. Either damage type matches once. Piercing alone does not match. The effect does not detect water or inspect damage rolls.
+
+The filter is also available for all attack rolls, Strike attack rolls and ranged attack rolls. Clear all boxes to restore the original selector scope.
 
 The module targets **Foundry VTT 14** with **PF2e 8.1.2 or newer**.
 

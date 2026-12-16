@@ -1,3 +1,4 @@
+import { attackFilterFields, attackFilterFromForm, attackFilterSummary, syncAttackFilter } from "../effect-engine/attack-damage-filter.js";
 import { MODULE_ID } from "../constants.js";
 import {
   initializeConditionCatalog,
@@ -303,6 +304,8 @@ export class EffectEditorSession {
         ...commonState,
         type: "modifier",
         selector,
+        ...(component.label ? { label: component.label } : {}),
+        ...attackFilterFromForm(component, selectorChoice, data, `${prefix}.attackDamageTypes`),
         value: Number(data.get(`${prefix}.value`) ?? 0),
         modifierType: String(data.get(`${prefix}.modifierType`) ?? "status")
       };
@@ -449,7 +452,7 @@ function componentSummary(component) {
       summary = `${component.slug}${component.value == null ? "" : ` ${component.value}`}`;
       break;
     case "modifier":
-      summary = `${component.value > 0 ? "+" : ""}${component.value} ${component.modifierType} · ${component.selector}`;
+      summary = `${component.value > 0 ? "+" : ""}${component.value} ${component.modifierType} · ${component.selector}${attackFilterSummary(component)}`;
       break;
     case "damage":
       summary = `${component.formula} ${component.damageType}`;
@@ -538,6 +541,7 @@ function prepareComponent(component, index, state, { api, validationReport = nul
     base.conditionOptions = conditionOptions(component.slug);
   }
   if (base.isModifier) {
+    Object.assign(base, attackFilterFields(component));
     base.selectorGroups = api.selectors.groups(component.selector);
     base.usesCustomSelector = !api.selectors.has(component.selector);
     base.customSelector = base.usesCustomSelector ? component.selector : "";
@@ -851,6 +855,7 @@ export class EmbeddedEffectEditor {
       const customField = card?.querySelector("[data-custom-selector-field]");
       const customInput = customField?.querySelector("input");
       const update = () => {
+        syncAttackFilter(card, selectorChoice.value);
         const custom = selectorChoice.value === customValue;
         if (customField) customField.hidden = !custom;
         if (customInput) {

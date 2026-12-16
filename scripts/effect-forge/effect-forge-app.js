@@ -1,3 +1,4 @@
+import { attackFilterFields, attackFilterFromForm, attackFilterSummary, syncAttackFilter } from "../effect-engine/attack-damage-filter.js";
 import { MODULE_ID, SETTINGS } from "../constants.js";
 import {
   initializeConditionCatalog,
@@ -443,6 +444,7 @@ export class EffectForgeApp extends HandlebarsApplicationMixin(ApplicationV2) {
       const customInput = customField?.querySelector("input");
 
       const updateCustomSelector = () => {
+        syncAttackFilter(card, selectorChoice.value);
         const custom = selectorChoice.value === customValue;
         if (customField) customField.hidden = !custom;
         if (customInput) {
@@ -764,6 +766,7 @@ export class EffectForgeApp extends HandlebarsApplicationMixin(ApplicationV2) {
     }
 
     if (base.isModifier) {
+      Object.assign(base, attackFilterFields(component));
       const selectorApi = this.constructor.#api().selectors;
       base.selectorGroups = selectorApi.groups(component.selector);
       base.usesCustomSelector = !selectorApi.has(component.selector);
@@ -865,7 +868,7 @@ export class EffectForgeApp extends HandlebarsApplicationMixin(ApplicationV2) {
         summary = `${component.slug}${component.value == null ? "" : ` ${component.value}`}`;
         break;
       case "modifier":
-        summary = `${component.value > 0 ? "+" : ""}${component.value} ${component.modifierType} · ${component.selector}`;
+        summary = `${component.value > 0 ? "+" : ""}${component.value} ${component.modifierType} · ${component.selector}${attackFilterSummary(component)}`;
         break;
       case "damage":
         summary = `${component.formula} ${component.damageType}`;
@@ -1110,6 +1113,8 @@ export class EffectForgeApp extends HandlebarsApplicationMixin(ApplicationV2) {
         ...commonState,
         type: "modifier",
         selector,
+        ...(component.label ? { label: component.label } : {}),
+        ...attackFilterFromForm(component, selectorChoice, data, `${prefix}.attackDamageTypes`),
         value: Number(data.get(`${prefix}.value`) ?? 0),
         modifierType: String(data.get(`${prefix}.modifierType`) ?? "status")
       };

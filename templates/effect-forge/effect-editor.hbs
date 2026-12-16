@@ -315,6 +315,23 @@
                   </label>
                 </div>
 
+                {{#if component.attackDamageGroups}}
+                  <div class="effect-forge-custom-selector" data-attack-filter {{#unless component.showAttackFilter}}hidden{{/unless}}>
+                    <strong>{{localize "PF2E_CRITICAL_FORGE.EffectForge.AttackDamageTypes"}}</strong>
+                    {{#each component.attackDamageGroups as |group|}}
+                      <div class="effect-forge-attack-types">
+                        {{#each group.options as |option|}}
+                          <label class="effect-forge-checkbox">
+                            <input type="checkbox" name="components.{{component.index}}.attackDamageTypes" value="{{option.value}}" {{#if option.selected}}checked{{/if}}>
+                            <span>{{option.label}}</span>
+                          </label>
+                        {{/each}}
+                      </div>
+                    {{/each}}
+                    <small class="effect-forge-field-hint">{{localize "PF2E_CRITICAL_FORGE.EffectForge.AttackDamageHint"}}</small>
+                  </div>
+                {{/if}}
+
                 <label class="effect-forge-field effect-forge-custom-selector" data-custom-selector-field {{#unless component.usesCustomSelector}}hidden{{/unless}}>
                   <span>{{localize "PF2E_CRITICAL_FORGE.EffectForge.CustomSelector"}}</span>
                   <input

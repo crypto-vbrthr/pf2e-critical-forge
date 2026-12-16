@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.1.0
+
+- Filter weapon and natural attack modifiers by damage type in Effect Forge and the embedded editor. Matching any selected type applies the modifier once. Leave the selection empty to keep the original scope.
+- Reopen filtered modifiers from saved effects and JSON imports with their selections intact.
+- Promoted 1.1.0-rc.1 without changes to runtime behavior. The public API remains at 0.9.8 and the Effect Definition schema remains at 2. No migration is required.
+
+## 1.1.0-rc.1
+
+- Clear damage checkboxes when leaving a supported attack selector. Switching between supported attack selectors keeps the selection.
+- Preserve custom modifier labels during form edits and serialize new filter options in a language-independent order.
+- Added regression coverage for selector changes, simulated versatile Strikes, embedded editing, JSON transfers and stored effects.
+- The public API remains at 0.9.8 and the Effect Definition schema remains at 2.
+
+## 1.1.0-dev.1
+
+- Added optional damage type checkboxes for weapon and natural attacks in both Effect Forge editors. Selected types use OR logic within a single PF2e FlatModifier.
+- Added editing support for the generated predicates on reimport. Other custom predicates remain preserved.
+
 ## 1.0.1
 
 - Promoted the verified `1.0.1-rc.6.2` candidate line to the stable `1.0.1` release.
